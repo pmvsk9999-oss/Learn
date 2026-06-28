@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Net Take Home Pay Calculator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header p { color: #4a6a8a; font-size: 15px; margin-top: 4px; }
+
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .calculator {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            border: 2px solid #00337a;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            margin-top: 16px;
+        }
+        .calculator h2 {
+            font-size: 20px;
+            color: #00337a;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .calc-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #00337a;
+        }
+        .calc-group input {
+            padding: 8px 12px;
+            border: 1.5px solid #d0dff0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+        .calc-group input:focus {
+            outline: none;
+            border-color: #00337a;
+        }
+        .calc-group .helper {
+            font-size: 11px;
+            color: #6a8aaa;
+        }
+
+        .calc-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .calc-buttons button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-calculate {
+            background: #00337a;
+            color: white;
+        }
+        .btn-calculate:hover { background: #002255; }
+        .btn-reset {
+            background: #e8eff8;
+            color: #2a4a6a;
+        }
+        .btn-reset:hover { background: #d0dff0; }
+
+        .result-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: #f8fbff;
+            border: 1px solid #e8eff8;
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #e8eff8;
+            font-size: 14px;
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-row .value {
+            font-weight: 700;
+        }
+        .result-row .value.green { color: #28a745; }
+        .result-row .value.red { color: #dc3545; }
+        .result-row .value.blue { color: #00337a; }
+
+        .status-box {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .status-box.pass { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-box.fail { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        @media (max-width: 768px) {
+            .calc-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 22px; }
+            .calculator { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>💰 Net Take Home Pay Calculator</h1>
+            <p>Calculate the actual amount you receive in your bank account after all deductions</p>
+        </div>
+
+        <!-- ===== WHAT IS NET TAKE HOME PAY ===== -->
+        <div class="info-box info-box-blue">
+            <h3 style="color: #00337a; margin-bottom: 8px;">📌 What is Net Take Home Pay?</h3>
+            <p style="font-size: 15px; color: #1a3a5a;">
+                <strong>Net Take Home Pay</strong> is the <strong>actual amount you receive in your bank account</strong> after all deductions are made from your gross salary.
+            </p>
+            <p style="font-size: 14px; color: #2a4a6a; margin-top: 6px;">
+                <strong>Formula:</strong> Net Take Home Pay = Gross Salary - Total Deductions
+            </p>
+        </div>
+
+        <div class="info-box info-box-green">
+            <h4 style="color: #155724; margin-bottom: 4px;">✅ Maximum Permissible Deductions (Staff Vehicle Loan):</h4>
+            <ul style="margin-left: 20px; font-size: 14px; color: #155724;">
+                <li><strong>Gross Salary up to ₹75,000:</strong> Max Deduction 60% | Min Take Home 40%</li>
+                <li><strong>Gross Salary ₹75,001 - ₹1,00,000:</strong> Max Deduction 65% | Min Take Home 35%</li>
+                <li><strong>Gross Salary above ₹1,00,000:</strong> Max Deduction 70% | Min Take Home 30%</li>
+            </ul>
+        </div>
+
+        <!-- ===== CALCULATOR ===== -->
+        <div class="calculator">
+            <h2>📊 Net Take Home Pay Calculator</h2>
+
+            <div class="calc-grid">
+                <div class="calc-group">
+                    <label for="basicPay">Basic Pay (₹)</label>
+                    <input type="number" id="basicPay" placeholder="e.g., 35000" value="35000" />
+                </div>
+                <div class="calc-group">
+                    <label for="da">Dearness Allowance (DA) (₹)</label>
+                    <input type="number" id="da" placeholder="e.g., 10000" value="10000" />
+                </div>
+                <div class="calc-group">
+                    <label for="hra">House Rent Allowance (HRA) (₹)</label>
+                    <input type="number" id="hra" placeholder="e.g., 8000" value="8000" />
+                </div>
+                <div class="calc-group">
+                    <label for="specialAllowance">Special Allowance (₹)</label>
+                    <input type="number" id="specialAllowance" placeholder="e.g., 5000" value="5000" />
+                </div>
+                <div class="calc-group">
+                    <label for="cca">City Compensatory Allowance (CCA) (₹)</label>
+                    <input type="number" id="cca" placeholder="e.g., 1000" value="1000" />
+                </div>
+                <div class="calc-group">
+                    <label for="incomeTax2">Income Tax (TDS) (₹)</label>
+                    <input type="number" id="incomeTax2" placeholder="e.g., 5000" value="5000" />
+                    <span class="helper">Monthly income tax deduction</span>
+                </div>
+                <div class="calc-group">
+                    <label for="professionalTax2">Professional Tax (₹)</label>
+                    <input type="number" id="professionalTax2" placeholder="e.g., 200" value="200" />
+                </div>
+                <div class="calc-group">
+                    <label for="pfNps2">PF / NPS Contribution (₹)</label>
+                    <input type="number" id="pfNps2" placeholder="e.g., 3600" value="3600" />
+                </div>
+                <div class="calc-group">
+                    <label for="loanEmi">Loan EMIs (₹)</label>
+                    <input type="number" id="loanEmi" placeholder="e.g., 13000" value="13000" />
+                    <span class="helper">Housing + Vehicle + Other loans</span>
+                </div>
+                <div class="calc-group">
+                    <label for="otherDeductions">Other Deductions (₹)</label>
+                    <input type="number" id="otherDeductions" placeholder="e.g., 2000" value="2000" />
+                    <span class="helper">Credit Society, Festival Advance, etc.</span>
+                </div>
+            </div>
+
+            <div class="calc-buttons">
+                <button class="btn-calculate" onclick="calculateTakeHome()">Calculate Take Home Pay</button>
+                <button class="btn-reset" onclick="resetTakeHome()">Reset</button>
+            </div>
+
+            <div class="result-box" id="resultBox2">
+                <div class="result-row">
+                    <span><strong>Total Gross Salary</strong></span>
+                    <span class="value blue" id="resultGross">₹59,000</span>
+                </div>
+                <div class="result-row">
+                    <span>Statutory Deductions (IT + PT + PF)</span>
+                    <span class="value" id="resultStatutory">₹8,800</span>
+                </div>
+                <div class="result-row">
+                    <span>Loan EMIs + Other Deductions</span>
+                    <span class="value" id="resultOther">₹15,000</span>
+                </div>
+                <div class="result-row" style="border-bottom: 2px solid #00337a; padding-bottom: 8px;">
+                    <span><strong>Net Take Home Pay</strong></span>
+                    <span class="value green" id="resultTakeHome">₹35,200</span>
+                </div>
+                <div class="result-row">
+                    <span>Maximum Permissible Deductions</span>
+                    <span class="value" id="resultMaxDeduction">65% of Gross</span>
+                </div>
+                <div class="result-row">
+                    <span>Your Total Deductions</span>
+                    <span class="value" id="resultTotalDeduction">40.3%</span>
+                </div>
+
+                <div id="resultStatus2" class="status-box pass">
+                    ✅ Your total deductions are within the permissible limit.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== EXAMPLE ===== -->
+        <div class="info-box info-box-orange" style="margin-top: 16px;">
+            <h4 style="color: #856404; margin-bottom: 4px;">📌 Example:</h4>
+            <p style="font-size: 14px; color: #5a3a1a;">
+                Basic ₹35,000 + DA ₹10,000 + HRA ₹8,000 + Special ₹5,000 + CCA ₹1,000 = <strong>Gross ₹59,000</strong>
+                <br>Deductions: IT ₹5,000 + PT ₹200 + PF ₹3,600 + Loans ₹13,000 + Other ₹2,000 = <strong>₹23,800</strong>
+                <br><strong>Net Take Home Pay = ₹35,200</strong>
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function calculateTakeHome() {
+            const basic = parseFloat(document.getElementById('basicPay').value) || 0;
+            const da = parseFloat(document.getElementById('da').value) || 0;
+            const hra = parseFloat(document.getElementById('hra').value) || 0;
+            const special = parseFloat(document.getElementById('specialAllowance').value) || 0;
+            const cca = parseFloat(document.getElementById('cca').value) || 0;
+            const it = parseFloat(document.getElementById('incomeTax2').value) || 0;
+            const pt = parseFloat(document.getElementById('professionalTax2').value) || 0;
+            const pf = parseFloat(document.getElementById('pfNps2').value) || 0;
+            const loanEmi = parseFloat(document.getElementById('loanEmi').value) || 0;
+            const other = parseFloat(document.getElementById('otherDeductions').value) || 0;
+
+            const gross = basic + da + hra + special + cca;
+            const statutory = it + pt + pf;
+            const otherDeductions = loanEmi + other;
+            const totalDeductions = statutory + otherDeductions;
+            const takeHome = gross - totalDeductions;
+
+            let maxDeductionPercent = 0;
+            if (gross <= 75000) maxDeductionPercent = 60;
+            else if (gross <= 100000) maxDeductionPercent = 65;
+            else maxDeductionPercent = 70;
+
+            const maxDeductionAllowed = (gross * maxDeductionPercent) / 100;
+            const deductionPercent = gross > 0 ? (totalDeductions / gross) * 100 : 0;
+
+            document.getElementById('resultGross').textContent = '₹' + Math.round(gross).toLocaleString('en-IN');
+            document.getElementById('resultStatutory').textContent = '₹' + Math.round(statutory).toLocaleString('en-IN');
+            document.getElementById('resultOther').textContent = '₹' + Math.round(otherDeductions).toLocaleString('en-IN');
+            document.getElementById('resultTakeHome').textContent = '₹' + Math.round(takeHome).toLocaleString('en-IN');
+            document.getElementById('resultMaxDeduction').textContent = maxDeductionPercent + '% of Gross';
+            document.getElementById('resultTotalDeduction').textContent = deductionPercent.toFixed(1) + '%';
+
+            const statusDiv = document.getElementById('resultStatus2');
+            if (totalDeductions <= maxDeductionAllowed) {
+                statusDiv.className = 'status-box pass';
+                statusDiv.textContent = '✅ Your total deductions are within the permissible limit.';
+            } else {
+                statusDiv.className = 'status-box fail';
+                statusDiv.textContent = '❌ Your total deductions exceed the permissible limit. Loan may not be approved.';
+            }
+        }
+
+        function resetTakeHome() {
+            document.getElementById('basicPay').value = '35000';
+            document.getElementById('da').value = '10000';
+            document.getElementById('hra').value = '8000';
+            document.getElementById('specialAllowance').value = '5000';
+            document.getElementById('cca').value = '1000';
+            document.getElementById('incomeTax2').value = '5000';
+            document.getElementById('professionalTax2').value = '200';
+            document.getElementById('pfNps2').value = '3600';
+            document.getElementById('loanEmi').value = '13000';
+            document.getElementById('otherDeductions').value = '2000';
+            calculateTakeHome();
+        }
+
+        window.onload = calculateTakeHome;
+    </script>
+</body>
+</html>

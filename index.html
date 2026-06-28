@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Bank Policy Hub</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4e4f7 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+            min-height: 100vh;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0a2540 0%, #1a3a5a 100%);
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.3);
+        }
+        .header h1 {
+            font-size: 26px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* Search */
+        .search-box {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: none;
+            box-shadow: 0 2px 12px rgba(0,40,80,0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 8px 16px;
+            border: 2px solid #dce3ed;
+            border-radius: 30px;
+            font-size: 14px;
+            outline: none;
+            min-width: 100px;
+            background: #f8faff;
+            transition: all 0.3s;
+        }
+        .search-box input:focus {
+            border-color: #1a3a5a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26,58,90,0.1);
+        }
+        .search-box .search-icon { font-size: 18px; color: #5a7a9a; }
+        .search-box .result-count {
+            font-size: 13px;
+            color: #5a7a9a;
+            min-width: 60px;
+            text-align: right;
+        }
+        .search-box .clear-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #8aa0b8;
+            cursor: pointer;
+            padding: 0 4px;
+            display: none;
+        }
+        .search-box .clear-btn:hover { color: #1a3a5a; }
+
+        /* Folder Cards */
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .folder-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px 18px;
+            border: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 12px rgba(0,40,80,0.06);
+        }
+        .folder-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,40,80,0.15);
+        }
+        .folder-card .icon { font-size: 36px; display: block; }
+        .folder-card .name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a3a5a;
+            margin-top: 6px;
+        }
+
+        /* File Cards */
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 12px 0 20px 0;
+        }
+        .file-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 18px;
+            border: none;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            display: block;
+            box-shadow: 0 2px 10px rgba(0,40,80,0.06);
+        }
+        .file-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 24px rgba(0,40,80,0.12);
+            background: #f8fbff;
+        }
+        .file-card .f-icon { font-size: 24px; display: block; }
+        .file-card .f-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a3a5a;
+            margin-top: 4px;
+        }
+        .file-card .f-path {
+            font-size: 11px;
+            color: #8aa0b8;
+            margin-top: 2px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a3a5a;
+            margin: 16px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(26,58,90,0.12);
+        }
+
+        .back-btn {
+            color: #1a3a5a;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            margin: 10px 0 14px 0;
+            padding: 6px 16px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            background: #1a3a5a;
+            color: white;
+            transform: translateX(-4px);
+        }
+
+        .hidden { display: none; }
+
+        .footer {
+            margin-top: 30px;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #6a8aaa;
+            backdrop-filter: blur(10px);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #6a8aaa;
+            display: none;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,40,80,0.06);
+        }
+        .no-results .big-icon { font-size: 48px; display: block; margin-bottom: 8px; }
+
+        /* Color accents for folders */
+        .folder-card:nth-child(1) { border-top: 4px solid #1a3a5a; }
+        .folder-card:nth-child(2) { border-top: 4px solid #dc3545; }
+        .folder-card:nth-child(3) { border-top: 4px solid #ff8c00; }
+        .folder-card:nth-child(4) { border-top: 4px solid #28a745; }
+        .folder-card:nth-child(5) { border-top: 4px solid #6f42c1; }
+        .folder-card:nth-child(6) { border-top: 4px solid #17a2b8; }
+
+        @media (max-width: 600px) {
+            .folder-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+            .file-grid { grid-template-columns: 1fr 1fr; }
+            .header h1 { font-size: 20px; }
+            .search-box { flex-wrap: wrap; }
+            .search-box .result-count { min-width: auto; }
+        }
+        @media (max-width: 400px) {
+            .file-grid { grid-template-columns: 1fr; }
+            .header { padding: 16px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>🏦 Policy Hub</h1>
+            <p>Internal Reference • All Policies</p>
+        </div>
+
+        <!-- ===== GLOBAL SEARCH ===== -->
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search all policies..." onkeyup="globalSearch()" />
+            <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+            <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- HOME - MAIN FOLDERS -->
+        <!-- ============================================================ -->
+        <div id="page-home">
+            <div class="section-title">📂 Categories</div>
+            <div class="folder-grid" id="homeGrid">
+                <div class="folder-card" onclick="showPage('loans')">
+                    <span class="icon">📋</span>
+                    <div class="name">Loans</div>
+                </div>
+                <div class="folder-card" onclick="showPage('death')">
+                    <span class="icon">⚖️</span>
+                    <div class="name">Death Claim</div>
+                </div>
+                <div class="folder-card" onclick="showPage('locker')">
+                    <span class="icon">🔒</span>
+                    <div class="name">Locker</div>
+                </div>
+                <div class="folder-card" onclick="showPage('allowance')">
+                    <span class="icon">💰</span>
+                    <div class="name">Staff Allowance</div>
+                </div>
+                <div class="folder-card" onclick="showPage('tools')">
+                    <span class="icon">🛠️</span>
+                    <div class="name">Tools</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LOANS -->
+        <!-- ============================================================ -->
+        <div id="page-loans" class="hidden">
+            <span class="back-btn" onclick="showPage('home')">← Back</span>
+            <div class="section-title">📋 Loans</div>
+            <div class="folder-grid">
+                <div class="folder-card" onclick="showPage('loans-general')">
+                    <span class="icon">📖</span>
+                    <div class="name">General Guidelines</div>
+                </div>
+                <div class="folder-card" onclick="showPage('loans-delegation')">
+                    <span class="icon">📊</span>
+                    <div class="name">Delegation Powers</div>
+                </div>
+                <div class="folder-card" onclick="showPage('loans-specific')">
+                    <span class="icon">📄</span>
+                    <div class="name">Specific Loans</div>
+                </div>
+                <div class="folder-card" onclick="showPage('loans-staff')">
+                    <span class="icon">👔</span>
+                    <div class="name">Staff Loans</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LOANS - GENERAL GUIDELINES -->
+        <!-- ============================================================ -->
+        <div id="page-loans-general" class="hidden">
+            <span class="back-btn" onclick="showPage('loans')">← Back</span>
+            <div class="section-title">📖 General Guidelines</div>
+            <div class="file-grid" id="grid-general">
+                <a href="bank/loans/General%20Gudlilance/Gudilance%20for%20MSME.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Guidelines for MSME</div>
+                    <div class="f-path">loans/General Gudlilance/</div>
+                </a>
+                <a href="bank/loans/General%20Gudlilance/RMG%20And%20JLG%20General%20Gudlilance.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">RMG &amp; JLG Guidelines</div>
+                    <div class="f-path">loans/General Gudlilance/</div>
+                </a>
+                <a href="bank/loans/General%20Gudlilance/colletral%20Management.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Collateral Management</div>
+                    <div class="f-path">loans/General Gudlilance/</div>
+                </a>
+                <a href="bank/loans/General%20Gudlilance/valuation%20of%20property.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Valuation of Property</div>
+                    <div class="f-path">loans/General Gudlilance/</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LOANS - DELEGATION POWERS -->
+        <!-- ============================================================ -->
+        <div id="page-loans-delegation" class="hidden">
+            <span class="back-btn" onclick="showPage('loans')">← Back</span>
+            <div class="section-title">📊 Delegation Powers</div>
+            <div class="file-grid">
+                <a href="bank/loans/delegation_powers/deleation_powers.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Delegation of Lending Powers</div>
+                    <div class="f-path">loans/delegation_powers/</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LOANS - SPECIFIC LOANS -->
+        <!-- ============================================================ -->
+        <div id="page-loans-specific" class="hidden">
+            <span class="back-btn" onclick="showPage('loans')">← Back</span>
+            <div class="section-title">📄 Specific Loans</div>
+            <div class="file-grid" id="grid-specific">
+                <a href="bank/loans/specific%20loans/kcc%20to%20own%20farmers.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">KCC To Own Farmers</div>
+                </a>
+                <a href="bank/loans/specific%20loans/kcc%20to%20tenet%20farmers.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">KCC To Tenant Farmers</div>
+                </a>
+                <a href="bank/loans/specific%20loans/kcc%20to%20animal%20husbandry%20and%20fisheries.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">KCC Animal Husbandry &amp; Fisheries</div>
+                </a>
+                <a href="bank/loans/specific%20loans/kcc%20for%20tie%20up%20farmers.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">KCC For Tie-Up Farmers</div>
+                </a>
+                <a href="bank/loans/specific%20loans/Apgb%20Kisan%20vahan%20-%20vehicle%20loan.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">APGB Kisan Vahan - Vehicle Loan</div>
+                </a>
+                <a href="bank/loans/specific%20loans/Apgb%20Ride%20easy%20-%20Vehicle%20loan.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">APGB Ride Easy - Vehicle Loan</div>
+                </a>
+                <a href="bank/loans/specific%20loans/housing%20loans%20to%20general%20public.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Housing Loans to General Public</div>
+                </a>
+                <a href="bank/loans/specific%20loans/housing%20top%20up%20loan.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Housing Top-Up Loan</div>
+                </a>
+                <a href="bank/loans/specific%20loans/education%20loan%20(Vidya%20Vikas%20scheme).html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Education Loan (Vidya Vikas)</div>
+                </a>
+                <a href="bank/loans/specific%20loans/pm%20vidya%20lakshmi%20scheme.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">PM Vidyalaxmi Scheme</div>
+                </a>
+                <a href="bank/loans/specific%20loans/loan%20against%20motigation%20property%20(LAMP).html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Loan Against Mortgage Property</div>
+                </a>
+                <a href="bank/loans/specific%20loans/small%20road%20transport%20operators%20(SRTO).html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Small Road Transport Operators</div>
+                </a>
+                <a href="bank/loans/specific%20loans/Pradhan%20mantri%20mudra%20Yojana(PMMY).html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Pradhan Mantri Mudra Yojana</div>
+                </a>
+                <a href="bank/loans/specific%20loans/weaver%20mudra%20scheme.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Weaver Mudra Scheme</div>
+                </a>
+                <a href="bank/loans/specific%20loans/pm%20Vishwakarma%20Yojana.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">PM Vishwakarma Yojana</div>
+                </a>
+                <a href="bank/loans/specific%20loans/lakhpati%20didi%20scheme.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Lakhpati Didi Scheme</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LOANS - STAFF LOANS -->
+        <!-- ============================================================ -->
+        <div id="page-loans-staff" class="hidden">
+            <span class="back-btn" onclick="showPage('loans')">← Back</span>
+            <div class="section-title">👔 Staff Loans</div>
+            <div class="file-grid">
+                <a href="bank/loans/staff%20loans/staff%20vehicle%20loan.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Staff Vehicle Loan</div>
+                    <div class="f-path">loans/staff loans/</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- DEATH CLAIM -->
+        <!-- ============================================================ -->
+        <div id="page-death" class="hidden">
+            <span class="back-btn" onclick="showPage('home')">← Back</span>
+            <div class="section-title">⚖️ Death Claim</div>
+            <div class="file-grid">
+                <a href="bank/Death_claim/Death_claim.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Death Claim Settlement Policy</div>
+                    <div class="f-path">Death_claim/</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LOCKER -->
+        <!-- ============================================================ -->
+        <div id="page-locker" class="hidden">
+            <span class="back-btn" onclick="showPage('home')">← Back</span>
+            <div class="section-title">🔒 Locker</div>
+            <div class="file-grid">
+                <a href="bank/locker/locker.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Locker Policy</div>
+                    <div class="f-path">locker/</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- STAFF ALLOWANCE -->
+        <!-- ============================================================ -->
+        <div id="page-allowance" class="hidden">
+            <span class="back-btn" onclick="showPage('home')">← Back</span>
+            <div class="section-title">💰 Staff Allowance</div>
+            <div class="file-grid">
+                <a href="bank/staff%20allowance/sallow.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Staff Allowances</div>
+                    <div class="f-path">staff allowance/</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TOOLS -->
+        <!-- ============================================================ -->
+        <div id="page-tools" class="hidden">
+            <span class="back-btn" onclick="showPage('home')">← Back</span>
+            <div class="section-title">🛠️ Tools</div>
+            <div class="file-grid" id="grid-tools">
+                <a href="bank/tools/EMI%20Calculator.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">EMI Calculator</div>
+                    <div class="f-path">tools/</div>
+                </a>
+                <a href="bank/tools/NMI%20calculator.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">NMI Calculator</div>
+                    <div class="f-path">tools/</div>
+                </a>
+                <a href="bank/tools/net%20take%20homepay%20calculator.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">Net Take Home Pay Calculator</div>
+                    <div class="f-path">tools/</div>
+                </a>
+                <a href="bank/tools/MSME%20financials%20ratios.html" class="file-card">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">MSME Financial Ratios</div>
+                    <div class="f-path">tools/</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== NO RESULTS ===== -->
+        <div class="no-results" id="noResults">
+            <span class="big-icon">🔍</span>
+            <p>No policies found matching your search</p>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            For internal circulation only • All Policies
+        </div>
+
+    </div>
+
+    <script>
+        // ===== GLOBAL SEARCH =====
+        function globalSearch() {
+            const term = document.getElementById('searchInput').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clearBtn');
+            
+            // Show/hide clear button
+            if (term.length > 0) {
+                clearBtn.style.display = 'block';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+
+            // Get all file cards from all pages
+            const allFileCards = document.querySelectorAll('.file-card');
+            const allFolderCards = document.querySelectorAll('.folder-card');
+            let totalMatches = 0;
+
+            // Search through file cards
+            allFileCards.forEach(card => {
+                const name = card.querySelector('.f-name')?.textContent?.toLowerCase() || '';
+                const path = card.querySelector('.f-path')?.textContent?.toLowerCase() || '';
+                const match = term === '' || name.includes(term) || path.includes(term);
+                card.style.display = match ? 'block' : 'none';
+                if (match) totalMatches++;
+            });
+
+            // Search through folder cards (only show if they have visible children or match name)
+            allFolderCards.forEach(card => {
+                const name = card.querySelector('.name')?.textContent?.toLowerCase() || '';
+                const match = term === '' || name.includes(term);
+                card.style.display = match ? 'block' : 'none';
+            });
+
+            // Show no results message
+            const noResults = document.getElementById('noResults');
+            if (term !== '' && totalMatches === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+
+            // Update count
+            const resultSpan = document.getElementById('resultCount');
+            if (term === '') {
+                resultSpan.textContent = '';
+            } else {
+                resultSpan.textContent = totalMatches + ' found';
+            }
+
+            // If searching, show all pages (we need to show pages that have matches)
+            if (term !== '') {
+                // Show all pages so search results are visible
+                document.querySelectorAll('[id^="page-"]').forEach(el => {
+                    el.classList.remove('hidden');
+                });
+            } else {
+                // Reset to current page view
+                const currentPage = document.querySelector('[id^="page-"]:not(.hidden)');
+                if (!currentPage || currentPage.id === 'page-home') {
+                    // If no current page or home, show home
+                    document.querySelectorAll('[id^="page-"]').forEach(el => {
+                        if (el.id !== 'page-home') {
+                            el.classList.add('hidden');
+                        } else {
+                            el.classList.remove('hidden');
+                        }
+                    });
+                }
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearBtn').style.display = 'none';
+            globalSearch();
+            // Reset to home
+            showPage('home');
+        }
+
+        // ===== NAVIGATION =====
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('[id^="page-"]').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show target page
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            // Clear search
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearBtn').style.display = 'none';
+            globalSearch();
+        }
+
+        // ===== KEYBOARD SHORTCUT =====
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            if (e.key === 'Escape') {
+                clearSearch();
+            }
+        });
+
+        // ===== INIT =====
+        window.onload = function() {
+            showPage('home');
+        };
+    </script>
+</body>
+</html>

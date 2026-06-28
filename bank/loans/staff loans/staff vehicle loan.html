@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Staff Vehicle Loan - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🚗</span>
+                        Staff Vehicle Loan - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 19.06.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Circular:</span> Cir. No: 81 dt.19.06.2025</span>
+                <span class="meta-item"><span class="meta-label">Department:</span> Credit</span>
+                <span class="meta-item"><span class="meta-label">Reference:</span> Credit/19</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1BPpLkpP5UObslfPze4FDAMHRpPqk7Z39" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION & ELIGIBILITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction &amp; Eligibility</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>Staff Vehicle Loan</strong> scheme is aimed at supporting eligible employees of Andhra Pradesh Grameena Bank in purchasing <strong>two-wheelers or four-wheelers</strong> for personal use.
+                    </p>
+                </div>
+
+                <h3>📌 Objective</h3>
+                <ul class="rule-list">
+                    <li>To provide <strong>affordable and structured financial assistance</strong> to staff members for acquiring vehicles</li>
+                    <li>To improve <strong>mobility, convenience, and overall work-life balance</strong></li>
+                </ul>
+
+                <h3>📌 Eligibility</h3>
+                <ul class="rule-list">
+                    <li>All <strong>Officers / OAS / OAT</strong> who are <strong>confirmed</strong> or have <strong>completed two years of service</strong> with the bank (whichever is earlier)</li>
+                    <li>For purchase of <strong>2-Wheeler (Motor Cycle/Scooter)</strong> and <strong>4-Wheeler (Motor Car)</strong></li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Note:</strong> Modified/retrofitted 2-wheeler (Scooter/Motor Cycle) for <strong>differently abled</strong> Officers/OAS/OAT can also be sanctioned within the overall limit of 2-Wheeler loan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: LOAN QUANTUM - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 2. Quantum of Loan</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Loan Limits</caption>
+                        <thead>
+                            <tr>
+                                <th>Cadre</th>
+                                <th>2-Wheeler (Motor Cycle/Scooter)</th>
+                                <th>4-Wheeler (Motor Car) - Petrol/Diesel/CNG</th>
+                                <th>4-Wheeler (Motor Car) - Electric Vehicle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Officers (Scale I to V)</strong></td>
+                                <td>90% of cost or ₹2.00 Lakh (whichever lower)</td>
+                                <td>90% of cost or ₹15.00 Lakh (whichever lower)</td>
+                                <td>90% of cost or ₹18.00 Lakh (whichever lower)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OAS</strong></td>
+                                <td>90% of cost or ₹2.00 Lakh (whichever lower)</td>
+                                <td>90% of cost or ₹10.00 Lakh (whichever lower)</td>
+                                <td>90% of cost or ₹12.00 Lakh (whichever lower)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OAT</strong></td>
+                                <td>90% of cost or ₹1.50 Lakh (whichever lower)</td>
+                                <td>90% of cost or ₹8.00 Lakh (whichever lower)</td>
+                                <td>90% of cost or ₹10.00 Lakh (whichever lower)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: SECOND HAND VEHICLE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🚗 3. Second Hand Vehicle</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Conditions for Second Hand Vehicle:</strong></p>
+                </div>
+
+                <ul class="rule-list">
+                    <li>Loan may be granted for purchase of <strong>second-hand vehicle</strong> of:</li>
+                    <ul>
+                        <li><strong>4 Wheeler (motor car):</strong> Not more than <strong>5 years old</strong></li>
+                        <li><strong>2 Wheeler (motor Cycle/Scooter):</strong> Not more than <strong>3 years old</strong></li>
+                    </ul>
+                    <li>Loanee must satisfy the sanctioning authority about the <strong>fitness and valuation</strong> of vehicle by producing:</li>
+                    <ul>
+                        <li><strong>Fitness certificate</strong> from a qualified Automobile Engineer</li>
+                        <li><strong>Valuation certificate</strong> from an approved Surveyor</li>
+                    </ul>
+                    <li><strong>Margin:</strong> 20% for second hand vehicle</li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Not Allowed:</strong> Staff Vehicle Loan for <strong>repairs</strong> of 2-Wheeler/4-Wheeler is <strong>not allowed</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: PERIODICITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 4. Periodicity</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Simultaneous Loans</h3>
+                <ul class="rule-list">
+                    <li>Officers/OAS/OAT are allowed to avail <strong>both 4-wheeler and 2-wheeler loans</strong> simultaneously/separately to the extent of limit prescribed for each type of vehicle</li>
+                </ul>
+
+                <h3>📌 Gap Between Loans</h3>
+                <ul class="rule-list">
+                    <li>Period of <strong>4 years</strong> should lapse for availment of <strong>second/subsequent loan</strong> for same type/category of vehicle</li>
+                    <li>One two-wheeler to next two-wheeler loan - <strong>4 years gap</strong></li>
+                    <li>One four-wheeler to next four-wheeler loan - <strong>4 years gap</strong></li>
+                </ul>
+
+                <h3>📌 Exception - Vehicle Lost/Damaged</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 In case 4-wheeler/2-wheeler acquired through Staff Vehicle Loan is lost due to theft or totally damaged due to accident:</strong></p>
+                    <ul class="rule-list">
+                        <li>Eligible for availment of Staff Vehicle Loan <strong>before 4 years</strong> subject to satisfaction of the Sanctioning Authority as a <strong>special case</strong></li>
+                        <li>Subject to submission of proof/documents:
+                            <ul>
+                                <li>FIR copy</li>
+                                <li>Insurance documents</li>
+                                <li>Insurance claim submission by Officer/OAS/OAT</li>
+                                <li>Certificate from qualified Automobile Engineer/Service Station that the vehicle cannot be repaired</li>
+                            </ul>
+                        </li>
+                        <li><strong>Settlement of all Bank's dues</strong> related to the outstanding Staff Vehicle Loan in respect of the vehicle lost/damaged</li>
+                    </ul>
+                </div>
+
+                <h3>📌 Before Second/Subsequent Loan</h3>
+                <ul class="rule-list">
+                    <li>Before consideration of an application for purchase of same type/category vehicle for <strong>2nd or subsequent time</strong>, the loan taken earlier, together with interest thereon should be <strong>fully liquidated</strong></li>
+                    <li><strong>Example:</strong> If an Officer/OAS/OAT has already availed Staff Vehicle Loan for 2 wheeler and wishes to purchase another 2 wheeler through Staff Vehicle Loan, he/she must first liquidate the earlier loan together with interest thereon.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: INTEREST RATE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 5. Rate of Interest</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-green">
+                    <p style="font-size: 18px; color: #155724; font-weight: 700;">
+                        The Staff Vehicle loan shall carry interest at the rate of <strong>6.50% p.a. (Simple)</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: REPAYMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 6. Repayment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Tenure</h3>
+                <ul class="rule-list">
+                    <li><strong>4-Wheeler (motor car):</strong> Not more than <strong>200 monthly installments</strong></li>
+                    <li><strong>2-Wheeler (Motor Cycle/Scooter):</strong> Not more than <strong>84 monthly installments</strong></li>
+                </ul>
+
+                <h3>📌 Recovery Pattern</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Recovery Pattern</caption>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Type</th>
+                                <th>Total Months</th>
+                                <th>Principal Recovery</th>
+                                <th>Interest Recovery</th>
+                                <th>Ratio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>4-Wheeler</strong></td>
+                                <td>200 months</td>
+                                <td>140 months</td>
+                                <td>60 months</td>
+                                <td>7:3</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2-Wheeler</strong></td>
+                                <td>84 months</td>
+                                <td>70 months</td>
+                                <td>14 months</td>
+                                <td>5:1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Important:</strong></p>
+                    <ul class="rule-list">
+                        <li>Instalments towards recovery of loan shall be adjusted <strong>first for recovery of principal amount</strong></li>
+                        <li>Once the principal amount is adjusted, <strong>no interest will be charged</strong> thereafter</li>
+                        <li>EMI shall be deducted from the salary of the staff member commencing from the <strong>month following the date of vehicle purchase</strong></li>
+                        <li>Any due for the part period prior to commencement of regular deductions shall be paid <strong>separately by the employee</strong></li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-green">
+                    <p><strong>📌 Illustration:</strong> If the vehicle is purchased in June 2025, EMI deduction shall commence from the salary payable for <strong>July 2025</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: EXTENDED REPAYMENT BEYOND RETIREMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 7. Extended Repayment Beyond Retirement</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Officers/OAS/OAT are permitted to avail Staff Vehicle Loan with repayment period <u>beyond the age of retirement</u>.</strong></p>
+                </div>
+
+                <h3>📌 Eligibility for Extended Repayment</h3>
+                <ul class="rule-list">
+                    <li>Must avail this loan <strong>before</strong> the date of superannuation</li>
+                    <li>Repayment period up to <strong>age of 70 years</strong> OR the repayment period as stipulated for respective two-wheeler/four-wheeler loan, <strong>whichever is earlier</strong></li>
+                    <li>Retiring Officer/OAS/OAT should submit applications <strong>preferably 30 days prior to their retirement</strong></li>
+                    <li><strong>No request</strong> for granting Staff Vehicle Loan shall be entertained <strong>after the date of retirement</strong></li>
+                </ul>
+
+                <h3>📌 Conditions</h3>
+                <ul class="rule-list">
+                    <li>Sanctioning Authority should be satisfied with regard to the <strong>income (pension, regular income from other sources, etc.)</strong> of the concerned Officer/OAS/OAT</li>
+                    <li>In case of Officer/OAS/OAT with <strong>less number of years of service than the stipulated repayment period</strong>, repayment period shall be extended up to maximum <strong>70 years of age</strong> (including VRS Cases) provided:</li>
+                    <ul>
+                        <li>Officer/OAS/OAT should provide <strong>deposit equal to the outstanding loan amount</strong> from his terminal benefits</li>
+                        <li><strong>OR</strong> where the retiring Officer/OAS/OAT owns a house acquired by availing Staff Housing Loans, the same shall be held as <strong>continuing security</strong> towards vehicle loan till its repayment</li>
+                    </ul>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Cessation of Service:</strong> If the Officer/OAS/OAT ceases to be in Bank's services after availing the staff vehicle loan with repayment tenure beyond superannuation age, due to resignation or due to Removal/Compulsory Retirement/Dismissal or any other reason, he/she <strong>will not be allowed to continue the staff vehicle loan</strong> and has to adjust the entire loan.</p>
+                </div>
+
+                <h3>📌 Irrevocable Undertaking Required</h3>
+                <ul class="rule-list">
+                    <li>"Deduction on account of loan instalment will be restricted to <strong>maximum permissible deduction of net initial amount of pension</strong> payable to me, immediately after retirement plus total income from other sources, including the income of the spouse"</li>
+                    <li>The extent of liability in Staff Vehicle loan found in excess shall later be recovered from the <strong>terminal benefits</strong> payable to me in lump-sum</li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ The above extended repayment up to the age of 70 years is applicable to <u>new loans sanctioned</u>.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: SECURITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 8. Security</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>The vehicle will be <strong>hypothecated</strong> to the Bank</li>
+                    <li>Will be <strong>registered with Regional Transport Office</strong> to that effect, till the loan amount is repaid in full with interest</li>
+                    <li>It is <strong>obligatory</strong> on the part of the loanee Officer/OAS/OAT to take <strong>full comprehensive insurance</strong> of the Vehicle with <strong>"Bank Clause"</strong></li>
+                    <li>The loanee Officer/OAS/OAT shall <strong>not sell or part with the vehicle</strong> without prior permission of the Sanctioning Authority</li>
+                </ul>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Note:</strong> Any vehicle purchased out of the proceeds of the Staff Vehicle Loan shall be <strong>mandatorily registered within the states of Andhra Pradesh or Telangana only</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: DISBURSEMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 9. Disbursement</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>Payment will be made <strong>directly to the supplier/dealer/vendor</strong> of the vehicle</li>
+                    <li>Staff should acquire the vehicle <strong>maximum within one month</strong> from the disbursement of advance</li>
+                    <li>Processing of Staff Vehicle Loan will be done by <strong>nearby branch</strong>, where the staff members wish to buy the vehicle, to ensure the post sanction formalities</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: MAXIMUM PERMISSIBLE DEDUCTIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 10. Maximum Permissible Deductions</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Maximum Permissible Deductions</caption>
+                        <thead>
+                            <tr>
+                                <th>Monthly Gross Salary (₹)</th>
+                                <th>Maximum Permissible Deductions</th>
+                                <th>Net Take Home Pay</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Up to ₹75,000</td><td>60% of Gross Salary</td><td>40% of Gross Salary</td></tr>
+                            <tr><td>₹75,001 to ₹1,00,000</td><td>65% of Gross Salary</td><td>35% of Gross Salary</td></tr>
+                            <tr><td>Beyond ₹1,00,000</td><td>70% of Gross Salary</td><td>30% of Gross Salary</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info-box-red">
+                    <p><strong>⚠️ Important:</strong></p>
+                    <ul class="rule-list">
+                        <li>No Officer/OAS/OAT will be allowed any concessional loan if the <strong>total monthly deductions</strong>, of any nature from the salary <strong>exceeds the aforesaid prescribed limit</strong></li>
+                        <li>Net Take Home Pay shall be computed by deducting the <strong>notional interest on the proposed Staff Overdraft</strong> and any other existing financial obligations of the applicant employee <strong>not reflected in the pay slip</strong>, from the Net Salary as per the latest pay slip</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: SALE OF VEHICLE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🚗 11. Sale of Vehicle</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Sale During Loan Tenure</h3>
+                <ul class="rule-list">
+                    <li>Where an Officer/OAS/OAT sells his vehicle purchased with Bank's loan and applies for a fresh loan for purchase of another vehicle of the <strong>same type/category</strong>:</li>
+                    <ul>
+                        <li>Must <strong>fully liquidate the old loan</strong></li>
+                        <li>The <strong>surplus sale proceeds must be applied towards purchase of the new vehicle</strong></li>
+                    </ul>
+                </ul>
+
+                <h3>📌 Sale After Full Repayment</h3>
+                <ul class="rule-list">
+                    <li>If an Officer/OAS/OAT repays the vehicle loan granted to him/her in the normal course and then applies for a fresh loan for another vehicle of the same type/category:</li>
+                    <li>It will <strong>not be necessary</strong> for him/her to utilize sale proceeds of the earlier vehicle for purchasing new vehicle</li>
+                </ul>
+
+                <h3>📌 Fresh Loan Limit</h3>
+                <ul class="rule-list">
+                    <li>The amount of fresh loan will be restricted to <strong>ceiling provided for in the Scheme</strong> OR the <strong>estimated cost of the vehicle</strong> (whichever is lower)</li>
+                    <li>Subject to further adjustment of sale proceeds of the earlier vehicle, wherever applicable</li>
+                    <li><strong>Requisite margin is to be ensured</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 12: SANCTIONING AUTHORITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 12. Sanctioning Authority</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Competent Authority</caption>
+                        <thead>
+                            <tr>
+                                <th>Staff Category</th>
+                                <th>Sanctioning Authority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>All employees working in branches/ Hubs/ CPCs/ Currency Chests/other administrative offices/ Regional Office (Other than Regional Manager)</td>
+                                <td><strong>CAC headed by Regional Manager</strong></td>
+                            </tr>
+                            <tr>
+                                <td>All Regional Managers and staff working at Head Office</td>
+                                <td><strong>CAC headed by HOD-Credit</strong></td>
+                            </tr>
+                            <tr>
+                                <td>All HODs and executives above Scale V working in Head Office</td>
+                                <td><strong>CAC headed by General Manager, Credit</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Note:</strong> The proposal shall be forwarded directly to concerned sanctioning authority by the Branch.</p>
+                </div>
+
+                <h3>📌 Conversion of Public Loan to Staff Vehicle Loan</h3>
+                <ul class="rule-list">
+                    <li>Officers/OAS/OAT who had availed vehicle loan under the loan scheme as available for public, conversion of such loans to Staff Vehicle Loan is <strong>allowed</strong> after the concerned Officer/OAS/OAT becomes eligible for Staff Vehicle Loan under the scheme, subject to fulfilment of eligibility criteria of the Scheme.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 13: GENERAL INSTRUCTIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 13. General Instructions</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>Processing of Staff Vehicle Loan will be done by <strong>nearby branch</strong>, where the staff members wish to buy the vehicle, to ensure the post sanction formalities</li>
+                    <li><strong>Modified/retrofitted 2-wheeler</strong> (Scooter/Motor Cycle) for differently abled Officer/OAS/OAT can also be sanctioned within the overall limit of 2-Wheeler loan</li>
+                    <li>If the loan amount is <strong>misutilized</strong> or if it is found that the amount of sale proceeds of the vehicle is misrepresented/misappropriated or not deposited with the Bank within the prescribed time, the Officer/OAS/OAT concerned shall be liable for <strong>disciplinary action</strong>. Besides this, the Bank shall have right to charge <strong>commercial rate of interest</strong> on the amount outstanding in the loan account</li>
+                    <li>The Management will have <strong>full right to alter</strong> the terms and conditions of grant of such loan. Further, the loan under this category, shall be granted, <strong>entirely at the discretion of the Management</strong></li>
+                    <li>While sanctioning Staff Vehicle loan, <strong>clearance to be obtained from Staff Department, Head Office</strong> and held on record</li>
+                    <li>In case any <strong>disciplinary action is pending/contemplated</strong> against any Officer/OAS/OAT, the sanctioning authority can take a decision based on the nature of the allegations levelled against the Officer/OAS/OAT</li>
+                    <li>It is the responsibility of the <strong>Sanctioning Authority and the branch head</strong> in whose branch, the staff vehicle loan is being availed/maintained, to inform the staff department to ensure deduction of the instalments from the salary of the concerned staff member</li>
+                </ul>
+
+                <h3>📌 Driving License</h3>
+                <ul class="rule-list">
+                    <li><strong>Possession of driving license</strong> by the applicant staff shall be <strong>mandatory</strong> in case of purchase of <strong>two-wheeler</strong></li>
+                    <li>In case of purchase of <strong>four-wheeler</strong> and if the applicant staff is not having valid driving license, a <strong>declaration</strong> shall be obtained from the applicant staff confirming that the said four-wheeler will be utilized <strong>only with the help of driver who is having valid driving license</strong></li>
+                </ul>
+
+                <h3>📌 Registration</h3>
+                <ul class="rule-list">
+                    <li>Any vehicle purchased out of the proceeds of the Staff Vehicle Loan shall be <strong>mandatorily registered within the states of Andhra Pradesh or Telangana only</strong></li>
+                </ul>
+
+                <h3>📌 Competent Authority for Clarifications</h3>
+                <ul class="rule-list">
+                    <li><strong>Chairman</strong> shall be the Competent Authority for issuing any clarifications with regard to the Scheme</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 14: DOCUMENTS REQUIRED - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 14. Documents Required</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Application Form</h3>
+                <ul class="rule-list">
+                    <li>Application for loan for purchase of 4 Wheeler/2 Wheeler Vehicle (New/Second Hand)</li>
+                    <li>Details required: Name, Employee No., Designation, Branch/Dept., Date of Joining, Date of Birth, Salary Particulars, Existing loans, etc.</li>
+                </ul>
+
+                <h3>📌 Irrevocable Undertaking (For Extended Repayment)</h3>
+                <ul class="rule-list">
+                    <li>Undertaking for repayment beyond superannuation up to 70 years of age</li>
+                    <li>Includes declaration that deduction will be restricted to maximum permissible deduction of net initial pension</li>
+                </ul>
+
+                <h3>📌 Salary Deduction Authorization</h3>
+                <ul class="rule-list">
+                    <li>Authorization to recover loan instalment from salary</li>
+                    <li>In case of cessation of service, outstanding balance may be recovered from terminal benefits</li>
+                </ul>
+
+                <h3>📌 Driver Declaration (For 4-Wheeler Without License)</h3>
+                <ul class="rule-list">
+                    <li>Undertaking letter in case of engaging driver without valid driving license</li>
+                    <li>Any consequences/damage to the vehicle will be borne by the employee</li>
+                </ul>
+
+                <h3>📌 For Second Hand Vehicle</h3>
+                <ul class="rule-list">
+                    <li>Fitness Certificate from qualified Automobile Engineer</li>
+                    <li>Valuation Certificate from approved Surveyor</li>
+                </ul>
+
+                <h3>📌 For Vehicle Lost/Damaged</h3>
+                <ul class="rule-list">
+                    <li>FIR copy</li>
+                    <li>Insurance documents</li>
+                    <li>Insurance claim submission</li>
+                    <li>Certificate from qualified Automobile Engineer/Service Station that vehicle cannot be repaired</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 15: SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 15. Summary - Staff Vehicle Loan at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Staff Vehicle Loan Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Eligibility</strong></td><td>Confirmed or 2 years service (whichever earlier)</td></tr>
+                            <tr><td><strong>ROI</strong></td><td>6.50% p.a. (Simple)</td></tr>
+                            <tr><td><strong>4-Wheeler Tenure (Petrol/Diesel/CNG)</strong></td><td>200 months (Principal 140 months + Interest 60 months)</td></tr>
+                            <tr><td><strong>4-Wheeler Tenure (Electric)</strong></td><td>Same as above</td></tr>
+                            <tr><td><strong>2-Wheeler Tenure</strong></td><td>84 months (Principal 70 months + Interest 14 months)</td></tr>
+                            <tr><td><strong>Max 4-Wheeler (Officers - Petrol/Diesel/CNG)</strong></td><td>₹15.00 Lakh</td></tr>
+                            <tr><td><strong>Max 4-Wheeler (Officers - Electric)</strong></td><td>₹18.00 Lakh</td></tr>
+                            <tr><td><strong>Max 2-Wheeler (Officers/OAS)</strong></td><td>₹2.00 Lakh</td></tr>
+                            <tr><td><strong>Max 2-Wheeler (OAT)</strong></td><td>₹1.50 Lakh</td></tr>
+                            <tr><td><strong>Margin (New Vehicle)</strong></td><td>10%</td></tr>
+                            <tr><td><strong>Margin (Second Hand Vehicle)</strong></td><td>20%</td></tr>
+                            <tr><td><strong>Second Hand - 4 Wheeler Age</strong></td><td>Not more than 5 years</td></tr>
+                            <tr><td><strong>Second Hand - 2 Wheeler Age</strong></td><td>Not more than 3 years</td></tr>
+                            <tr><td><strong>Gap between same type vehicles</strong></td><td>4 years</td></tr>
+                            <tr><td><strong>Extended Repayment</strong></td><td>Up to 70 years</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

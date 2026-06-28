@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>KCC For Animal Husbandry & Fisheries - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        .checklist {
+            background: #f8fbff;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border: 2px solid #28a745;
+            margin: 12px 0;
+        }
+        .checklist .checklist-title {
+            color: #155724;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 5px 0;
+            border-bottom: 1px solid #e8eff8;
+        }
+        .checklist-item:last-child { border-bottom: none; }
+        .checklist-item .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #28a745;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            background: white;
+        }
+        .checklist-item .checkbox.checked {
+            background: #28a745;
+            position: relative;
+        }
+        .checklist-item .checkbox.checked::after {
+            content: "✓";
+            color: white;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .checklist-item .item-text {
+            font-size: 13px;
+            color: #1a2a3a;
+            flex: 1;
+        }
+        .checklist-item .item-text strong { color: #00337a; }
+        .checklist-item .item-text .sub { font-size: 11px; color: #5a7a9a; display: block; margin-top: 1px; }
+        .checklist-category {
+            background: #eaf2fd;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #00337a;
+            margin: 10px 0 4px 0;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .checklist { padding: 12px 14px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🐄</span>
+                        KCC For Animal Husbandry &amp; Fisheries - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>KCC for Animal Husbandry &amp; Fisheries</strong> is designed to meet the <strong>short-term and investment credit requirements</strong> of farmers engaged in livestock rearing, dairy, poultry, fisheries, and other allied agricultural activities.
+                    </p>
+                </div>
+
+                <h3>📌 Purpose</h3>
+                <ul class="rule-list">
+                    <li>Short term credit for <strong>animal husbandry activities</strong> (livestock rearing, dairy, poultry, etc.)</li>
+                    <li><strong>Fisheries</strong> (fish tanks/ponds, shrimp farming, etc.)</li>
+                    <li><strong>Investment credit</strong> for purchase of animals, equipment, infrastructure</li>
+                    <li><strong>Working capital</strong> for maintenance of animal husbandry/fisheries assets</li>
+                </ul>
+
+                <h3>📌 Eligibility</h3>
+                <ul class="rule-list">
+                    <li>All <strong>individual farmers</strong> engaged in animal husbandry and/or fisheries activities</li>
+                    <li><strong>RMG or JLG</strong> of farmers engaged in animal husbandry and/or fisheries</li>
+                    <li><strong>Minimum age:</strong> 18 years</li>
+                    <li><strong>Maximum age:</strong> No age limit</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Note:</strong> In case of fish tanks/ponds, branch should generate latest <strong>1-B from Mee Bhoomi portal</strong> and ensure that there is <strong>no decrease in the extent of total farm area</strong> owned by the applicant.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: PRE-SANCTION CHECKLIST - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card" style="border: 2px solid #28a745;">
+            <div class="section-header" onclick="toggleSection(this)" style="background: #f0f8f0;">
+                <h2 style="color: #155724;">✅ 2. Pre-Sanction Checklist</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-green">
+                    <p><strong>📌 Before sanctioning KCC for Animal Husbandry/Fisheries, Branch Manager/Credit Officer MUST verify the following:</strong></p>
+                </div>
+
+                <div class="checklist">
+                    <div class="checklist-title">📋 Documentation Checklist</div>
+
+                    <div class="checklist-category">📄 KYC Documents</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>KYC of Applicant</strong>
+                            <span class="sub">Aadhaar, Voter ID, PAN Card (if applicable) - verify originals</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Photograph</strong>
+                            <span class="sub">Passport size photograph of the applicant</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Aadhaar Seeding</strong>
+                            <span class="sub">Mandatory for availing interest subvention (1.5%) and prompt repayment incentives (3%)</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Mobile Number</strong>
+                            <span class="sub">Mandatory for availing interest subvention and prompt repayment incentives</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">🏠 Shed/Shelter Verification</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Animal Shelter/Shed</strong>
+                            <span class="sub">Verify availability of <strong>proper shed/shelter</strong> for animals/birds. The shed must be adequate for the number of animals/birds proposed to be financed.</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Shed Condition</strong>
+                            <span class="sub">Shed should be in good condition with proper ventilation, water supply, and hygienic environment</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Photographs</strong>
+                            <span class="sub">Take photographs of the shed/shelter with the applicant during pre-sanction visit</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">📜 Land &amp; Activity Documents</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>For Fish Tanks/Ponds</strong>
+                            <span class="sub">Latest 1-B from Mee Bhoomi portal - ensure no decrease in total farm area owned by applicant</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>For Pond/Tank Activity</strong>
+                            <span class="sub">Permission from <strong>Fisheries Department, Government of Andhra Pradesh</strong> including water spread area</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Livestock Insurance</strong>
+                            <span class="sub">Mandatory insurance for livestock. If insurance is available, photocopy to be kept with loan documents.</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>For Poultry Activity</strong>
+                            <span class="sub">Insurance for birds to be considered by farmer (Waiver to be considered by farmer) <span class="amendment-badge">🔄 Amended</span></span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">🔍 Field Verification</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Pre-Sanction Visit</strong>
+                            <span class="sub">Credit Officer/Branch Manager must make pre-sanction visit for independent field/local enquiries</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Verify Activity</strong>
+                            <span class="sub">Verify the actual existence and viability of the animal husbandry/fisheries activity</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Verify Animals/Birds</strong>
+                            <span class="sub">Verify the number and health of animals/birds if already existing</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Integrity &amp; Creditworthiness</strong>
+                            <span class="sub">Examine integrity, creditworthiness, skills, experience of applicant</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">📊 Credit Information</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Credit Report (CIBIL)</strong>
+                            <span class="sub">For all fresh sanctions / document change / limit enhancement / expiry of 5 years. Minimum score: <strong>600</strong></span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>No Adverse Remarks</strong>
+                            <span class="sub">No suit filed / written off / settled / Post WO Settled / Account Purchased in CIBIL</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">📋 Other Documents</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Savings Account</strong>
+                            <span class="sub">Borrower must have active savings account with our bank</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Vernacular Declaration</strong>
+                            <span class="sub">For borrowers signing in any language other than English - confirm contents explained in vernacular</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Illiterate Borrower Declaration</strong>
+                            <span class="sub">For thumb impression: obtain witness signature + KYC copy + declaration confirming explanation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Important - Shed/Shelter:</strong></p>
+                    <ul class="rule-list">
+                        <li>For <strong>Dairy/Livestock</strong>: Proper cattle shed with adequate space per animal</li>
+                        <li>For <strong>Poultry</strong>: Poultry shed with proper ventilation and hygiene</li>
+                        <li>For <strong>Goat/Sheep</strong>: Proper goat/sheep shed</li>
+                        <li>The shed/shelter must be in <strong>good condition</strong> and suitable for the activity</li>
+                        <li>Photographs of shed/shelter to be kept with loan documents</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: LOAN ASSESSMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 3. Loan Assessment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Quantum of Loan</h3>
+                <ul class="rule-list">
+                    <li>Based on the <strong>scale of finance</strong> fixed by SLTC/DLTC for the activity</li>
+                    <li>If activity <strong>not available</strong> in Scale of Finance and loan amount &gt; ₹2 Lakh: <strong>15% margin</strong> on unit cost shall be insisted</li>
+                    <li>Loan amount should be <strong>need-based</strong> and within repayment capacity</li>
+                </ul>
+
+                <h3>📌 Assessment for Different Activities</h3>
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #28a745;">
+                        <strong>🐄 Dairy / Livestock</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Based on unit cost of animals</li>
+                            <li>Repayment capacity from milk/meat production</li>
+                            <li><strong>Proper cattle shed</strong> required</li>
+                            <li>Insurance mandatory for livestock</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🐔 Poultry</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Based on unit cost and capacity</li>
+                            <li><strong>Poultry shed</strong> with proper ventilation required</li>
+                            <li>Insurance for birds to be considered by farmer <span class="amendment-badge">🔄 Amended</span></li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #6f42c1;">
+                        <strong>🐐 Goat/Sheep</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Based on unit cost of animals</li>
+                            <li><strong>Goat/sheep shed</strong> required</li>
+                            <li>Insurance to be obtained</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #007bff;">
+                        <strong>🐟 Fisheries</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Based on water spread area</li>
+                            <li>Permission from Fisheries Department</li>
+                            <li>1-B from Mee Bhoomi portal mandatory</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #dc3545;">
+                        <strong>🦐 Shrimp Farming</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Permission from Fisheries Department</li>
+                            <li>Special processing charges applicable <span class="amendment-badge">🔄 Amended</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>📌 Limit Validity</h3>
+                <ul class="rule-list">
+                    <li>KCC limit valid for <strong>5 years</strong> subject to annual review</li>
+                    <li>Review may result in continuation, enhancement, or cancellation of limit</li>
+                    <li>Dependent on performance, repayment behavior, and activity viability</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: SECURITY & CO-OBLIGATION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 4. Security &amp; Co-Obligation</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Security Requirements for KCC - Animal Husbandry &amp; Fisheries</caption>
+                        <thead>
+                            <tr>
+                                <th>Loan Amount</th>
+                                <th>Security / Requirement Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Up to ₹2,00,000</strong></td>
+                                <td>• Hypothecation of assets/crops created out of bank finance<br>• <strong>Co-obligation/guarantee of a third party</strong> with worth at least 150% of loan amount</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Above ₹2,00,000</strong></td>
+                                <td>• Hypothecation of assets/crops created out of bank finance<br>• <strong>Co-obligation/guarantee of a third party</strong> with worth at least 150% of loan amount</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; color: #6a8aaa;">Worth of guarantor = Sum of immovable properties + verifiable movable properties. Life Insurance Policy: Only surrender value considered.</p>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Note:</strong> Family member of borrower should <strong>NOT</strong> be the co-obligant/guarantor. Family = Married person + spouse + unmarried children.</p>
+                </div>
+
+                <h3>📌 Aggregate Collateral Limit <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                    <ul class="rule-list">
+                        <li>Aggregate agricultural limit per borrower <strong>without collateral security</strong> shall not exceed <strong>₹3 Lakh</strong></li>
+                        <li>If aggregate limit exceeds ₹3 Lakh, <strong>entire loan amount</strong> must be covered with collateral security (150% immovable property or 120% bank deposit)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>Illustration:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Case 1:</strong> Farmer avails KCC ₹2.50 Lakh for cultivation + ₹1 Lakh for Animal Husbandry = ₹3.50 Lakh → <strong>Entire ₹3.50 Lakh</strong> must be covered with collateral security</li>
+                        <li><strong>Case 2:</strong> Farmer avails KCC ₹2 Lakh for cultivation + ₹1 Lakh for Animal Husbandry = ₹3 Lakh → <strong>No collateral required</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: DISBURSEMENT & REPAYMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 5. Disbursement &amp; Repayment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Disbursement</h3>
+                <ul class="rule-list">
+                    <li>Short-term component is <strong>revolving cash credit</strong> facility</li>
+                    <li><strong>No restriction</strong> on number of debits and credits</li>
+                    <li>Drawing limit can be used through:
+                        <ul>
+                            <li>Branch operations</li>
+                            <li>Cheque facility</li>
+                            <li>ATM/POS using <strong>Rupay Kisan Card</strong></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>📌 Repayment Period</h3>
+                <ul class="rule-list">
+                    <li>Repayment fixed as per <strong>cash flow/income generation pattern</strong> of the activity</li>
+                    <li>Maximum of <strong>1 year</strong> from the date of limit disbursement</li>
+                    <li>Term loan component: Normally <strong>5 years</strong> (depending on activity/investment)</li>
+                </ul>
+
+                <h3>📌 Limit Expiry</h3>
+                <ul class="rule-list">
+                    <li>KCC limit valid for <strong>5 years</strong> subject to annual review</li>
+                    <li>Limit expiry date in CBS: One year from date of disbursement</li>
+                    <li>Example: Disbursement on 16-04-2025 → Expiry date 15-04-2026</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: INTEREST RATES & SUBVENTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 6. Interest Rates &amp; Subvention</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>KCC Animal Husbandry &amp; Fisheries Interest Rates</caption>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Interest Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Animal Husbandry - Up to ₹2 Lakh</strong> (During Subvention)</td><td>7%</td></tr>
+                            <tr><td><strong>Animal Husbandry - Up to ₹2 Lakh</strong> (After Subvention)</td><td>13%</td></tr>
+                            <tr><td><strong>Animal Husbandry - Above ₹2 Lakh</strong></td><td>13%</td></tr>
+                            <tr><td><strong>Fisheries - Up to ₹2 Lakh</strong> (During Subvention)</td><td>7%</td></tr>
+                            <tr><td><strong>Fisheries - Above ₹2 Lakh</strong></td><td>11%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Subvention Details</h3>
+                <ul class="rule-list">
+                    <li><strong>Interest Subvention:</strong> 1.5% for first year (up to ₹2 Lakh for Animal Husbandry &amp; Fisheries)</li>
+                    <li><strong>Prompt Repayment Incentive (PRI):</strong> 3% for borrowers repaying within one year</li>
+                    <li>Total eligible subvention: Maximum ₹2 Lakh per borrower (Animal Husbandry/Fisheries)</li>
+                    <li><strong>Aadhaar seeding and mobile number mandatory</strong> for availing subvention</li>
+                </ul>
+
+                <h3>📌 Penal Charges</h3>
+                <ul class="rule-list">
+                    <li>For loans above ₹50,000: <strong>2% per annum</strong> on overdue amount + GST (18%)</li>
+                    <li>Penal charges <strong>shall not be capitalized</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: SPECIAL CASES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 7. Special Cases</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Shrimp Farming / Fish Tanks <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Processing Charges:</strong>
+                            <ul>
+                                <li>Up to ₹2 Lakh: 0.75% of limit sanctioned (Minimum ₹500)</li>
+                                <li>Above ₹2 Lakh: 0.35% of limit sanctioned (Maximum ₹15,000)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Permission:</strong> Must obtain permission from Fisheries Department, Government of Andhra Pradesh</li>
+                        <li><strong>Documents:</strong> Latest 1-B from Mee Bhoomi portal to ensure no decrease in total farm area</li>
+                    </ul>
+                </div>
+
+                <h3>📌 Branch Jurisdiction</h3>
+                <ul class="rule-list">
+                    <li>If borrower owns a pond/tank at a distant location from residence → financing by branch within <strong>25 KM</strong> of borrower's residence</li>
+                    <li>Inspection report from nearest branch to pond/tank to be submitted within <strong>6 days</strong></li>
+                    <li>In all other cases, residence of borrower should be located within <strong>25 KM</strong> of the branch</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: PROCESSING CHARGES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 8. Processing &amp; Other Charges</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>KCC Processing Charges</caption>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Processing Charges</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>KCC - General (Animal Husbandry/Fisheries)</strong></td><td>0.75% of limit sanctioned (Minimum ₹500)</td></tr>
+                            <tr><td><strong>KCC - Shrimp Tanks/Ponds (Up to ₹2 Lakh)</strong></td><td>0.75% of limit sanctioned (Minimum ₹500) <span class="amendment-badge">🔄 Amended</span></td></tr>
+                            <tr><td><strong>KCC - Shrimp Tanks/Ponds (Above ₹2 Lakh)</strong></td><td>0.35% of limit sanctioned (Maximum ₹15,000) <span class="amendment-badge">🔄 Amended</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; color: #6a8aaa;">GST @ 18% applicable on all charges.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: STAMP DUTY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📜 9. Stamp Duty</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <ul class="rule-list">
+                    <li><strong>Exempted</strong> for small and marginal farmers (land up to 5 acres wet or 10 acres dry) up to ₹3 Lakh (G.O.Ms. No. 15 dt.08.01.2007)</li>
+                    <li><strong>Other farmers:</strong> 0.5% of sanctioned limit + ₹100 (Maximum ₹50,000)</li>
+                    <li>Stamp Duty for Mortgage Deed as per State Government guidelines</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 10. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>Documents:</strong> Online copy of 1-B/Adangal from Meebhoomi portal sufficient for renewal</li>
+                            <li><strong>CIBIL Score:</strong> For ROI, use score of applicant whose income is considered</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>Poultry Insurance:</strong> Waiver of bird insurance to be considered by farmer</li>
+                            <li><strong>Processing Charges:</strong> Revised for Shrimp tanks/ponds</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: QUICK REFERENCE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 11. Quick Reference - KCC Animal Husbandry/Fisheries at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>KCC Animal Husbandry &amp; Fisheries Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Validity</strong></td><td>5 years (subject to annual review)</td></tr>
+                            <tr><td><strong>Repayment</strong></td><td>1 year from date of first drawl (based on cash flow)</td></tr>
+                            <tr><td><strong>Without Collateral</strong></td><td>Up to ₹3 Lakh (agricultural aggregate)</td></tr>
+                            <tr><td><strong>Margin</strong></td><td>Inbuilt (based on scale of finance) OR 15% if not in scale</td></tr>
+                            <tr><td><strong>Minimum CIBIL Score</strong></td><td>600</td></tr>
+                            <tr><td><strong>Interest Subvention</strong></td><td>1.5% (up to ₹2 Lakh AH/Fisheries)</td></tr>
+                            <tr><td><strong>Prompt Repayment Incentive</strong></td><td>3%</td></tr>
+                            <tr><td><strong>Livestock Insurance</strong></td><td>Mandatory</td></tr>
+                            <tr><td><strong>Shed/Shelter</strong></td><td><span class="tag tag-orange">Mandatory for Animal Husbandry</span></td></tr>
+                            <tr><td><strong>Fisheries Permission</strong></td><td>Fisheries Department</td></tr>
+                            <tr><td><strong>Shrimp Processing Charges</strong></td><td>0.75% (up to ₹2L) / 0.35% (above ₹2L)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

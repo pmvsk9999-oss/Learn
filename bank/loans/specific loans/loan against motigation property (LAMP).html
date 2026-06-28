@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Loan Against Mortgage of Property - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🏦</span>
+                        Loan Against Mortgage of Property - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION & PURPOSE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction &amp; Purpose</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>Loan Against Mortgage of Property (LAMP)</strong> is a secured loan facility offered to individuals and entities against the mortgage of <strong>immovable properties</strong> (residential/commercial) for meeting personal or business needs, <strong>excluding speculative purposes</strong>.
+                    </p>
+                </div>
+
+                <h3>📌 Purpose</h3>
+                <ul class="rule-list">
+                    <li>Meeting expenditure on <strong>education</strong></li>
+                    <li><strong>Marriage</strong> expenses</li>
+                    <li><strong>Healthcare</strong> expenses</li>
+                    <li>Any other personal purpose</li>
+                    <li><strong>NOT permitted</strong> for Business Purposes</li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Not Permitted:</strong> Loans under this product will <strong>not be permitted for Business Purposes</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: ELIGIBILITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>👥 2. Eligibility</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Individuals</h3>
+                <ul class="rule-list">
+                    <li>Employees of Central / State government, PSUs, Reputed Corporates / Companies</li>
+                    <li>Retail traders, Professionals &amp; Self-employed business persons</li>
+                    <li>Small business enterprises</li>
+                    <li>Income tax assesses with <strong>steady &amp; verifiable source of income</strong></li>
+                    <li>Pensioners</li>
+                    <li>Proprietary Concern and self-employed</li>
+                    <li>Individuals engaged in Agriculture and Allied activities (having ITRs for at least Two years)</li>
+                    <li><strong>Non Resident Indians (NRIs)</strong> who own residential property in his/her own name or in the name of spouse/children/parent/sibling</li>
+                    <li><strong>Bank's Employees</strong> who have completed 2 years of service</li>
+                </ul>
+
+                <h3>📌 Other than Individuals</h3>
+                <ul class="rule-list">
+                    <li><strong>Partnership firms, limited companies</strong> - eligible</li>
+                    <li>Entity should be making <strong>cash profit for the last two years</strong></li>
+                    <li><strong>Trusts / societies</strong> - <span class="tag tag-red">NOT eligible</span></li>
+                    <li><strong>Partnership firm where HUF is a partner</strong> - <span class="tag tag-red">NOT eligible</span></li>
+                </ul>
+
+                <h3>📌 Co-Applicants</h3>
+                <ul class="rule-list">
+                    <li>Income of spouse / children / parents / siblings may be considered provided they join as <strong>co-borrower(s)</strong></li>
+                    <li>If property is held jointly, <strong>all joint holders</strong> should join as co-borrower(s)</li>
+                    <li>If property is in single name, spouse / children / parents / siblings may join as co-borrower or guarantor</li>
+                    <li>Number of co-borrowers should <strong>not exceed 3</strong> including spouse / children / parents / siblings</li>
+                    <li>All co-owners of the property must be <strong>co-borrowers</strong></li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 NRI Borrowers:</strong></p>
+                    <ul class="rule-list">
+                        <li>Power of Attorney restricted to close relatives (Spouse, Father, Mother, Brother, Sister, children, Father-in-Law, Mother-in-Law)</li>
+                        <li>Power of Attorney holder should join as <strong>Co-applicant</strong></li>
+                        <li>Power of Attorney in prescribed format, certified photo copy of Identity Card attached</li>
+                        <li>Written confirmation from NRI confirming execution of documents by Attorney including creation of mortgage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: INCOME ASSESSMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 3. Income Assessment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Minimum Income Requirements</h3>
+                <ul class="rule-list">
+                    <li><strong>Employees:</strong> Minimum Net Salary is <strong>₹15,000/- per month</strong></li>
+                    <li><strong>Self Employed Business Person / Professional / Agriculturist:</strong> Minimum Net Annual Income is <strong>₹3,00,000/- per annum</strong></li>
+                </ul>
+
+                <h3>📌 Income Reckoning</h3>
+                <ul class="rule-list">
+                    <li><strong>Salaried Class &amp; Pensioners:</strong> 60 times of <strong>Gross Monthly Income</strong> as evidenced from income for last two years IT returns / salary certificates / Pension Payment Order for last three months</li>
+                    <li><strong>Other individuals (Professionals, Self Employed, Agriculturists):</strong> 5 times of <strong>Average (last two years) annual income</strong> as per IT returns</li>
+                    <li><strong>Partnership firms, limited companies:</strong> 3 times of <strong>average (last two financial years) cash profit</strong> as per audited balance sheet</li>
+                    <li>Income of co-borrowers (Spouse, parents, son, daughter, brother, sister) can be accepted</li>
+                </ul>
+
+                <h3>📌 Adding back Depreciation</h3>
+                <ul class="rule-list">
+                    <li>Sanctioning authorities may permit adding back of depreciation to compute Net Annual Income</li>
+                    <li>Facility confined to businessmen, professionals and self-employed individuals who run business on <strong>proprietorship basis</strong></li>
+                    <li>Sanctioning authority must verify fixed assets over which depreciation is claimed</li>
+                    <li>Depreciation added = <strong>Average depreciation during last three years OR depreciation for current year (whichever lower)</strong></li>
+                </ul>
+
+                <h3>📌 ITR Requirements</h3>
+                <ul class="rule-list">
+                    <li><strong>Two years IT returns</strong> mandatory for every eligible applicant irrespective of profession</li>
+                    <li>Returns should be filed within reasonable time as per IT authorities timelines</li>
+                    <li>Intervals between filing of 2 returns should be <strong>6 months or above</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: LOAN QUANTUM & LTV - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 4. Loan Quantum &amp; LTV</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Loan Amount</h3>
+                <ul class="rule-list">
+                    <li><strong>Minimum:</strong> ₹3.00 Lakh</li>
+                    <li><strong>Maximum:</strong> ₹500.00 Lakh</li>
+                </ul>
+
+                <h3>📌 Loan Limit Assessment</h3>
+                <ul class="rule-list">
+                    <li><strong>Salaried Class &amp; Pensioners:</strong> 60 times of Gross Monthly Income</li>
+                    <li><strong>Other individuals:</strong> 5 times of Average Annual Income (last 2 years)</li>
+                    <li><strong>Partnership firms/Companies:</strong> 3 times of Average Cash Profit (last 2 years)</li>
+                </ul>
+
+                <h3>📌 LTV Ratio</h3>
+                <ul class="rule-list">
+                    <li>Maximum <strong>60%</strong> of the realizable value of the property</li>
+                    <li>Realizable value by Panel Valuer or value assessed by Sanctioning authority (<strong>whichever is lower</strong>)</li>
+                </ul>
+
+                <h3>📌 EMI/NMI Ratio</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>EMI/NMI Ratio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Salaried</strong></td><td>60%</td></tr>
+                            <tr><td><strong>Others</strong></td><td>60%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; color: #6a8aaa;">NMI = GMI – Statutory Deductions (Average of Last 3 Months)</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: AGE & REPAYMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 5. Age &amp; Repayment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Age Criteria</h3>
+                <ul class="rule-list">
+                    <li><strong>Applicant:</strong> Above 21 years and below 65 years</li>
+                    <li>Loan should be liquidated before income earning applicant attains <strong>70 years</strong></li>
+                </ul>
+
+                <h3>📌 Repayment Schedule</h3>
+                <ul class="rule-list">
+                    <li>Repayable in <strong>180 EMIs</strong> commencing from following month of disbursal</li>
+                    <li><strong>Extension of moratorium is NOT applicable</strong></li>
+                    <li>Mode of repayment: <strong>NACH/ECS/SI</strong> from the bank account appraised during sanction</li>
+                    <li>For <strong>Agriculturists</strong> filing IT returns → quarterly / half yearly instalments can be fixed</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: SECURITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 6. Security</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Acceptable Security</h3>
+                <ul class="rule-list">
+                    <li><strong>SARFAESI Compliant properties</strong> situated in Urban/Semi Urban residential (self-occupied) /commercial (free hold property)</li>
+                    <li>With proper approvals and up to date tax history</li>
+                    <li>Standing in the name of <strong>individuals/joint owners</strong></li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ NOT Acceptable:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Agricultural land</strong> cannot be accepted as security</li>
+                        <li><strong>Leased properties</strong> (deviation approval from Head Office required)</li>
+                        <li><strong>Open plots</strong> (discouraged; exceptional cases with proper approach road &amp; demarcation, deviation approval from Head Office)</li>
+                        <li><strong>Under construction / partially constructed</strong> properties (deviation approval from Head Office; only plot value considered)</li>
+                        <li><strong>Rural House Property</strong> (deviation approval from Head Office; only plot value considered)</li>
+                    </ul>
+                </div>
+
+                <h3>📌 Insurance</h3>
+                <ul class="rule-list">
+                    <li><strong>Property Insurance:</strong> Mandatory against fire, riots, earthquake, lightning, floods, etc. for full construction value (Not applicable for Vacant Sites)</li>
+                    <li><strong>Loan Insurance:</strong> Optional. However, if loan due date stretches beyond 65 years age of income earning applicant/co-applicant, <strong>mandatory coverage under liability insurance</strong></li>
+                </ul>
+
+                <h3>📌 Guarantor</h3>
+                <ul class="rule-list">
+                    <li>Third party guarantor acceptable to the bank with worth <strong>not less than 150%</strong> of the loan amount</li>
+                    <li>For <strong>NRIs</strong>: Third party guarantor should be of <strong>Indian Resident</strong></li>
+                    <li>For <strong>Partnership firms/companies</strong>: Guarantee from all partners/members/directors in individual capacity. If combined worth less than 100% → third party guarantee required</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: CREDIT SCORE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 7. Credit Score &amp; Relaxations</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Credit Score</h3>
+                <ul class="rule-list">
+                    <li><strong>CIBIL Score:</strong> 650 and above</li>
+                    <li><strong>No adverse remarks</strong> such as settled/suit filed/account purchased/Post WO settled/Written off</li>
+                </ul>
+
+                <h3>📌 Relaxations</h3>
+                <ul class="rule-list">
+                    <li>As per <strong>Credit Information Report guidelines</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: CHARGES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 8. Charges</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Processing Fee</h3>
+                <ul class="rule-list">
+                    <li><strong>0.75%</strong> of limit sanctioned (Maximum ₹30,000)</li>
+                </ul>
+
+                <h3>📌 Penal Charges</h3>
+                <ul class="rule-list">
+                    <li><strong>2% per annum</strong> on overdue amount for overdue period + GST (18%)</li>
+                </ul>
+
+                <h3>📌 Prepayment Charges</h3>
+                <ul class="rule-list">
+                    <li><strong>Nil</strong> if paid from own funds</li>
+                    <li><strong>1%</strong> on the outstanding, if taken over by other bank / FI</li>
+                </ul>
+
+                <h3>📌 CERSAI</h3>
+                <ul class="rule-list">
+                    <li>Prior check in <strong>CERSAI website</strong> for existing charges on property</li>
+                    <li>Particulars of mortgages created must be entered in CERSAI on <strong>date of creation</strong></li>
+                    <li><strong>No disbursement</strong> without entering particulars in CERSAI</li>
+                </ul>
+
+                <h3>📌 Inspection/Administrative Charges</h3>
+                <ul class="rule-list">
+                    <li>As per Inspection/Administrative charges policy</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: OTHER CONDITIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 9. Other Conditions</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li><strong>KYC guidelines:</strong> Meticulously and strictly comply</li>
+                    <li><strong>Photos:</strong> Borrowers, co-borrowers/co-applicants, co-obligants &amp; guarantors</li>
+                    <li><strong>No speculative purposes:</strong> Including investment in equities</li>
+                    <li><strong>Post Dated Cheques:</strong> For minimum period of 24 months</li>
+                    <li><strong>CIBIL data:</strong> Meticulously verified</li>
+                    <li><strong>Valuation:</strong> Realistic and justified</li>
+                    <li><strong>Regular Inspection:</strong> Periodic and reports kept on record</li>
+                    <li><strong>IT returns:</strong> Genuineness to be established</li>
+                    <li><strong>ECS mandate:</strong> Obtained wherever applicable</li>
+                    <li><strong>Letter of authority:</strong> Authorizing Bank to transfer loan installments (EMI) from operative account</li>
+                    <li><strong>Branch official visit:</strong> Personally visit / inspect the property / site to be mortgaged. <strong>Mandatory</strong> - should be part of process note for sanction/renewal</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 10. Summary - LAMP at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>LAMP Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Purpose</strong></td><td>Personal needs (Education, Marriage, Healthcare) - NOT for Business</td></tr>
+                            <tr><td><strong>Min Loan Amount</strong></td><td>₹3.00 Lakh</td></tr>
+                            <tr><td><strong>Max Loan Amount</strong></td><td>₹500.00 Lakh</td></tr>
+                            <tr><td><strong>LTV Ratio</strong></td><td>60% of Realizable Value</td></tr>
+                            <tr><td><strong>Min Age</strong></td><td>21 years</td></tr>
+                            <tr><td><strong>Max Age</strong></td><td>65 years (70 years exit)</td></tr>
+                            <tr><td><strong>Max Tenor</strong></td><td>180 EMIs (15 years)</td></tr>
+                            <tr><td><strong>EMI/NMI Ratio</strong></td><td>60%</td></tr>
+                            <tr><td><strong>Min Income (Salaried)</strong></td><td>₹15,000/month</td></tr>
+                            <tr><td><strong>Min Income (Others)</strong></td><td>₹3,00,000/annum</td></tr>
+                            <tr><td><strong>Min CIBIL Score</strong></td><td>650</td></tr>
+                            <tr><td><strong>Guarantor Worth</strong></td><td>150% of loan amount</td></tr>
+                            <tr><td><strong>Processing Fee</strong></td><td>0.75% (Max ₹30,000)</td></tr>
+                            <tr><td><strong>Pre-payment (Own Funds)</strong></td><td>Nil</td></tr>
+                            <tr><td><strong>Pre-payment (Takeover)</strong></td><td>1%</td></tr>
+                            <tr><td><strong>Moratorium</strong></td><td>Not Applicable</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 11. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to LAMP in this circular</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>Housing Loan without ITR:</strong> LAMP up to ₹5 Lakh without ITR/proof of income allowed with self-declaration</li>
+                            <li><strong>Sanctioning Authority:</strong> Only SRK/AMH for LAMP without ITRs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box info-box-orange" style="margin-top: 12px;">
+                    <p><strong>📌 LAMP Without ITR (As per Cir.132):</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Up to ₹5 Lakh:</strong> ITR/proof of income not required</li>
+                        <li>Self-declaration of income for last 2-3 years</li>
+                        <li>Branch to prepare self-assessment income sheet and realistically calculate borrower's annual income</li>
+                        <li><strong>Sanctioning Authority:</strong> Only <strong>SRK/AMH</strong> can sanction. Branches and RCAC do not have sanctioning powers (until further instructions)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

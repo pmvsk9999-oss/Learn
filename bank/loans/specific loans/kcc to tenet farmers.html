@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>KCC For Tenant Farmers - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        .checklist {
+            background: #f8fbff;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border: 2px solid #28a745;
+            margin: 12px 0;
+        }
+        .checklist .checklist-title {
+            color: #155724;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 5px 0;
+            border-bottom: 1px solid #e8eff8;
+        }
+        .checklist-item:last-child { border-bottom: none; }
+        .checklist-item .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #28a745;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            background: white;
+        }
+        .checklist-item .checkbox.checked {
+            background: #28a745;
+            position: relative;
+        }
+        .checklist-item .checkbox.checked::after {
+            content: "✓";
+            color: white;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .checklist-item .item-text {
+            font-size: 13px;
+            color: #1a2a3a;
+            flex: 1;
+        }
+        .checklist-item .item-text strong { color: #00337a; }
+        .checklist-item .item-text .sub { font-size: 11px; color: #5a7a9a; display: block; margin-top: 1px; }
+        .checklist-category {
+            background: #eaf2fd;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #00337a;
+            margin: 10px 0 4px 0;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .checklist { padding: 12px 14px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🌾</span>
+                        KCC For Tenant Farmers - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>KCC for Tenant Farmers</strong> is designed to provide short-term credit to <strong>tenant farmers</strong> who cultivate land on lease/rental basis. The facility is extended based on <strong>CCRC (Crop Cultivation Rights Certificate)</strong> issued by authorized officers.
+                    </p>
+                </div>
+
+                <h3>📌 Purpose</h3>
+                <ul class="rule-list">
+                    <li>Short term credit requirements for <strong>cultivation of crops</strong></li>
+                    <li><strong>Post-harvest expenses</strong></li>
+                    <li><strong>Produce marketing</strong> loan</li>
+                    <li><strong>Consumption requirements</strong> of farmer household</li>
+                </ul>
+
+                <h3>📌 Eligibility</h3>
+                <ul class="rule-list">
+                    <li>All <strong>Tenant Farmers</strong> - Individuals Borrowers who are having <strong>CCRC Cards</strong> issued by the authorized officer</li>
+                    <li><strong>RMGs or Joint Liability Groups</strong> of tenant farmers who are having CCRC Cards issued by the authorized officer</li>
+                    <li><strong>Minimum age:</strong> 18 years</li>
+                    <li><strong>Maximum age:</strong> No age limit</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Important:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Administrative approval from Regional Office</strong> must be obtained invariably for tenant farmers requesting a KCC limit <strong>greater than ₹1 Lakh</strong></li>
+                        <li>CCRC holder must be a <strong>permanent resident within 25 KMs</strong> of the branch. Approval for relaxation vests with Regional Manager.</li>
+                        <li>CCRC holder must have a <strong>Savings account</strong> with our bank</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: PRE-SANCTION CHECKLIST - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card" style="border: 2px solid #28a745;">
+            <div class="section-header" onclick="toggleSection(this)" style="background: #f0f8f0;">
+                <h2 style="color: #155724;">✅ 2. Pre-Sanction Checklist</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-green">
+                    <p><strong>📌 Before sanctioning KCC loan to Tenant Farmer, Branch Manager/Credit Officer MUST verify the following:</strong></p>
+                </div>
+
+                <div class="checklist">
+                    <div class="checklist-title">📋 Documentation Checklist</div>
+
+                    <div class="checklist-category">📄 KYC Documents</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>KYC of Applicant</strong>
+                            <span class="sub">Aadhaar, Voter ID, PAN Card (if applicable) - verify originals</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Photograph</strong>
+                            <span class="sub">Passport size photograph of the applicant</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Aadhaar Seeding</strong>
+                            <span class="sub">Mandatory for availing interest subvention (1.5%) and prompt repayment incentives (3%)</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Mobile Number</strong>
+                            <span class="sub">Mandatory for availing interest subvention and prompt repayment incentives</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">📜 CCRC &amp; Land Documents</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>CCRC Card</strong>
+                            <span class="sub">Crop Cultivation Rights Certificate issued by authorized officer - verify details (survey number, extent, dates)</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Verify Land Parcel</strong>
+                            <span class="sub">Ensure the land parcel mentioned in CCRC is <strong>NOT already charged</strong> to any financial institution</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Loan Charge Verification</strong>
+                            <span class="sub">Check loancharge.ap.gov.in / loanchargeplm.ap.gov.in - ensure no existing charge on the land</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Create Loan Charge</strong>
+                            <span class="sub">Create charge immediately after sanction. Take printout before &amp; after creation for audit records.</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">🔍 Field Verification</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Pre-Sanction Visit</strong>
+                            <span class="sub">Credit Officer/Branch Manager must make pre-sanction visit for independent field/local enquiries</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Verify Land Records</strong>
+                            <span class="sub">Verify name, survey number, extent, irrigated/dry details match revenue records and CCRC</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Verify Owner of Land</strong>
+                            <span class="sub">If owner of land has availed KCC (crop loans) → Banks will NOT be able to finance tenant on same land</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Verify Tenant &amp; Landowner</strong>
+                            <span class="sub">Verify both tenant and landowner details in bank's internal monitoring systems (AUCA/Loan/CCOD/Written-Off accounts)</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Irrigation &amp; Crop Details</strong>
+                            <span class="sub">Verify irrigation facilities available, crop yields, selling price and net return</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Integrity &amp; Creditworthiness</strong>
+                            <span class="sub">Examine integrity, creditworthiness, skills, experience of applicant</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Permanent Resident</strong>
+                            <span class="sub">CCRC holder must be a permanent resident within 25 KMs of the branch</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">📊 Credit Information</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Credit Report (CIBIL)</strong>
+                            <span class="sub">For all KCC Limits irrespective of loan amount. Minimum score: <strong>650</strong></span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>No Adverse Remarks</strong>
+                            <span class="sub">No suit filed / written off / settled / Post WO Settled / Account Purchased in CIBIL</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Late Payments</strong>
+                            <span class="sub">Not more than <strong>three late payments</strong> in any loans over the past 12 months</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>No Overdue</strong>
+                            <span class="sub">No overdue as on date of application</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Not a Defaulter</strong>
+                            <span class="sub">CCRC holder should NOT be a defaulter to the bank for any loan in past</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">📋 Other Documents</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Crop Insurance</strong>
+                            <span class="sub">Mandatory coverage under PMFBY/WBCIS as applicable. If not willing, obtain opt-out form.</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Personal Accident Insurance</strong>
+                            <span class="sub">Cover under PAIS or PMJJBY or PMSBY as applicable</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Savings Account</strong>
+                            <span class="sub">Borrower must have active savings account with our bank</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Vernacular Declaration</strong>
+                            <span class="sub">For borrowers signing in any language other than English - confirm contents explained in vernacular</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Illiterate Borrower Declaration</strong>
+                            <span class="sub">For thumb impression: obtain witness signature + KYC copy + declaration confirming explanation</span>
+                        </div>
+                    </div>
+
+                    <div class="checklist-category">⚠️ Restrictions</div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>DKT/Assigned Lands</strong>
+                            <span class="sub">Borrowers with CCRC cards against <strong>DKT/Assigned lands are NOT eligible</strong> for financing under KCC to tenant farmers</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox checked"></div>
+                        <div class="item-text">
+                            <strong>Owner Already Financed</strong>
+                            <span class="sub">If owner of land has availed KCC (crop loans) → Banks will NOT be able to finance for cultivation on same land to tenant farmers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: LOAN ASSESSMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 3. Loan Assessment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Quantum of Loan</h3>
+                <ul class="rule-list">
+                    <li>Scale of finance for the crop × Extent of area cultivated (As mentioned in CCRC Card)</li>
+                    <li><strong>Maximum loan amount:</strong> ₹2 Lakh</li>
+                    <li><strong>Administrative approval from Regional Office</strong> must be obtained for limit greater than ₹1 Lakh</li>
+                </ul>
+
+                <h3>📌 Limit Validity</h3>
+                <ul class="rule-list">
+                    <li>Valid till completion of due date mentioned in CCRC Card agreement <strong>OR</strong> a period of <strong>5 years</strong> (whichever is earlier)</li>
+                    <li>Subject to <strong>annual review</strong></li>
+                    <li>Review may result in continuation, enhancement, cancellation, or decrease of limit</li>
+                    <li>Depends on increase in cropping area/pattern, performance, continuation of lease, renewal of CCRC Card</li>
+                </ul>
+
+                <h3>📌 Fresh Documentation Required</h3>
+                <ul class="rule-list">
+                    <li><strong>Enhancement</strong> of loan amount</li>
+                    <li><strong>Change in CCRC Card</strong> (dates/Survey Numbers/extent of land)</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Extension due to Natural Calamities:</strong> When extension/re-schedule of repayment period is granted on account of natural calamities, the period for reckoning status of operations shall get extended together with the extended amount of limit. If extension is beyond one crop season, the aggregate debits shall be transferred to a separate term loan account.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: SECURITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 4. Security &amp; Margin</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Security</h3>
+                <ul class="rule-list">
+                    <li><strong>Hypothecation</strong> of standing &amp; future crops/assets</li>
+                    <li><strong>Charge creation</strong> on loan charge portal (loancharge.ap.gov.in / loanchargeplm.ap.gov.in)</li>
+                </ul>
+
+                <h3>📌 Margin</h3>
+                <ul class="rule-list">
+                    <li><strong>No separate margin</strong> need be insisted since the limit is arrived based on scales of finance (margin is inbuilt)</li>
+                </ul>
+
+                <h3>📌 Co-obligation</h3>
+                <ul class="rule-list">
+                    <li>Not required as maximum loan amount is ₹2 Lakh</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Important:</strong></p>
+                    <ul class="rule-list">
+                        <li>CCRC holder must be a <strong>permanent resident within 25 KMs</strong> of the branch</li>
+                        <li>CCRC holder must have a <strong>Savings account</strong> with our bank</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: DISBURSEMENT & REPAYMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 5. Disbursement &amp; Repayment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Disbursement</h3>
+                <ul class="rule-list">
+                    <li>Short-term component is <strong>revolving cash credit</strong> facility</li>
+                    <li><strong>No restriction</strong> on number of debits and credits</li>
+                    <li>Drawing limit can be used through:
+                        <ul>
+                            <li>Branch operations</li>
+                            <li>Cheque facility</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>📌 Repayment Period</h3>
+                <ul class="rule-list">
+                    <li>One year from date of first drawl (for Kharif or Rabi)</li>
+                </ul>
+
+                <h3>📌 Limit Expiry</h3>
+                <ul class="rule-list">
+                    <li>Limit expiry date in CBS: One year from date of disbursement</li>
+                    <li>Example: Disbursement on 16-04-2025 → Expiry date 15-04-2026</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: INTEREST RATES & CHARGES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 6. Interest Rates &amp; Charges</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Interest Rate</h3>
+                <ul class="rule-list">
+                    <li>As per applicable <strong>Interest Subvention</strong> / Prompt Repayment Incentive schemes of GOI/State Government</li>
+                    <li>Short term production loans are eligible for Interest Subvention / Incentive for prompt repayment as per GOI/State Govt. GOs</li>
+                </ul>
+
+                <h3>📌 Penal Charges</h3>
+                <ul class="rule-list">
+                    <li>For loans above ₹50,000: <strong>2% per annum</strong> on overdue amount + GST (18%)</li>
+                    <li>Penal charges <strong>shall not be capitalized</strong></li>
+                </ul>
+
+                <h3>📌 Stamp Duty</h3>
+                <ul class="rule-list">
+                    <li><strong>Nil</strong> as the maximum loan amount is ₹2 Lakh</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: IMPORTANT POINTS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 7. Important Points</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li><strong>CCRC holder should NOT be a defaulter</strong> to the bank for any loan in past</li>
+                    <li><strong>Permanent resident:</strong> CCRC holder must be a permanent resident within 25 KMs of the branch. Approval for relaxation vests with <strong>Regional Manager</strong>.</li>
+                    <li><strong>Savings Account:</strong> CCRC holder must have a Savings account with our bank</li>
+                    <li><strong>Loan Charge:</strong> Ensure no existing charge on the land and create charge in loan charge portal immediately after sanction</li>
+                    <li><strong>For agricultural lands where resurvey completed:</strong> Charge should be created in loanchargeplm.ap.gov.in</li>
+                    <li><strong>Owner already financed:</strong> If owner of land has availed KCC (crop loans) then banks will NOT be able to finance for cultivation on same land to tenant farmers</li>
+                    <li><strong>DKT/Assigned Lands:</strong> Borrowers with CCRC cards against DKT/Assigned lands are <strong>NOT eligible</strong> for financing under KCC to tenant farmers</li>
+                    <li><strong>Aadhaar seeding and mobile number:</strong> Mandatory for availing interest subvention (1.5%) and prompt repayment incentives (3%)</li>
+                    <li><strong>Illiterate borrowers:</strong> For thumb impression, obtain witness signature + KYC copy + declaration confirming explanation</li>
+                    <li><strong>Vernacular declaration:</strong> For borrowers signing in any language other than English - confirm contents explained in vernacular</li>
+                    <li><strong>Asset classification:</strong> Will be done based on activity and as per IRAC norms stipulated by RBI</li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Not Eligible:</strong> Borrowers with CCRC cards against <strong>DKT/Assigned lands</strong> are <strong>NOT eligible</strong> for financing under KCC to tenant farmers.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 8. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>Documents:</strong> Online copy of 1-B/Adangal from Meebhoomi portal sufficient for renewal</li>
+                            <li><strong>CIBIL Score:</strong> For ROI, use score of applicant whose income is considered</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>Branch Jurisdiction:</strong> Renewal can continue with same branch regardless of distance</li>
+                            <li><strong>DKT/Assigned Lands:</strong> Borrowers with CCRC cards against DKT/Assigned lands are NOT eligible</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: QUICK REFERENCE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 9. Quick Reference - KCC Tenant Farmer at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>KCC Tenant Farmer Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Maximum Loan Amount</strong></td><td>₹2 Lakh</td></tr>
+                            <tr><td><strong>Validity</strong></td><td>CCRC date OR 5 years (whichever earlier)</td></tr>
+                            <tr><td><strong>Repayment</strong></td><td>1 year from date of first drawl</td></tr>
+                            <tr><td><strong>Margin</strong></td><td>Inbuilt (based on scale of finance)</td></tr>
+                            <tr><td><strong>Minimum CIBIL Score</strong></td><td>650</td></tr>
+                            <tr><td><strong>Administrative Approval</strong></td><td>Required for limit &gt; ₹1 Lakh from RO</td></tr>
+                            <tr><td><strong>Residency</strong></td><td>Permanent resident within 25 KM of branch</td></tr>
+                            <tr><td><strong>Savings Account</strong></td><td>Mandatory</td></tr>
+                            <tr><td><strong>DKT/Assigned Lands</strong></td><td><span class="tag tag-red">NOT ELIGIBLE</span></td></tr>
+                            <tr><td><strong>Security</strong></td><td>Hypothecation of crops/assets</td></tr>
+                            <tr><td><strong>Stamp Duty</strong></td><td>Nil</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

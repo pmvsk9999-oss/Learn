@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EMI Calculator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 700px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header p { color: #4a6a8a; font-size: 15px; margin-top: 4px; }
+
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+
+        .calculator {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            border: 2px solid #00337a;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            margin-top: 16px;
+        }
+        .calculator h2 {
+            font-size: 20px;
+            color: #00337a;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+        .calc-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #00337a;
+        }
+        .calc-group input {
+            padding: 10px 14px;
+            border: 1.5px solid #d0dff0;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+            width: 100%;
+        }
+        .calc-group input:focus {
+            outline: none;
+            border-color: #00337a;
+        }
+        .calc-group .helper {
+            font-size: 12px;
+            color: #6a8aaa;
+            margin-top: 2px;
+        }
+
+        .calc-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .calc-buttons button {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-calculate {
+            background: #00337a;
+            color: white;
+        }
+        .btn-calculate:hover { background: #002255; }
+        .btn-reset {
+            background: #e8eff8;
+            color: #2a4a6a;
+        }
+        .btn-reset:hover { background: #d0dff0; }
+
+        .result-box {
+            margin-top: 16px;
+            padding: 20px 24px;
+            border-radius: 12px;
+            background: #f8fbff;
+            border: 1px solid #e8eff8;
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e8eff8;
+            font-size: 15px;
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-row .value {
+            font-weight: 700;
+        }
+        .result-row .value.green { color: #28a745; }
+        .result-row .value.blue { color: #00337a; }
+        .result-row .value.red { color: #dc3545; }
+
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #6a8aaa;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 22px; }
+            .calculator { padding: 16px; }
+            .result-box { padding: 16px; }
+            .calc-buttons { flex-direction: column; }
+            .calc-buttons button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>📊 EMI Calculator</h1>
+            <p>Calculate your Equated Monthly Installment</p>
+        </div>
+
+        <!-- ===== WHAT IS EMI ===== -->
+        <div class="info-box info-box-blue">
+            <h3 style="color: #00337a; margin-bottom: 8px;">📌 What is EMI?</h3>
+            <p style="font-size: 15px; color: #1a3a5a;">
+                <strong>EMI (Equated Monthly Installment)</strong> is a <strong>fixed monthly payment</strong> that you make to repay a loan. It consists of both <strong>principal and interest</strong> components.
+            </p>
+            <p style="font-size: 14px; color: #2a4a6a; margin-top: 6px;">
+                <strong>Formula:</strong> EMI = P × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ - 1)
+                <br><span style="font-size: 12px; color: #5a7a9a;">Where P = Loan Amount, r = Monthly Interest Rate, n = Number of Months</span>
+            </p>
+        </div>
+
+        <!-- ===== CALCULATOR ===== -->
+        <div class="calculator">
+            <h2>📊 EMI Calculator</h2>
+
+            <div class="calc-group">
+                <label for="loanAmount">Loan Amount (₹)</label>
+                <input type="number" id="loanAmount" placeholder="Enter loan amount" value="1000000" />
+                <span class="helper">Total loan amount you want to borrow</span>
+            </div>
+
+            <div class="calc-group">
+                <label for="interestRate">Interest Rate (% per annum)</label>
+                <input type="number" id="interestRate" placeholder="Enter annual interest rate" value="8.5" step="0.01" />
+                <span class="helper">Annual interest rate</span>
+            </div>
+
+            <div class="calc-group">
+                <label for="loanTenure">Loan Tenure (Months)</label>
+                <input type="number" id="loanTenure" placeholder="Enter tenure in months" value="120" />
+                <span class="helper">Total months for repayment</span>
+            </div>
+
+            <div class="calc-buttons">
+                <button class="btn-calculate" onclick="calculateEMI()">Calculate EMI</button>
+                <button class="btn-reset" onclick="resetEMI()">Reset</button>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <div class="result-row">
+                    <span><strong>Monthly EMI</strong></span>
+                    <span class="value blue" id="resultEMI">₹12,424</span>
+                </div>
+                <div class="result-row">
+                    <span>Total Interest Payable</span>
+                    <span class="value red" id="resultInterest">₹4,90,880</span>
+                </div>
+                <div class="result-row" style="border-bottom: 2px solid #00337a; padding-bottom: 10px;">
+                    <span><strong>Total Amount Payable</strong></span>
+                    <span class="value green" id="resultTotal">₹14,90,880</span>
+                </div>
+                <div class="result-row">
+                    <span>Monthly Breakdown</span>
+                    <span class="value" id="resultBreakdown">Principal: ₹8,333 | Interest: ₹4,091</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== EXAMPLE ===== -->
+        <div class="info-box info-box-orange">
+            <h4 style="color: #856404; margin-bottom: 4px;">📌 Example:</h4>
+            <p style="font-size: 14px; color: #5a3a1a;">
+                Loan: ₹10,00,000 @ 8.5% for 120 months → <strong>Monthly EMI ₹12,424</strong>
+                <br>Total Interest: ₹4,90,880 | Total Payment: ₹14,90,880
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>Andhra Pradesh Grameena Bank • For internal use only</p>
+        </div>
+
+    </div>
+
+    <script>
+        function calculateEMI() {
+            const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const tenure = parseFloat(document.getElementById('loanTenure').value) || 1;
+
+            if (amount <= 0 || rate <= 0 || tenure <= 0) {
+                document.getElementById('resultEMI').textContent = 'Invalid Input';
+                document.getElementById('resultInterest').textContent = '—';
+                document.getElementById('resultTotal').textContent = '—';
+                document.getElementById('resultBreakdown').textContent = '—';
+                return;
+            }
+
+            const monthlyRate = rate / 12 / 100;
+            const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, tenure) / (Math.pow(1 + monthlyRate, tenure) - 1);
+            const totalPayment = emi * tenure;
+            const totalInterest = totalPayment - amount;
+
+            document.getElementById('resultEMI').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('resultInterest').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+            document.getElementById('resultTotal').textContent = '₹' + Math.round(totalPayment).toLocaleString('en-IN');
+
+            const interestPart = amount * monthlyRate;
+            const principalPart = emi - interestPart;
+            document.getElementById('resultBreakdown').textContent =
+                'Principal: ₹' + Math.round(principalPart).toLocaleString('en-IN') +
+                ' | Interest: ₹' + Math.round(interestPart).toLocaleString('en-IN');
+        }
+
+        function resetEMI() {
+            document.getElementById('loanAmount').value = '1000000';
+            document.getElementById('interestRate').value = '8.5';
+            document.getElementById('loanTenure').value = '120';
+            calculateEMI();
+        }
+
+        window.onload = calculateEMI;
+    </script>
+</body>
+</html>

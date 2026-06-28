@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Valuation of Properties - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+        }
+        .section-card h2 {
+            font-size: 22px;
+            color: #00337a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+        }
+        .section-card h3 {
+            font-size: 17px;
+            color: #00337a;
+            margin: 20px 0 12px 0;
+        }
+        .section-card h4 {
+            font-size: 15px;
+            color: #00337a;
+            margin: 16px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 10px 16px 6px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 6px 0 6px 28px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            font-size: 14px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        .tag {
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 24px 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .footer p { font-size: 14px; color: #4a6a8a; }
+        .footer-ref { margin-top: 6px; font-size: 13px; color: #6a8aaa; }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 400px; }
+            .data-table th, .data-table td { padding: 6px 8px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">📐</span>
+                        Valuation of Properties - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 1. Introduction to Valuation</h2>
+
+            <div class="info-box info-box-blue">
+                <p style="font-size: 15px; color: #1a3a5a;">
+                    <strong>Valuation</strong> is assessing the worth of tangible assets like land, building, plant &amp; machinery.
+                    The Bank is concerned with <strong>Net Realizable Value (NRV)</strong> &amp; <strong>Fair Market Value (FMV)</strong>.
+                </p>
+            </div>
+
+            <h3>📌 Key Definitions</h3>
+            <div class="grid-2">
+                <div class="mini-card">
+                    <strong>🏷️ Fair Market Value (FMV)</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        The price that the property would fetch on sale in open market on the relevant date of evaluation.
+                        <strong>Market-based measurement, not entity specific.</strong>
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>📉 Net Realizable Value (NRV)</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Fair Market Value minus Cost of Disposal.<br>
+                        <strong>Cost of realization:</strong> Generally up to 15% of security value.<br>
+                        <strong>NRV = 85% of FMV</strong> (maximum)
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>⚡ Distress Sale Value</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Estimated realizable price in urgent sale/foreclosure.<br>
+                        <strong>Limited to 75% of FMV</strong> (regardless of valuer assessment)
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box info-box-orange">
+                <p><strong>⚠️ Important:</strong> For determining present value of mortgaged property, <strong>Net Realizable Value (NRV)</strong> shall be taken into consideration.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: VALUATION THRESHOLD (AMENDED) -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📊 2. Valuation Threshold Limits <span class="amendment-badge">🔄 Amended</span></h2>
+
+            <div class="info-box info-box-orange">
+                <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                <p style="font-size: 15px; color: #1a3a5a; margin-top: 4px;">
+                    The threshold for obtaining two independent valuations has been <strong>revised from ₹75 Lakh to ₹100 Lakh</strong>.
+                </p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Valuation Report Requirements</caption>
+                    <thead>
+                        <tr>
+                            <th>Property Value / Loan Amount</th>
+                            <th>Valuation Reports Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Individual Property Value &lt; ₹100 Lakh</strong></td>
+                            <td>Single valuation report</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Individual Property Value ≥ ₹100 Lakh</strong></td>
+                            <td><span class="tag tag-orange">Two independent valuation reports</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Loan Amount ≥ ₹100 Lakh (Multiple Properties)</strong></td>
+                            <td><span class="tag tag-orange">Two independent valuations for ALL properties</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Loan Exposure secured by collateral &lt; ₹50 Lakh</strong></td>
+                            <td>Single valuation report (even if property value higher)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box info-box-blue">
+                <p><strong>📌 Rule:</strong> In cases where two valuations are obtained, the <strong>lower of the two valuations</strong> shall be considered for processing.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: VALUATION METHODOLOGY -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📐 3. Valuation Methodology</h2>
+
+            <h3>📌 General Guidelines</h3>
+            <ul class="rule-list">
+                <li>Valuation should always be done by an <strong>empaneled independent valuer</strong> (no direct/indirect interest in asset)</li>
+                <li>Documents should flow directly from branch to valuer &amp; vice versa <strong>without routing through borrower</strong></li>
+                <li>Valuation Report must contain <strong>Fair Market Value, Book Value, Distress Value and Net Realizable Value</strong></li>
+                <li><strong>Net Realizable Value</strong> to be taken for determining present value of mortgaged property</li>
+            </ul>
+
+            <h3>📌 Verification of Valuation Report</h3>
+            <ul class="rule-list">
+                <li>Branch should verify correctness of valuation by making <strong>independent verifications</strong></li>
+                <li>Branch official to certify in valuation report as per Format A, B &amp; C</li>
+                <li>Valuation reports with <strong>blanks</strong> should NOT be accepted</li>
+            </ul>
+
+            <h3>📌 Photograph &amp; GPS Requirements</h3>
+            <ul class="rule-list">
+                <li><strong>Photograph</strong> of owner with property in background to be included</li>
+                <li>Panel engineer must be present in photograph along with property owner/Branch Manager</li>
+                <li><strong>Longitude/Latitude</strong> and co-ordinates to be mentioned in valuation report</li>
+                <li>Screen shot of GPS/Apps/Google Earth to be included (if not feasible, reason to be mentioned)</li>
+            </ul>
+
+            <h3>📌 Market Rate Verification</h3>
+            <ul class="rule-list">
+                <li>Valuer must mention <strong>prevailing market rate</strong> with details/reference of <strong>at least two latest deals/transactions</strong> of adjacent properties</li>
+                <li>Valuation reports without these details should be <strong>returned</strong> to valuer</li>
+            </ul>
+
+            <h3>📌 Impending Threats</h3>
+            <ul class="rule-list">
+                <li>Valuation report must contain views/comments on:</li>
+                <ul>
+                    <li>Road Widening</li>
+                    <li>Takeover of property for public service</li>
+                    <li>Sub-merging</li>
+                    <li>Coastal Regulatory Zone (CRZ) provisions</li>
+                </ul>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: REALIZABLE VALUE -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>💰 4. Realizable Value (NRV) <span class="amendment-badge">🔄 Amended</span></h2>
+
+            <div class="info-box info-box-blue">
+                <p><strong>As per Cir.47 dt.30.05.2025:</strong></p>
+                <p style="font-size: 15px; color: #1a3a5a; margin-top: 4px;">
+                    <strong>Realizable Value = Maximum of up to 85% of Fair Market Value (FMV)</strong>
+                </p>
+            </div>
+
+            <h4>📌 How to Calculate Collateral Requirement</h4>
+            <div class="info-box info-box-orange">
+                <p><strong>Example:</strong></p>
+                <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                    If a customer applies for an <strong>Education Loan of ₹26 Lakh</strong> and the applicable scheme mandates collateral security equivalent to <strong>150% of loan amount</strong>:
+                </p>
+                <ul style="margin-left: 20px; font-size: 14px; color: #2a4a6a;">
+                    <li>Required Realizable Value = ₹26 Lakh × 150% = <strong>₹39 Lakh</strong></li>
+                    <li>Required Fair Market Value = ₹39 Lakh ÷ 85% = <strong>₹45.89 Lakh</strong></li>
+                </ul>
+                <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">
+                    <strong>Formula:</strong> FMV required = (Loan Amount × Security % ) ÷ 85%
+                </p>
+            </div>
+
+            <h3>📌 Summary of Values</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Value Type</th>
+                            <th>Calculation</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fair Market Value (FMV)</strong></td>
+                            <td>As assessed by valuer</td>
+                            <td>Base value</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net Realizable Value (NRV)</strong></td>
+                            <td>85% of FMV</td>
+                            <td><span class="tag tag-blue">Value of security for loan sanction</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Distress Sale Value</strong></td>
+                            <td>75% of FMV</td>
+                            <td>For recovery/NPA assessment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: VALUATION OF NON-AGRICULTURAL PROPERTIES -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🏢 5. Valuation of Non-Agricultural Properties</h2>
+
+            <h3>📌 Revaluation Frequency</h3>
+            <ul class="rule-list">
+                <li>Properties mortgaged / Fixed Assets hypothecated to be revalued <strong>at least once in 3 years</strong></li>
+                <li>Revaluation from a panel valuer <strong>other than the previous valuer</strong></li>
+                <li>In case of two valuations previously, revalue from a valuer <strong>other than both</strong></li>
+                <li>Net Realizable Value to be reckoned for determining value of security</li>
+                <li>Value of securities to be updated in CBS as per latest valuation (not older than 3 years)</li>
+            </ul>
+
+            <h3>📌 Newly Purchased Properties</h3>
+            <ul class="rule-list">
+                <li>For first year after registry: Value = <strong>Lower of Registered Price or Valuer Report</strong></li>
+                <li>If guideline rate revised post-registration and higher than registered price: <strong>Lower of Guideline Rate or Valuer Report</strong></li>
+                <li>Latest market value certificate from SRO to be obtained</li>
+            </ul>
+
+            <h3>📌 Residual Age of Property</h3>
+            <ul class="rule-list">
+                <li>Residual age of immovable property should be <strong>at least 5 years more than the tenure of the loan</strong></li>
+                <li>Or as specified in scheme guidelines, whichever is higher</li>
+            </ul>
+
+            <h3>📌 Landlocked Properties</h3>
+            <div class="info-box info-box-red">
+                <p><strong>❌ NOT ACCEPTABLE:</strong> Proposals involving <strong>landlocked properties</strong> shall not be considered for financing.</p>
+                <p style="font-size: 13px; color: #5a2a2a; margin-top: 4px;">All mortgaged properties must have clear and unobstructed access through a legally recognized and motorable approach road.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: VALUATION OF AGRICULTURAL PROPERTIES -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🌾 6. Valuation of Agricultural Properties</h2>
+
+            <h3>📌 General Rules</h3>
+            <ul class="rule-list">
+                <li>Valuation = <strong>Lower of SRO Market Value OR 12 times of net annual income</strong></li>
+                <li>SRO Market Value to be ascertained from Market Value Certificate issued by SRO</li>
+                <li>Net Annual Income based on income certificate from MRO</li>
+            </ul>
+
+            <h3>📌 Ornamental Nursery Properties <span class="amendment-badge">🔄 Amended</span></h3>
+            <div class="info-box info-box-orange">
+                <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                <p style="font-size: 15px; color: #1a3a5a; margin-top: 4px;">
+                    In cases of <strong>ornamental nursery farming</strong>, branches may consider the value of agricultural land based on:
+                </p>
+                <ul style="margin-left: 20px; font-size: 14px; color: #2a4a6a;">
+                    <li><strong>SRO market value</strong> OR</li>
+                    <li><strong>Valuation provided by Bank's empanelled valuer</strong></li>
+                </ul>
+                <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">
+                    <strong>Mandatory:</strong> Mortgage the entire extent of agricultural land (for which financing is done).<br>
+                    <strong>For other purposes:</strong> Only SRO market value to be considered as per extant guidelines.
+                </p>
+            </div>
+
+            <div class="info-box info-box-blue">
+                <p><strong>If ornamental nursery property is offered as collateral security:</strong></p>
+                <p style="font-size: 14px; color: #1a3a5a;">Valuation should be as per <strong>SRO market value</strong> only.</p>
+            </div>
+
+            <h3>📌 Documentation Requirements</h3>
+            <ul class="rule-list">
+                <li>Photographs of Branch Manager/Credit Officer along with property owner near agricultural land</li>
+                <li>Longitude/Latitude and co-ordinates</li>
+                <li>Photographs should clearly show the <strong>approach road</strong></li>
+                <li>For fish tanks/ponds: Generate latest 1-B from Mee Bhoomi portal</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: VALUATION OF FLATS -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🏠 7. Valuation of Flats</h2>
+
+            <h3>📌 Key Parameters</h3>
+            <ul class="rule-list">
+                <li><strong>Age of Building:</strong> Not more than 20 years (for outright purchase)</li>
+                <li><strong>Residual Life:</strong> Minimum 5 years after loan closure</li>
+                <li><strong>Life &amp; Condition:</strong> Should not affect Bank's security coverage</li>
+                <li><strong>Structural Soundness Certificate:</strong> Required if building age &gt; 15 years</li>
+            </ul>
+
+            <h3>📌 Valuation Components</h3>
+            <ul class="rule-list">
+                <li>Depreciated building rate based on age and life of building</li>
+                <li>Composite rate = Depreciated building rate + Land value</li>
+                <li>Additional items: Wardrobes, Showcases, Kitchen arrangements, Interior decorations, etc.</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: VALUATION REPORT FORMAT -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📄 8. Valuation Report Format</h2>
+
+            <h3>📌 Land &amp; Building Valuation Report</h3>
+            <h4>Part A - Valuation of Land</h4>
+            <ul class="rule-list">
+                <li>Size of plot (North/South/East/West dimensions)</li>
+                <li>Total extent of plot</li>
+                <li>Prevailing market rate (with details of at least two latest deals)</li>
+                <li>Guideline rate from Registrar's Office</li>
+                <li>Assessed/Adopted rate</li>
+                <li>Estimated value of land</li>
+            </ul>
+
+            <h4>Part B - Valuation of Building</h4>
+            <ul class="rule-list">
+                <li>Type of building (Residential/Commercial/Industrial)</li>
+                <li>Type of construction (Load bearing/RCC/Steel Framed)</li>
+                <li>Year of construction</li>
+                <li>Number of floors and height</li>
+                <li>Plinth area floor-wise</li>
+                <li>Condition of building (Exterior/Interior)</li>
+                <li>Approved map/plan details</li>
+            </ul>
+
+            <h4>Part C - Extra Items</h4>
+            <ul class="rule-list">
+                <li>Portico, Ornamental front door, Sit out/Verandah with steel grills</li>
+                <li>Overhead water tank, Extra steel/collapsible gates</li>
+            </ul>
+
+            <h4>Part D - Amenities</h4>
+            <ul class="rule-list">
+                <li>Wardrobes, Glazed tiles, Extra sinks and bath tub</li>
+                <li>Marble/ceramic tiles flooring, Interior decorations</li>
+                <li>Architectural elevation works, Paneling works</li>
+                <li>Aluminum works, False ceiling</li>
+            </ul>
+
+            <h4>Part E - Miscellaneous</h4>
+            <ul class="rule-list">
+                <li>Separate toilet room, Lumber room, Water tank/sump</li>
+                <li>Trees, Gardening</li>
+            </ul>
+
+            <h4>Part F - Services</h4>
+            <ul class="rule-list">
+                <li>Water supply arrangements, Drainage arrangements</li>
+                <li>Compound wall, C.B. deposits/fittings, Pavement</li>
+            </ul>
+
+            <div class="info-box info-box-blue">
+                <p><strong>📌 Report Summary:</strong></p>
+                <ul class="rule-list">
+                    <li><strong>Fair Market Value:</strong> As assessed</li>
+                    <li><strong>Realizable Value:</strong> 85% of FMV</li>
+                    <li><strong>Distress Sale Value:</strong> 75% of FMV</li>
+                    <li><strong>Book Value:</strong> As on date</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: VALUER DECLARATION -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 9. Valuer Declaration (Format C)</h2>
+
+            <h3>📌 Declarations Required from Valuer</h3>
+            <ul class="rule-list">
+                <li class="green-bullet">Information furnished is <strong>true and correct</strong></li>
+                <li class="green-bullet"><strong>No direct/indirect interest</strong> in the property valued</li>
+                <li class="green-bullet"><strong>Personally inspected</strong> the property (not sub-contracted)</li>
+                <li class="green-bullet"><strong>Not convicted</strong> of any offence</li>
+                <li class="green-bullet"><strong>Not found guilty</strong> of misconduct in professional capacity</li>
+                <li class="green-bullet">Report in conformity with <strong>IBA Handbook on Real Estate Valuation, 2011</strong></li>
+                <li class="green-bullet">Report in conformity with <strong>International Valuation Standards (IVS)</strong></li>
+                <li class="green-bullet">Registered under <strong>Section 34AB of Wealth Tax Act, 1957</strong> <span class="amendment-badge">🔄 Amended</span></li>
+            </ul>
+
+            <div class="info-box info-box-orange">
+                <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                    <strong>Engineer Valuation Reports</strong> from existing panel engineers of erstwhile RRBs can be accepted <strong>till further instructions</strong> irrespective of whether they are registered under Wealth Tax Act, 1947.
+                </p>
+            </div>
+
+            <h3>📌 Indemnity by Valuer</h3>
+            <ul class="rule-list">
+                <li>Valuer undertakes to indemnify Bank against all loss, damage, actions, suits, proceedings, expenses arising out of any <strong>act, lapses, defaults, negligence, errors, mistakes</strong> committed by valuer in performance of professional obligations</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: PROFESSIONAL FEES -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>💰 10. Professional Fees for Valuation</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Valuation Fees (Excluding GST @ 18%)</caption>
+                    <thead>
+                        <tr>
+                            <th>Value of Security</th>
+                            <th>Fees Payable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Up to ₹50,000</td><td>₹500</td></tr>
+                        <tr><td>₹50,000 to ₹1 Lakh</td><td>₹1,000</td></tr>
+                        <tr><td>₹1 Lakh to ₹25 Lakh</td><td>₹3,000</td></tr>
+                        <tr><td>₹25 Lakh to ₹50 Lakh</td><td>₹5,000</td></tr>
+                        <tr><td>₹50 Lakh to ₹1 Crore</td><td>₹10,000</td></tr>
+                        <tr><td>₹1 Crore to ₹5 Crore</td><td>₹15,000</td></tr>
+                        <tr><td>Above ₹5 Crore</td><td>₹20,000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">GST @ 18% over and above the above-mentioned fees to be paid.</p>
+
+            <h3>📌 Notes</h3>
+            <ul class="rule-list">
+                <li>If two or more assets in a particular account are valued at one time, all such assets shall be deemed to constitute a <strong>single asset</strong> for fee calculation</li>
+                <li>Fees for valuation and revaluation should be made from the <strong>operative account of the borrower</strong></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: SUMMARY TABLE -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📊 11. Summary - Valuation Rules at a Glance</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Quick Reference - Valuation Guidelines</caption>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Guideline</th>
+                            <th>Amendment Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Valuation Threshold (Two Reports)</strong></td>
+                            <td>Property Value ≥ ₹100 Lakh</td>
+                            <td><span class="tag tag-orange">🔄 Changed from ₹75L</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Realizable Value (NRV)</strong></td>
+                            <td>85% of Fair Market Value</td>
+                            <td><span class="tag tag-orange">🔄 Clarified</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Distress Sale Value</strong></td>
+                            <td>75% of Fair Market Value</td>
+                            <td>✅ Existing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ornamental Nursery Valuation</strong></td>
+                            <td>SRO Market Value OR Valuer Report</td>
+                            <td><span class="tag tag-orange">🔄 Added</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ornamental Nursery as Collateral</strong></td>
+                            <td>SRO Market Value only</td>
+                            <td><span class="tag tag-orange">🔄 Added</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revaluation Frequency</strong></td>
+                            <td>Once in 3 years</td>
+                            <td>✅ Existing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Valuer Registration (Wealth Tax Act)</strong></td>
+                            <td>Existing panel engineers accepted till further instructions</td>
+                            <td><span class="tag tag-orange">🔄 Relaxed</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Residual Age of Property</strong></td>
+                            <td>5 years more than loan tenure</td>
+                            <td>✅ Existing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Landlocked Properties</strong></td>
+                            <td>NOT ACCEPTABLE</td>
+                            <td>✅ Existing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Valuation Fees (max)</strong></td>
+                            <td>₹20,000 + GST</td>
+                            <td>✅ Existing</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 12: AMENDMENTS SUMMARY -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 12. Amendments Summary</h2>
+
+            <div class="grid-2">
+                <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                    <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                    <ul style="margin-top: 8px; font-size: 13px; color: #2a4a6a;">
+                        <li><strong>Realizable Value:</strong> Clarified as 85% of FMV</li>
+                        <li><strong>Collateral Valuation:</strong> Required value computed based on realizable value</li>
+                    </ul>
+                </div>
+                <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                    <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                    <ul style="margin-top: 8px; font-size: 13px; color: #2a4a6a;">
+                        <li><strong>Valuation Threshold:</strong> Changed from ₹75 Lakh to ₹100 Lakh</li>
+                        <li><strong>Ornamental Nursery:</strong> Can use valuer report (not just SRO)</li>
+                        <li><strong>Ornamental Nursery as Collateral:</strong> SRO value only</li>
+                        <li><strong>Valuer Registration:</strong> Existing panel engineers accepted</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <p>📋 For internal circulation only • All Branches and Offices to strictly adhere to guidelines</p>
+            <p class="footer-ref">Andhra Pradesh Grameena Bank • Credit Department • Updated as on 05.07.2025</p>
+            <p style="margin-top: 8px; font-size: 13px; color: #6a8aaa;">
+                ✅ Based on Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025 • Amended vide Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025
+            </p>
+        </footer>
+
+    </div>
+</body>
+</html>

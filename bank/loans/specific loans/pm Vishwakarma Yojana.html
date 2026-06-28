@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PM Vishwakarma Yojana - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🔨</span>
+                        PM Vishwakarma Yojana - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION & OBJECTIVE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction &amp; Objective</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>PM Vishwakarma Yojana</strong> is a Central Government scheme to provide <strong>financial assistance</strong> to eligible artisans and craftsperson beneficiaries who work with their <strong>hands and tools</strong> in the un-organized sector on self-employment basis.
+                    </p>
+                </div>
+
+                <h3>📌 Objective</h3>
+                <ul class="rule-list">
+                    <li>To provide <strong>financial assistance</strong> to eligible artisans and craftsperson beneficiaries</li>
+                    <li>To support <strong>family-based traditional trades</strong> in the un-organized sector</li>
+                    <li>To promote <strong>self-employment</strong> among artisans and craftspeople</li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Note:</strong> Applications to be routed through <strong>online Vishwakarma portal</strong>. No minimum CIBIL score prescribed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: ELIGIBILITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>👥 2. Eligibility</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Eligible Trades (Initially Covered)</h3>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <ul style="font-size: 13px; color: #2a4a6a;">
+                            <li>Tailor (Darzi)</li>
+                            <li>Washerman (Dhobi)</li>
+                            <li>Garland Maker (Malakaar)</li>
+                            <li>Barber (Naai)</li>
+                            <li>Doll and Toy Maker</li>
+                            <li>Fishing Net Maker</li>
+                            <li>Basket/Mat/Broom Maker/ Coir Weaver</li>
+                            <li>Mason (Rajmistri)</li>
+                            <li>Cobbler (Charmakar)/Shoesmith/Footwear Artisan</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card">
+                        <ul style="font-size: 13px; color: #2a4a6a;">
+                            <li>Sculptor (Moortikar, Stone Carver)</li>
+                            <li>Stone Breaker</li>
+                            <li>Potter (Kumhaar)</li>
+                            <li>Goldsmith (Sonar)</li>
+                            <li>Locksmith</li>
+                            <li>Hammer and Tool Kit Maker</li>
+                            <li>Blacksmith (Lohar)</li>
+                            <li>Armourer</li>
+                            <li>Boat Maker</li>
+                            <li>Carpenter (Suthar)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>📌 Eligibility Criteria</h3>
+                <ul class="rule-list">
+                    <li><strong>Minimum age:</strong> 18 years on the date of registration</li>
+                    <li>Should be engaged in the trades concerned on the date of registration</li>
+                    <li><strong>Should NOT have availed</strong> loans under similar credit-based schemes of Central/State Government (e.g., PMEGP, PM SVANidhi, MUDRA) in the <strong>past 5 years</strong></li>
+                    <li><strong>Exception:</strong> Beneficiaries of MUDRA and SVANidhi who have <strong>repaid</strong> their loan, will be eligible</li>
+                    <li>Should have undergone <strong>Skill Verification</strong> and successfully completed <strong>05 days Basic Skill training</strong> to be eligible for first tranche</li>
+                    <li>Registration restricted to <strong>one member per family</strong> (Family = husband, wife and unmarried children)</li>
+                    <li><strong>Person in government service</strong> and their family members <strong>NOT eligible</strong></li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Registration Process:</strong> After successful three-step verification, artisans and craftsman will be formally registered as <strong>Vishwakarmas</strong> with:</p>
+                    <ul class="rule-list">
+                        <li><strong>Digital ID</strong></li>
+                        <li><strong>PM Vishwakarma Digital Certificate</strong></li>
+                        <li><strong>PM Vishwakarma ID Card</strong></li>
+                    </ul>
+                </div>
+
+                <h3>📌 Second Tranche Eligibility</h3>
+                <ul class="rule-list">
+                    <li>Available to skilled beneficiaries who:
+                        <ul>
+                            <li>Maintain a <strong>standard loan account</strong></li>
+                            <li>Have adopted <strong>digital transactions</strong> in their business OR have undergone <strong>Advanced Skill Training</strong></li>
+                            <li>Have <strong>repaid the first loan tranche</strong> before availing the second tranche</li>
+                            <li><strong>Not before 06 months</strong> of disbursement of 1st tranche loan</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: LOAN QUANTUM - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 3. Loan Quantum</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Enterprise Development Loan</h3>
+                <ul class="rule-list">
+                    <li>In the form of <strong>Working Capital Demand Loan</strong> in <strong>02 Tranches</strong></li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Tranche Details</caption>
+                        <thead>
+                            <tr>
+                                <th>Tranche</th>
+                                <th>Loan Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>First Tranche</strong></td><td>₹50,000 (Minimum) to ₹1,00,000 (Maximum)</td></tr>
+                            <tr><td><strong>Second Tranche</strong></td><td>Up to ₹2,00,000</td></tr>
+                            <tr><td><strong>Total</strong></td><td>Maximum ₹3,00,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Note:</strong> Based on assessment, banks can approve loan amount in the range of <strong>₹50,000 to ₹1,00,000</strong> for first tranche.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: REPAYMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 4. Repayment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li><strong>1st Tranche:</strong> Repayable in <strong>18 Monthly Instalments</strong></li>
+                    <li><strong>2nd Tranche:</strong> Repayable in <strong>30 Monthly Instalments</strong></li>
+                    <li><strong>No Moratorium</strong> to be permitted under the scheme</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: INTEREST RATES & SUBVENTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 5. Interest Rates &amp; Subvention</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Rate of Interest</h3>
+                <ul class="rule-list">
+                    <li>As per interest rate circular of the bank - <strong>13% per annum</strong></li>
+                </ul>
+
+                <h3>📌 Concessional Interest &amp; Subvention</h3>
+                <ul class="rule-list">
+                    <li><strong>Concessional rate of interest:</strong> 5% to be charged from the beneficiary</li>
+                    <li><strong>Interest subvention cap of 8%</strong> to be paid by MoMSME</li>
+                    <li>Interest subvention will only be provided in respect of those accounts of borrowers, which are <strong>standard (Non-NPA)</strong> as defined by RBI</li>
+                    <li>In case account slips into NPA, <strong>penal charge of 2%</strong> over and above applicable rate of interest of 13% p.a. to be collected</li>
+                </ul>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Effective Interest Rate for Borrower:</strong> 5% (after subvention)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: SECURITY & GUARANTEE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 6. Security &amp; Guarantee</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Security</h3>
+                <ul class="rule-list">
+                    <li><strong>Primary Security:</strong> Assets created out of Bank finance</li>
+                    <li><strong>Collateral Security:</strong> <span class="tag tag-green">Nil</span></li>
+                </ul>
+
+                <h3>📌 Credit Guarantee Cover (CGTMSE)</h3>
+                <ul class="rule-list">
+                    <li>Loans extended under the scheme will be guaranteed by the guarantee coverage from <strong>CGTMSE</strong></li>
+                    <li><strong>No annual guarantee fee</strong> will be charged for the guarantee coverage from the borrowers</li>
+                    <li>Coverage is under <strong>portfolio basis</strong> and the portfolio will be created on an annual basis ending with the financial year</li>
+                    <li><strong>Lock-in-period:</strong> 9 months from the first disbursement of the loan to the borrower</li>
+                </ul>
+
+                <h3>📌 Guarantee Coverage Structure</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Guarantee Coverage Details</caption>
+                        <thead>
+                            <tr>
+                                <th>Loss Level</th>
+                                <th>First Tranche</th>
+                                <th>Second Tranche</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>First Loss</strong></td><td>0 to 7.5% - 100%</td><td>0 to 5% - 100%</td></tr>
+                            <tr><td><strong>Second Loss</strong></td><td>7.5% to 20% - 80%</td><td>5% to 15% - 80%</td></tr>
+                            <tr><td><strong>Third Loss</strong></td><td>20% to 50% - 60%</td><td>—</td></tr>
+                            <tr><td><strong>Maximum Guarantee Cover</strong></td><td>50%</td><td>15%</td></tr>
+                            <tr><td><strong>Effective Guarantee Cover</strong></td><td>35.5%</td><td>13%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Invocation of Guarantee</h3>
+                <ul class="rule-list">
+                    <li>Banks can lodge claim within <strong>2 years</strong> from the NPA date after completion of lock-in period</li>
+                    <li>On lodgment of claim application by Banks on <strong>quarterly basis</strong>, CGTMSE would settle the claim in <strong>single instalment</strong></li>
+                    <li><strong>No legal action</strong> is required for lodgement of claim</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: DISBURSEMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 7. Disbursement</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>The loan amount will be disbursed to the <strong>operative account of the party</strong> with our bank or directly to the vendor as the case may be</li>
+                    <li>The end use to be supplemented by <strong>GST/Non-GST bills</strong> and an undertaking from the borrower</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: CHARGES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 8. Charges</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Processing Charges</h3>
+                <ul class="rule-list">
+                    <li>As per processing charges circular of the bank</li>
+                </ul>
+
+                <h3>📌 Penal Charges</h3>
+                <ul class="rule-list">
+                    <li>For loans above ₹50,000: <strong>2% per annum</strong> on the overdue amount + GST</li>
+                    <li><strong>No capitalisation</strong> of penal charges</li>
+                </ul>
+
+                <h3>📌 Prepayment Penalty</h3>
+                <ul class="rule-list">
+                    <li><strong>No prepayment penalty</strong> shall be charged from artisans and craftspeople <strong>after 6 months</strong> of loan disbursement</li>
+                </ul>
+
+                <h3>📌 Inspection Charges</h3>
+                <ul class="rule-list">
+                    <li>As per the Inspection/Administrative charges circular of the bank</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: OTHER TERMS & CONDITIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 9. Other Terms &amp; Conditions</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>Application generated from <strong>online portal of PM Vishwakarma</strong> to be considered as Loan application</li>
+                    <li>PAN requirements for the credit facilities shall be as per extant guidelines</li>
+                    <li>Undertaking letter/Declaration letter as per format to be obtained</li>
+                    <li><strong>Udyam Assist Number / Udyam Registration number</strong> is mandatory</li>
+                    <li><strong>Credit Information report (CIBIL)</strong> of the applicant to be generated and analysed at the time of sanction, irrespective of amount</li>
+                    <li><strong>No minimum credit score</strong> has been prescribed under the scheme</li>
+                    <li>Rejection of the application shall be based on:
+                        <ul>
+                            <li><strong>Negative accounts</strong> viz., written off, settled, restructured (except COVID-19/Natural calamities/Govt mandated), devolved, Invoked, settled post written off cases, reported in <strong>last 36 months</strong></li>
+                        </ul>
+                    </li>
+                    <li><strong>Unit Visit:</strong> Pre &amp; Post sanction unit visit to be done</li>
+                    <li><strong>Time Limit:</strong> Credit decision must be made within <strong>14 working days</strong> of receiving a PM Vishwakarma loan application</li>
+                    <li>Branches must <strong>verify Bank Account Number and IFSC code</strong> of beneficiaries before processing transactions</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Important FAQs:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Can lower loan amount be sanctioned?</strong> Yes, in range of ₹50,000 to ₹1,00,000 based on assessment</li>
+                        <li><strong>No need to obtain physical PMV certificate/id card</strong> for processing loan - online confirmation sufficient</li>
+                        <li><strong>No separate insurance</strong> for stocks/equipment required</li>
+                        <li><strong>Quotation for raw material/machinery</strong> not required - undertaking from borrower sufficient</li>
+                        <li><strong>Rejected applications</strong> can be reopened for reprocessing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 10. Summary - PM Vishwakarma at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>PM Vishwakarma Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Eligible Trades</strong></td><td>Tailor, Washerman, Barber, Cobbler, Carpenter, Blacksmith, Goldsmith, Potter, Mason, etc.</td></tr>
+                            <tr><td><strong>Min Age</strong></td><td>18 years</td></tr>
+                            <tr><td><strong>1st Tranche</strong></td><td>₹50,000 - ₹1,00,000</td></tr>
+                            <tr><td><strong>2nd Tranche</strong></td><td>Up to ₹2,00,000</td></tr>
+                            <tr><td><strong>Total Loan</strong></td><td>Maximum ₹3,00,000</td></tr>
+                            <tr><td><strong>Margin</strong></td><td>Nil</td></tr>
+                            <tr><td><strong>1st Tranche Repayment</strong></td><td>18 Monthly Instalments</td></tr>
+                            <tr><td><strong>2nd Tranche Repayment</strong></td><td>30 Monthly Instalments</td></tr>
+                            <tr><td><strong>Concessional ROI</strong></td><td>5% (after subvention)</td></tr>
+                            <tr><td><strong>Collateral</strong></td><td>Nil</td></tr>
+                            <tr><td><strong>Credit Guarantee</strong></td><td>CGTMSE (No fee from borrower)</td></tr>
+                            <tr><td><strong>Lock-in Period</strong></td><td>9 months</td></tr>
+                            <tr><td><strong>Min CIBIL Score</strong></td><td>Not prescribed</td></tr>
+                            <tr><td><strong>TAT</strong></td><td>14 working days</td></tr>
+                            <tr><td><strong>Pre-payment Penalty</strong></td><td>Nil (after 6 months)</td></tr>
+                            <tr><td><strong>Udyam Registration</strong></td><td>Mandatory</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 11. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to PM Vishwakarma in this circular</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to PM Vishwakarma in this circular</li>
+                            <li>Existing scheme guidelines continue</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

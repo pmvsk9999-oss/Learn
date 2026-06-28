@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>APGB Kisan Vahan Scheme - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-purple { background: #e8d4f0; color: #6f42c1; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🚜</span>
+                        APGB Kisan Vahan Scheme - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 21.08.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Circular:</span> Cir. No: 167 dt.21.08.2025</span>
+                <span class="meta-item"><span class="meta-label">Reference:</span> Credit/48</span>
+                <span class="meta-item"><span class="meta-label">Board Approval:</span> Resolution No. 224 dt.05.08.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1MuPqK1CZwdXMb9qlOFmPU3NDBxjV7TgY" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>APGB Kisan Vahan Scheme</strong> aims to empower farmers by enabling them to invest in <strong>transport and logistics support</strong> essential for agricultural produce and operations. This scheme is an important step toward diversifying our agricultural credit portfolio and improving farmers' productivity and income.
+                    </p>
+                </div>
+
+                <h3>📌 Objective</h3>
+                <ul class="rule-list">
+                    <li>To provide financial assistance for purchase of <strong>brand new vehicles</strong> for transportation of agricultural inputs and outputs</li>
+                    <li>To encourage farmers to go for <strong>investment credit</strong> beyond production credit</li>
+                    <li>To support farmers for purchase of farm equipment, farm implements, transport vehicles, 4 wheelers, etc.</li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Vehicles Covered:</strong></p>
+                    <ul class="rule-list">
+                        <li>Two wheelers</li>
+                        <li>Three wheeler carriages</li>
+                        <li>Jeep, Van and such other light motor vehicles</li>
+                        <li>Four wheelers for supervising agricultural operation/management of farm/estate</li>
+                        <li>For transportation of agricultural produce/inputs, labour, etc.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Not Permitted:</strong> RTO registration shall be under <strong>personal use only</strong> and not for commercial purposes. <strong>Yellow Board registration is NOT permitted</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: ELIGIBILITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>👥 2. Eligibility</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Age Criteria</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Age Requirements</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Minimum Entry Age</strong></td><td>21 Years</td></tr>
+                            <tr><td><strong>Maximum Entry Age</strong></td><td>70 Years</td></tr>
+                            <tr><td><strong>Age at Loan Maturity</strong></td><td>Up to 70 Years</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Landholding Requirements</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Landholding Criteria</caption>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Type</th>
+                                <th>Minimum Landholding</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>2-Wheelers</strong></td><td>Minimum <strong>1 hectare</strong> of agricultural land</td></tr>
+                            <tr><td><strong>3/4-Wheelers</strong></td><td>Minimum <strong>2 hectares</strong> of agricultural land</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Income Criteria</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Income Requirements</caption>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Type</th>
+                                <th>Minimum Annual Income</th>
+                                <th>Income Proof Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2-Wheelers</strong></td>
+                                <td>No specific minimum</td>
+                                <td>Income Proof from Revenue Authorities / ITR <span class="tag tag-green">(if required)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>3/4-Wheelers</strong></td>
+                                <td><strong>₹2.00 Lakh</strong> per annum</td>
+                                <td>Income Proof from Revenue Authorities / ITR</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Income Proof Requirements <span class="tag tag-orange">Important</span></h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Income Proof Based on Loan Amount</caption>
+                        <thead>
+                            <tr>
+                                <th>Loan Amount</th>
+                                <th>Income Proof Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Up to ₹5 Lakh</strong></td>
+                                <td>Income Proof from <strong>Revenue Authorities</strong> <span class="tag tag-green">OR</span> <strong>ITR / if not possible thenBranch Manager or officer will arriave at farm budget</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Above ₹5 Lakh</strong></td>
+                                <td><strong>2 year ITR</strong> (Income Tax Returns) mandatory if not then income proof from Revenue autorities and also farm budget to be arrived by Branch head/Officer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Note:</strong> For loans <strong>above ₹5 Lakh</strong>, Income Tax Returns (ITR) are <strong>mandatory</strong>. For loans <strong>up to ₹5 Lakh</strong>, Income Proof from Revenue Authorities is acceptable.</p>
+                </div>
+
+                <h3>📌 Other Eligibility Criteria</h3>
+                <ul class="rule-list">
+                    <li>Should be an <strong>agriculturist</strong> with sufficient irrigated landholding</li>
+                    <li>Engaged in cultivation of <strong>commercial crops, food crops</strong> etc.</li>
+                    <li>Shall possess a valid permanent <strong>Driving License</strong></li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Driving License Condition:</strong></p>
+                    <ul class="rule-list">
+                        <li>The applicant shall possess a valid permanent Driving License</li>
+                        <li>However, loans can be sanctioned for purchase of 4 wheelers to eligible borrowers who do not have a valid driving license - <strong>shall engage a driver possessing valid driving license</strong></li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Note:</strong> Only <strong>brand-new vehicles</strong> are eligible. Cost incurred towards <strong>Life Tax, Registration Charges, Insurance premium and other accessories</strong> shall also be considered for arriving at loan quantum.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: LOAN QUANTUM & MARGIN - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 3. Loan Quantum &amp; Margin</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Quantum of Loan</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Loan Limits</caption>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Type</th>
+                                <th>Quantum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2-Wheelers</strong></td>
+                                <td>80% of invoice cost <strong>OR</strong> ₹1,50,000 (whichever is less)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3/4-Wheelers</strong></td>
+                                <td>80% of on-road price (including registration, insurance, road tax) <strong>OR</strong> ₹2.00 Crore (whichever is less)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Margin</h3>
+                <ul class="rule-list">
+                    <li><strong>20%</strong> of on-road price of vehicle cost including registration, insurance, road tax</li>
+                </ul>
+
+                <h3>📌 Net Take Home (Sustenance)</h3>
+                <ul class="rule-list">
+                    <li><strong>40%</strong> of Gross annual income</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: INTEREST RATES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 4. Interest Rates</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Base Rates</h3>
+                <ul class="rule-list">
+                    <li><strong>3/4-Wheelers:</strong> 11.00% p.a.</li>
+                    <li><strong>2-Wheelers:</strong> 12.00% p.a.</li>
+                </ul>
+
+                <h3>📌 Concessions</h3>
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Electric/Hybrid Vehicles:</strong></p>
+                    <ul class="rule-list">
+                        <li>Respective Sanctioning authority can extend <strong>0.25% concession</strong> for purchase of electric/hybrid vehicles</li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-purple">
+                    <p><strong>✅ Additional 0.50% Concession:</strong></p>
+                    <ul class="rule-list">
+                        <li>Respective Sanctioning authority can extend <strong>0.50% concession</strong> for loans up to ₹10.00 lakh where collateral security is provided in the form of:</li>
+                        <ul>
+                            <li><strong>100% Fixed Deposits</strong></li>
+                            <li><strong>OR</strong> Immovable property up to 100% of the loan amount</li>
+                            <li><strong>OR</strong> By continuing already mortgaged property (existing loan security shall not be released until vehicle loan is fully repaid)</li>
+                        </ul>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Note for Continuing Existing Mortgage:</strong> An <strong>affidavit</strong> must be obtained from the applicant confirming their acknowledgment and consent that the existing loan security will continue to be held by the bank until closure of the vehicle loan. <strong>Residual value</strong> must be adequate to cover the additional exposure.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: REPAYMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 5. Repayment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Repayment Tenure</caption>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Type</th>
+                                <th>Repayment Period</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>2-Wheelers</strong></td><td>3 - 5 Years</td></tr>
+                            <tr><td><strong>3/4-Wheelers</strong></td><td>5 - 7 Years</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <ul class="rule-list">
+                    <li>In <strong>Monthly / Quarterly / Half-yearly</strong> instalments depending on the income stream of the borrower</li>
+                    <li><strong>No moratorium</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: SECURITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 6. Security</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 2-Wheelers</h3>
+                <ul class="rule-list">
+                    <li><strong>Hypothecation</strong> of the two wheeler</li>
+                    <li><strong>Third party guarantor</strong> net worth not less than loan amount</li>
+                </ul>
+
+                <h3>📌 3/4-Wheelers</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Security Requirements</caption>
+                        <thead>
+                            <tr>
+                                <th>Loan Amount</th>
+                                <th>Security</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Up to ₹10 Lakh</strong></td>
+                                <td>• Hypothecation of vehicle<br>• Third party guarantor net worth not less than loan amount</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Above ₹10 Lakh</strong></td>
+                                <td>• Hypothecation of vehicle<br>• Third party guarantor net worth not less than loan amount<br>• <strong>Mortgage of land/other immovable property / term deposit</strong> of our Bank with value of <strong>100%</strong> of the total loan amount</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Waiver of Guarantor:</strong></p>
+                    <ul class="rule-list">
+                        <li>Respective sanctioning authority <strong>can waive the guarantor</strong> wherever the <strong>security is extended &amp; co-applicant joined</strong> in the loan transaction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: INSURANCE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 7. Insurance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>The vehicle should be <strong>insured comprehensively</strong> by the borrower with <strong>Bank clause</strong></li>
+                    <li>The <strong>sum insured</strong> shall not be less than the vehicle's cost</li>
+                    <li>The branch to explore the possibility of covering the vehicle with policy issued by our <strong>Bancassurance partners</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: CHARGES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 8. Charges</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Processing Charges</h3>
+                <ul class="rule-list">
+                    <li><strong>Up to ₹50,000:</strong> Nil</li>
+                    <li><strong>Above ₹50,000:</strong> <strong>1%</strong> of the loan limit + GST</li>
+                </ul>
+
+                <h3>📌 Other Charges</h3>
+                <ul class="rule-list">
+                    <li>As per the <strong>prevailing service charge guidelines</strong> issued by the Bank</li>
+                </ul>
+
+                <h3>📌 Stamp Duty</h3>
+                <ul class="rule-list">
+                    <li><strong>Loan Agreement:</strong> 0.5% of the loan amount (subject to max ₹2.00 lakh)</li>
+                    <li><strong>Guarantor Agreement:</strong> Stamp duty with max ₹100/-</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: CREDIT REPORTS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 9. Credit Reports</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>The credit history reports from credit rating companies such as <strong>CIBIL</strong> should be taken for all applicant/co-applicant(s) &amp; guarantor(s)</li>
+                    <li>Should form the part of <strong>due diligence / appraisal</strong></li>
+                    <li>All other guidelines shall be applicable as per <strong>CIC guidelines</strong> issued by the bank from time to time</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: DELEGATION POWERS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 10. Delegation Powers</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Sanctioning Authority (Amount in ₹ Lakh)</caption>
+                        <thead>
+                            <tr>
+                                <th>Sanctioning Authority</th>
+                                <th>Without Hubs/CPCs</th>
+                                <th>With Hubs/CPCs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>OJM Grade-I</td><td>2.00</td><td>2.00</td></tr>
+                            <tr><td>Manager Grade-II</td><td>5.00</td><td>5.00</td></tr>
+                            <tr><td>Senior Manager Grade-III</td><td>10.00</td><td>10.00</td></tr>
+                            <tr><td>Chief Manager Grade-IV</td><td>15.00</td><td>15.00</td></tr>
+                            <tr><td>Assistant General Manager Grade-V</td><td>20.00</td><td>20.00</td></tr>
+                            <tr><td>CAC headed by Regional Manager</td><td colspan="2">35.00</td></tr>
+                            <tr><td>CAC headed by HOD - Credit</td><td colspan="2">50.00</td></tr>
+                            <tr><td>CAC headed by General Manager - Credit</td><td colspan="2">100.00</td></tr>
+                            <tr><td>CAC headed by Chairman</td><td colspan="2">200.00</td></tr>
+                            <tr><td>Board</td><td colspan="2">Full Powers</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: DISBURSEMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 11. Disbursement</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>Loan amount along with margin amount should be paid <strong>directly to Dealers or suppliers</strong> by way of <strong>NEFT/RTGS</strong> only</li>
+                    <li>Bills/invoices <strong>duly signed by borrowers</strong> should be obtained &amp; held on record</li>
+                    <li>Along with the remittance, necessary papers for registering the vehicle in the name of the borrower and for registering <strong>Hire Purchase endorsement</strong> in Bank's favour should be sent to the dealer</li>
+                    <li>The <strong>Stamped receipt</strong> for full value of the asset is to be obtained and kept along with the loan papers</li>
+                </ul>
+
+                <h3>📌 Income Proof Required</h3>
+                <ul class="rule-list">
+                    <li><strong>Up to ₹5 lakhs:</strong> Income Proof from Revenue Authorities / ITR</li>
+                    <li><strong>Above ₹5 lakhs:</strong> ITR mandatory</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 12: DOCUMENTATION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 12. Documentation</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Pre-Sanction Documents</h3>
+                <ul class="rule-list">
+                    <li>Copies of land records regarding lands owned as certified by revenue authorities</li>
+                    <li>Original/certified copies of the title deeds and other required documents</li>
+                    <li>Valuation certificate of the land from a competent authority wherever required</li>
+                    <li>Proforma invoice in duplicate</li>
+                </ul>
+
+                <h3>📌 Other Documents Required</h3>
+                <ul class="rule-list">
+                    <li>Assets &amp; liability statements of the Borrower/s &amp; Surety/ies</li>
+                    <li>Letter of handing over of duplicate key</li>
+                    <li>Take delivery of vehicle Authorization letter</li>
+                    <li>Duly discharged deposit form (when term deposits offered as collateral)</li>
+                    <li>CIC Reports of the Borrower/s &amp; Surety</li>
+                    <li>Xerox copies of pattadar pass book, title deed passbook and adangal</li>
+                    <li>Land revenue receipt</li>
+                    <li>Original Invoice/Quotation for the vehicle</li>
+                    <li>Permanent driving license</li>
+                    <li>Sale deeds and link documents</li>
+                    <li>EC for 25/30 years</li>
+                    <li>Legal scrutiny report and search report from panel advocate</li>
+                    <li>Retainer advocate opinion</li>
+                    <li>Valuation report from approved Valuer (non-agriculture) / SRO (agriculture)</li>
+                    <li>Mortgage Annexures</li>
+                    <li>Blank transfer forms Form 29 &amp; 30 signed by the borrower</li>
+                </ul>
+
+                <h3>📌 Post Sanction Documents</h3>
+                <ul class="rule-list">
+                    <li>RC copy with bank hypothecation clause</li>
+                    <li>Copy of Insurance policy</li>
+                    <li>Blank transfer forms signed by the borrower</li>
+                    <li>Take delivery note</li>
+                    <li>Bills and duplicate key of the Vehicle</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 13: OTHER TERMS & CONDITIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 13. Other Terms &amp; Conditions</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li>Repayment capacity should be assessed by taking into consideration of the <strong>existing/proposed liabilities</strong> and the commitments for the repayment</li>
+                    <li>Ensure <strong>hypothecation charge</strong> in favour of the bank is recorded in the RC book at the time of <strong>first registration</strong> itself by the Registration Authority</li>
+                    <li>The vehicle should be inspected:
+                        <ul>
+                            <li><strong>At least once in six months</strong> if the account is regular</li>
+                            <li><strong>Once in a quarter</strong> if the account has become NPA</li>
+                        </ul>
+                    </li>
+                    <li><strong>IRAC Norms:</strong> Asset classification shall be carried out as per the prevailing IRAC norms of the Bank</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 14: SCHEME CODES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 14. Scheme Codes</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Scheme Codes for Kisan Vahan</caption>
+                        <thead>
+                            <tr>
+                                <th>Scheme Code</th>
+                                <th>Parameter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>KVLTW</strong></td><td>APGB KISAN VEHICLE LOAN TWO WHEELER</td></tr>
+                            <tr><td><strong>KVLFW</strong></td><td>APGB KISAN VEHICLE LOAN THREE/FOUR WHEELER</td></tr>
+                            <tr><td><strong>KVLET</strong></td><td>APGB KISAN VEHICLE LOAN ELECTRIC TWO WHEELER</td></tr>
+                            <tr><td><strong>KVLEF</strong></td><td>APGB KISAN VEHICLE LOAN ELECTRIC THREE/FOUR WHEELER</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 15: SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 15. Quick Reference - Kisan Vahan at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>APGB Kisan Vahan Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Purpose</strong></td><td>Transport of agricultural inputs/outputs</td></tr>
+                            <tr><td><strong>Min Entry Age</strong></td><td>21 Years</td></tr>
+                            <tr><td><strong>Max Entry Age</strong></td><td>70 Years</td></tr>
+                            <tr><td><strong>2W Land Requirement</strong></td><td>1 Hectare</td></tr>
+                            <tr><td><strong>3/4W Land Requirement</strong></td><td>2 Hectares</td></tr>
+                            <tr><td><strong>Min Income (3/4W)</strong></td><td>₹2.00 Lakh/annum</td></tr>
+                            <tr><td><strong>Income Proof (Up to ₹5L)</strong></td><td>Revenue Authorities / ITR</td></tr>
+                            <tr><td><strong>Income Proof (Above ₹5L)</strong></td><td>ITR Mandatory</td></tr>
+                            <tr><td><strong>2-Wheeler Max Loan</strong></td><td>₹1.50 Lakh</td></tr>
+                            <tr><td><strong>3/4-Wheeler Max Loan</strong></td><td>₹2.00 Crore</td></tr>
+                            <tr><td><strong>Margin</strong></td><td>20% of on-road price</td></tr>
+                            <tr><td><strong>3/4-Wheeler ROI</strong></td><td>11.00% p.a.</td></tr>
+                            <tr><td><strong>2-Wheeler ROI</strong></td><td>12.00% p.a.</td></tr>
+                            <tr><td><strong>ROI Concessions</strong></td><td>0.25% (EV/Hybrid), 0.50% (100% Deposit/Property)</td></tr>
+                            <tr><td><strong>Repayment (2W)</strong></td><td>3-5 Years</td></tr>
+                            <tr><td><strong>Repayment (3/4W)</strong></td><td>5-7 Years</td></tr>
+                            <tr><td><strong>Processing Fee</strong></td><td>Up to ₹50K: Nil | Above ₹50K: 1%</td></tr>
+                            <tr><td><strong>Security (2W)</strong></td><td>Hypothecation + Guarantor</td></tr>
+                            <tr><td><strong>Security (3/4W Up to ₹10L)</strong></td><td>Hypothecation + Guarantor</td></tr>
+                            <tr><td><strong>Security (3/4W Above ₹10L)</strong></td><td>Hypothecation + Guarantor + 100% Property/Deposit</td></tr>
+                            <tr><td><strong>Net Take Home</strong></td><td>40% of Gross Annual Income</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Housing Top-Up Loan - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🏠</span>
+                        Housing Top-Up Loan - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION & PURPOSE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction &amp; Purpose</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>Housing Top-Up Loan</strong> is an additional loan facility available to existing home loan customers to meet their personal needs like expenditure on education, marriage, health care, renovation/furnishing of the house, etc., <strong>other than speculative purposes</strong>.
+                    </p>
+                </div>
+
+                <h3>📌 Key Features</h3>
+                <ul class="rule-list">
+                    <li>Available to <strong>existing home loan customers</strong> with satisfactory repayment record of at least <strong>one year</strong></li>
+                    <li>Possession of the house should have been taken by the customer</li>
+                    <li><strong>Valid mortgage</strong> should have been created in favor of the Bank</li>
+                    <li>No documentary evidence for end use of funds will be insisted upon</li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Note:</strong> Repayment track record of the borrower in other Bank/HFCs will continue to be considered for Home Top-up loan eligibility in case of <strong>Takeover loans</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: ELIGIBILITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>👥 2. Eligibility</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Eligible Borrowers</h3>
+                <ul class="rule-list">
+                    <li>All <strong>existing Home Loan customers</strong> with a <strong>satisfactory and regular repayment record of at least one year</strong></li>
+                    <li>Possession of the house has been taken by the customer</li>
+                    <li><strong>Valid mortgage</strong> has been created in favor of the Bank</li>
+                </ul>
+
+                <h3>📌 Applicants/Co-Applicants</h3>
+                <ul class="rule-list">
+                    <li>The applicants/co-applicants, who are the <strong>owners/co-owners of the property</strong>, will mandatorily join the proposed Top-up loan</li>
+                    <li>Home Loan borrowers may also add <strong>close family members</strong> such as Spouse, children, Parents, and siblings as Co-borrower/guarantor</li>
+                    <li>Income of such family members may be considered for arriving at <strong>EMI/NMI ratio</strong></li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 For Takeover Loans:</strong> Repayment track record of the borrower in other Bank/HFCs will be considered for eligibility (one year need not be with our Bank only).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: LOAN QUANTUM & LTV - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 3. Loan Quantum &amp; LTV</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Loan Amount</h3>
+                <ul class="rule-list">
+                    <li><strong>Minimum:</strong> ₹2.00 Lakh</li>
+                    <li><strong>Maximum:</strong> ₹60.00 Lakh</li>
+                    <li>Loan amount beyond ₹60 Lakh requires <strong>Head Office approval</strong></li>
+                </ul>
+
+                <h3>📌 Eligible Loan &amp; LTV</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>LTV Norms for Top-Up Loan</caption>
+                        <thead>
+                            <tr>
+                                <th>Total Loan Amount (Existing + Top-Up)</th>
+                                <th>Maximum LTV</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Up to ₹30 Lakh</td><td>90%</td></tr>
+                            <tr><td>₹30 Lakh to ₹75 Lakh</td><td>80%</td></tr>
+                            <tr><td>Above ₹75 Lakh</td><td>75%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; color: #6a8aaa;">
+                    LTV calculated on <strong>current realizable value</strong> of the underlying property assessed by empaneled valuer.<br>
+                    Upward revision in Market Value considered for LTV only after <strong>1 year</strong> from date of sanction of home loan or sale deed execution date (whichever later).
+                </p>
+
+                <h3>📌 Important Notes</h3>
+                <ul class="rule-list">
+                    <li>For loan above ₹75 Lakh (existing + proposed), <strong>two valuation reports</strong> from two different empaneled valuers required</li>
+                    <li>At any point of time, <strong>not more than two loans</strong> will be allowed under the scheme</li>
+                    <li>Sum of the two loans should not exceed <strong>₹60 Lakh</strong></li>
+                    <li><strong>No restriction</strong> on gap between two loans</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: REPAYMENT TENOR - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 4. Repayment Tenor</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Maximum Tenor <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-orange">
+                    <p><strong>As per Cir.47 dt.30.05.2025:</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        The maximum permissible tenure of the Top-Up loan will be the <strong>residual tenure of underlying Housing Loan</strong> or <strong>20 years</strong>, whichever is <strong>lower</strong>.
+                    </p>
+                </div>
+
+                <ul class="rule-list">
+                    <li>Loan should be liquidated before the <strong>younger of the borrower/co-borrower</strong> attains <strong>70 years</strong> (whose income has been taken into account for sanction)</li>
+                    <li>Subject to availability of <strong>sufficient, regular and continuous source of income</strong> for servicing the loan EMI's</li>
+                    <li>Borrower can opt for a <strong>lower tenure</strong> if desired</li>
+                </ul>
+
+                <h3>📌 Important Note</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Since the top-up loan is linked to the main housing loan, the loan shall not be running post closure of the existing housing loan.</strong></p>
+                    <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">
+                        If a customer requires a loan for higher tenure, possibility of sanctioning the loan under <strong>Loan Against the Mortgage of Property</strong> may be explored.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: INTEREST RATES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 5. Interest Rates</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Top-Up Interest Rate <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-orange">
+                    <p><strong>As per Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025:</strong></p>
+                    <p style="font-size: 15px; color: #1a3a5a; margin-top: 4px;">
+                        <strong>Top-up ROI = Housing Loan ROI (as per current Rate of Interest Circular based on CIBIL score of applicant/co-applicant) + 1%</strong>
+                    </p>
+                </div>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Example:</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a;">
+                        If a customer has a running Housing loan with ROI of 9.00% but <strong>current rate</strong> of housing loan based on the applicant/co-applicant CIBIL score is <strong>8.50%</strong> (as on date of sanction of top-up application),<br>
+                        <strong>Top-up ROI = 8.50% + 1% = 9.50%</strong>
+                    </p>
+                </div>
+
+                <h3>📌 Pre-Payment / Pre-Closure</h3>
+                <ul class="rule-list">
+                    <li>A prepayment charge of <strong>1% on the outstanding loan amount</strong> will be applicable if the loan is closed through <strong>takeover by other banks or financial institutions</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: SECURITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 6. Security &amp; Documentation</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Security</h3>
+                <ul class="rule-list">
+                    <li><strong>Extension of mortgage</strong> on the residential property already mortgaged with the Bank will be mandatory in all cases</li>
+                    <li>Latest income proof, valuation and <strong>Search Report for the intervening period</strong> of the mortgaged property to be obtained</li>
+                    <li>Extension of mortgage on the property to be created</li>
+                </ul>
+
+                <h3>📌 CERSAI</h3>
+                <ul class="rule-list">
+                    <li><strong>To be registered immediately</strong> after creation of extension of mortgage</li>
+                </ul>
+
+                <h3>📌 Set of Documents Required</h3>
+                <ul class="rule-list">
+                    <li>Application form</li>
+                    <li>Appraisal</li>
+                    <li>Arrangement Letter</li>
+                    <li>Demand Promissory Note / D.P. Note Delivery Letter</li>
+                    <li>Personal Loan Agreement</li>
+                    <li><strong>Deed of further charge</strong> (extension of Mortgage)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: CREDIT SCORE & RELAXATIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 7. Credit Score &amp; Relaxations</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Credit Score</h3>
+                <ul class="rule-list">
+                    <li><strong>Minimum CIBIL Score:</strong> 650</li>
+                </ul>
+
+                <h3>📌 Relaxations</h3>
+                <ul class="rule-list">
+                    <li>As per <strong>Credit Information Report guidelines</strong></li>
+                </ul>
+
+                <h3>📌 EMI/NMI Ratio</h3>
+                <ul class="rule-list">
+                    <li><strong>Same as Housing Loan</strong> (55% to 70% based on annual income)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: OTHER TERMS & CONDITIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 8. Other Terms &amp; Conditions</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 For Takeover Loans</h3>
+                <ul class="rule-list">
+                    <li>In case of home loans taken-over by us from other banks, <strong>no need to wait for another one year</strong> to verify the satisfactory record of repayment</li>
+                    <li>Repayment record of the proposed borrower in the <strong>other Bank/FI</strong> should be taken into consideration</li>
+                    <li><strong>One year repayment record does not mean it has to be in our Bank only</strong></li>
+                </ul>
+
+                <h3>📌 Account Opening</h3>
+                <ul class="rule-list">
+                    <li>An account should be opened for home loan borrowers, along with the proposed applicants and guarantors</li>
+                </ul>
+
+                <h3>📌 Advance Payments</h3>
+                <ul class="rule-list">
+                    <li>The proposal may be considered in cases where the borrower has made <strong>advance payments</strong> in place of regular EMIs during the preceding 12 months</li>
+                    <li>Ensure the account is <strong>not classified under IRAC Norms</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 9. Summary - Top-Up Loan at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Housing Top-Up Loan Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Purpose</strong></td><td>Education, Marriage, Healthcare, Renovation, etc. (Non-speculative)</td></tr>
+                            <tr><td><strong>Eligibility</strong></td><td>Existing Home Loan customers with 1 year satisfactory repayment</td></tr>
+                            <tr><td><strong>Min Loan Amount</strong></td><td>₹2.00 Lakh</td></tr>
+                            <tr><td><strong>Max Loan Amount</strong></td><td>₹60.00 Lakh</td></tr>
+                            <tr><td><strong>LTV (Up to ₹30L)</strong></td><td>90%</td></tr>
+                            <tr><td><strong>LTV (₹30L-75L)</strong></td><td>80%</td></tr>
+                            <tr><td><strong>LTV (Above ₹75L)</strong></td><td>75%</td></tr>
+                            <tr><td><strong>Max Tenor</strong></td><td>Lower of (Residual Tenure of HL) OR 20 years</td></tr>
+                            <tr><td><strong>ROI</strong></td><td>Current HL ROI (based on CIBIL) + 1%</td></tr>
+                            <tr><td><strong>Min CIBIL Score</strong></td><td>650</td></tr>
+                            <tr><td><strong>Pre-payment Penalty</strong></td><td>1% if taken over by other Bank/FI</td></tr>
+                            <tr><td><strong>Security</strong></td><td>Extension of Mortgage on existing property</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 10. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>ROI Clarified:</strong> Housing loan ROI as per current Rate of Interest Circular (based on CIBIL score) + 1%</li>
+                            <li><strong>Tenure Clarified:</strong> Restricted to residual tenure of existing housing loan or 20 years (whichever lower)</li>
+                            <li><strong>Top-up loan shall not run post closure of existing housing loan</strong></li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to Top-Up Loan in this circular</li>
+                            <li>Existing norms continue</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

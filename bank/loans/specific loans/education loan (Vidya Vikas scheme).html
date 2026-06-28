@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Education Loan (Vidya Vikas) - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🎓</span>
+                        Education Loan (Vidya Vikas) - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>Education Loan (Vidya Vikas Scheme)</strong> is designed to provide financial support to <strong>deserving meritorious students</strong> for pursuing higher education in India and Abroad.
+                    </p>
+                </div>
+
+                <h3>📌 Student Eligibility</h3>
+                <ul class="rule-list">
+                    <li>Should be an <strong>Indian National</strong> (including NRI)</li>
+                    <li>For <strong>PIO/OCI</strong> and students born abroad (when parents on deputation with Foreign Government/Government agencies), loans can be considered for <strong>studies in India only</strong></li>
+                    <li>Should have secured admission to a higher education course in <strong>recognized Institutions</strong> in India or Abroad through <strong>Entrance Test / Merit Based Selection</strong> after completion of HSC (10+2 or equivalent)</li>
+                    <li>Where no Entrance Test/Merit based selection → <strong>minimum 60% marks</strong> in aggregate in earlier academic examinations</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Management Quota Eligibility <span class="amendment-badge">🔄 Amended</span></strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        <strong>As per Cir.132 dt.05.07.2025:</strong>
+                    </p>
+                    <ul class="rule-list">
+                        <li>Students who appeared in Entrance Test, secured passing marks but could not get admission due to lower ranking → <strong>eligible</strong></li>
+                        <li>Minimum <strong>60% marks</strong> in the last qualifying exam <strong>mandatory</strong>
+                            <ul>
+                                <li>For PG courses: 60% in graduation</li>
+                                <li>For Graduate courses: 60% in 12th class</li>
+                            </ul>
+                        </li>
+                        <li><strong>RCAC</strong> (Regional Manager level Credit Approval Committee) can consider <strong>relaxation of up to 5%</strong> (i.e., minimum <strong>55% marks</strong>) based on merits</li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Note:</strong> Customers who are visually challenged / persons with disabilities are <strong>not barred</strong> from availing loans if they fulfill scheme specific criteria.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: COURSES ELIGIBLE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📚 2. Courses Eligible</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 In India</h3>
+                <ul class="rule-list">
+                    <li>Courses leading to <strong>Graduate/Post-Graduate Diploma and Degree</strong> conducted by colleges/universities recognized by UGC/Government/AICTE/AIBMS/ICMR, etc.</li>
+                    <li>Courses like <strong>ICWA, CA, CFA</strong>, etc.</li>
+                    <li>Courses conducted by <strong>IIM, IIT, IISc, XLRI, NIFT, NID</strong>, etc.</li>
+                    <li>Approved Courses offered in India by <strong>reputed foreign universities</strong></li>
+                    <li>Regular Degree/Diploma Courses like <strong>Aeronautical, shipping</strong>, etc., Degree/Diploma in Nursing approved by Director General of Civil Aviation/Shipping/Indian Nursing Council</li>
+                    <li><strong>Teacher Training Course / Nursing Courses / B.Ed.</strong> from colleges/institutes/universities approved by Central/State Government</li>
+                </ul>
+
+                <h3>📌 In Abroad</h3>
+                <ul class="rule-list">
+                    <li><strong>Graduation:</strong> Job oriented professional/Technical courses offered by reputed universities</li>
+                    <li><strong>Post-graduation:</strong> MCA, MBA, MS, etc.</li>
+                    <li>Job oriented professional/technical <strong>Post Graduate Diploma/Certificate</strong> courses</li>
+                    <li><strong>Doctorate Programmes (Ph.D.)</strong> courses</li>
+                    <li>Courses conducted by <strong>CIMA</strong> (Chartered Institute of Management Accountants) - London, <strong>CPA</strong> (Certified Public Accountant) in USA, etc.</li>
+                    <li>Degree/diploma courses like <strong>aeronautical, shipping</strong> etc. recognized by competent regulatory bodies in India/abroad</li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Not Eligible:</strong> <span class="tag tag-red">No certification course</span> is eligible to be considered under Education Loan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: EXPENSES CONSIDERED - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 3. Expenses Considered for Loan</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <ul class="rule-list">
+                    <li>Fee payable to colleges / hostel</li>
+                    <li>Examination / Library / Laboratory fee</li>
+                    <li>Travel expenses / passage money for studies abroad</li>
+                    <li>Insurance premium for student borrower</li>
+                    <li>Caution deposit, Building fund / refundable deposit (≤ 10% of total tuition fees)</li>
+                    <li>Purchase of books/equipment/instruments/uniform</li>
+                    <li>Purchase of computer at reasonable cost (if required for course)</li>
+                    <li>Academic and maintenance fees, study tours, project work, thesis, exchange programme, etc.</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Capping on Expenses:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Caution deposit/Building fund:</strong> ≤ 10% of total tuition fees</li>
+                        <li><strong>Books/Equipment/Computer/Miscellaneous:</strong> ≤ 20% of total tuition fees</li>
+                        <li>For abroad studies: Estimates as per college/university schedule</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: LOAN QUANTUM & MARGIN - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 4. Loan Quantum &amp; Margin</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Maximum Loan Limit</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Maximum Loan Limits</caption>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Maximum Limit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Study in India (Other than Medicine)</strong></td><td>₹50.00 Lakh</td></tr>
+                            <tr><td><strong>Study in India (Medicine - MBBS)</strong></td><td>₹100.00 Lakh</td></tr>
+                            <tr><td><strong>Study in India (PG - Medicine)</strong></td><td>₹150.00 Lakh</td></tr>
+                            <tr><td><strong>Study Abroad</strong></td><td>₹100.00 Lakh</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Margin Requirements</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Margin Norms</caption>
+                        <thead>
+                            <tr>
+                                <th>Loan Limit</th>
+                                <th>Study in India</th>
+                                <th>Study Abroad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Up to ₹4.00 Lakh</td><td>Nil</td><td>Nil</td></tr>
+                            <tr><td>₹4.00 Lakh to ₹7.50 Lakh</td><td>5%</td><td>15%</td></tr>
+                            <tr><td>Above ₹7.50 Lakh</td><td>15%</td><td>15%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; color: #6a8aaa;">Margin is Nil for loans up to ₹7.50 Lakh if covered under Credit Guarantee. Scholarship/assistantship to be included in margin.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: SECURITY & COLLATERAL - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 5. Security &amp; Collateral</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Collateral Security Requirements</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Collateral Norms</caption>
+                        <thead>
+                            <tr>
+                                <th>Loan Amount</th>
+                                <th>Collateral Security Requirements</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Up to ₹7.50 Lakh</strong></td>
+                                <td><span class="tag tag-green">No security</span> (Covered under CGFSEL)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>₹7.50 Lakh to ₹25 Lakh</strong></td>
+                                <td>
+                                    • Mortgage of SARFAESI compliant urban/semi-urban/rural property (150%)<br>
+                                    OR<br>
+                                    • Mortgage of agricultural property (150%)<br>
+                                    OR<br>
+                                    • Bank Deposit (120%)<br>
+                                    OR<br>
+                                    • Combination of above
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Above ₹25 Lakh</strong></td>
+                                <td>
+                                    • Mortgage of SARFAESI compliant property (150%)<br>
+                                    OR<br>
+                                    • Bank Deposit (120%)<br>
+                                    OR<br>
+                                    • Combination of above
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Management Quota Collateral <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-orange">
+                    <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        <strong>For Management Quota or any similar quota where seat is allotted not based on entrance test:</strong>
+                    </p>
+                    <ul class="rule-list">
+                        <li><strong>Up to ₹7.50 Lakh:</strong> Collateral security <strong>required</strong> (unlike merit students who get CGFSEL coverage)</li>
+                        <li>Mortgage of SARFAESI compliant urban/semi-urban/rural property (150%)</li>
+                        <li>OR Mortgage of agricultural property (150%)</li>
+                        <li>OR Bank Deposit (120%)</li>
+                        <li>OR Combination of above</li>
+                    </ul>
+                </div>
+
+                <h3>📌 Guarantee</h3>
+                <ul class="rule-list">
+                    <li><strong>Up to ₹4 Lakh:</strong> Nil</li>
+                    <li><strong>Above ₹4 Lakh:</strong> Third party guarantee of worth <strong>150%</strong> of loan amount</li>
+                    <li>For loans up to ₹7.50 Lakh covered under <strong>CGFSEL</strong>, no third party guarantor required</li>
+                    <li>If borrower eligible under <strong>CSIS</strong>, education loans up to ₹7.50 Lakh <strong>mandatorily covered under CGFSEL</strong> → no third party guarantee</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: REPAYMENT & MORATORIUM - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 6. Repayment &amp; Moratorium</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Moratorium Period</h3>
+                <ul class="rule-list">
+                    <li><strong>Course Period + 1 Year</strong></li>
+                </ul>
+
+                <h3>📌 Extension of Moratorium</h3>
+                <ul class="rule-list">
+                    <li>If student not able to complete course within schedule → extension up to <strong>2 years</strong> with prior approval of <strong>next higher level authority</strong></li>
+                    <li>If unable to complete for reasons beyond control → extension as deemed necessary with prior approval from <strong>next higher level authority</strong></li>
+                    <li>For students setting up <strong>start-up units</strong> → additional moratorium up to <strong>2 years</strong> during incubation period</li>
+                    <li>For spells of under-employment/unemployment (max 6 months at a time) → approval authority: <strong>General Manager - Credit</strong></li>
+                </ul>
+
+                <h3>📌 Repayment</h3>
+                <ul class="rule-list">
+                    <li>Maximum <strong>180 Equated Monthly Installments</strong> (excluding moratorium period)</li>
+                    <li><strong>Simple interest</strong> during moratorium period</li>
+                    <li><strong>Compound interest</strong> post completion of moratorium period</li>
+                    <li><strong>ROI concession of 1%</strong> for borrowers who have repaid entire interest during moratorium period</li>
+                    <li>Interest payment during moratorium period is <strong>optional</strong> (but recommended to reduce burden)</li>
+                </ul>
+
+                <h3>📌 Top-up Loans</h3>
+                <ul class="rule-list">
+                    <li>Students pursuing higher studies after initial course → second (Top-Up) loan within overall limit</li>
+                    <li>If availed during moratorium period of first loan → repayment starts after completion of second course and moratorium</li>
+                    <li>If no second loan taken due to scholarships/low fees → moratorium extended for duration of higher studies</li>
+                    <li><strong>NOC mandatory</strong> from existing lender if second loan taken from another bank</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: INTEREST RATES & CHARGES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 7. Interest Rates &amp; Charges</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Interest Rates</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Education Loan Interest Rates</caption>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Interest Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Vidyalakshmi</strong></td><td>9.25%</td></tr>
+                            <tr><td><strong>With 100% Cash Margin</strong></td><td>10.00%</td></tr>
+                            <tr><td><strong>Loans up to ₹7.50 Lakh</strong></td><td>10.50%</td></tr>
+                            <tr><td><strong>Urban Collateral Security</strong></td><td>10.50%</td></tr>
+                            <tr><td><strong>Rural/Semi-Urban Property Collateral</strong></td><td>11.50%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Processing Charges <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-orange">
+                    <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <caption>Revised Processing Charges</caption>
+                            <thead>
+                                <tr>
+                                    <th>Loan Limit</th>
+                                    <th>Processing Charges</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Up to ₹7.50 Lakh</strong></td><td><span class="tag tag-green">Nil</span></td></tr>
+                                <tr><td><strong>Above ₹7.50 Lakh</strong></td><td>0.6% of limit sanctioned (Maximum ₹25,000)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3>📌 Penal Charges</h3>
+                <ul class="rule-list">
+                    <li>For loans above ₹50,000: <strong>2% per annum</strong> on overdue amount + GST (18%)</li>
+                    <li>Penal charges <strong>shall not be capitalized</strong></li>
+                </ul>
+
+                <h3>📌 Interest Subvention</h3>
+                <ul class="rule-list">
+                    <li><strong>PRADHAN MANTRI UCHCHATAR SHIKSHA PROTSAHAN (PM-USP) YOJANA</strong> will be provided to all eligible students pursuing education in India as applicable</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: CREDIT SCORE & RELAXATIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 8. Credit Score &amp; Relaxations</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Credit Score</h3>
+                <ul class="rule-list">
+                    <li>Credit Report from either of <strong>CIBIL/Equifax/Experian/CRIF</strong> for all borrowers/guarantors</li>
+                    <li>Minimum credit score: <strong>600</strong> for applicant/co-applicant(s)/guarantor(s)</li>
+                    <li><strong>-1 or NTC</strong> also acceptable</li>
+                    <li><strong>No adverse remarks</strong> such as suit filed/written off/settled/Post WO Settled/Account Purchased</li>
+                </ul>
+
+                <h3>📌 Relaxations</h3>
+                <ul class="rule-list">
+                    <li>As per <strong>Credit Information Report guidelines</strong></li>
+                </ul>
+
+                <h3>📌 General Manager - Credit</h3>
+                <ul class="rule-list">
+                    <li>Empowered to consider <strong>any relaxations or deviations</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: PM-VIDYALAXMI SCHEME - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 9. PM-Vidyalaxmi Scheme</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>PM-Vidyalaxmi</strong> is a central sector scheme approved by Union Cabinet on 06.11.2024 to provide <strong>financial support to meritorious students</strong> for pursuing quality higher education in <strong>Quality Higher Education Institutes (QHEIs)</strong>.
+                    </p>
+                </div>
+
+                <h3>📌 Key Features</h3>
+                <ul class="rule-list">
+                    <li>Supersedes IBA Model Education Loan for Premier Institutions</li>
+                    <li>Applicable only for loans sanctioned for pursuing higher education in <strong>QHEIs</strong> (list of 860 institutes)</li>
+                    <li>Admission should be through <strong>open competition or merit basis</strong></li>
+                    <li><strong>No capping</strong> on Maximum Limit</li>
+                    <li><strong>No Margin</strong> required</li>
+                    <li>Loan Term: <strong>Course Period + 1 Year + 15 Years</strong></li>
+                    <li>Repayment: Maximum <strong>15 years</strong></li>
+                </ul>
+
+                <h3>📌 Interest Subvention</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Interest Subvention under PM-Vidyalaxmi</caption>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Technical/Professional Courses</th>
+                                <th>Other Courses</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Annual Income up to ₹4.50 Lakh</strong></td>
+                                <td>100% Interest Subvention (PM-USP-CSIS)</td>
+                                <td>3% Interest Subvention (PM-Vidyalaxmi)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Annual Income ₹4.50 Lakh to ₹8.00 Lakh</strong></td>
+                                <td>3% Interest Subvention (PM-Vidyalaxmi)</td>
+                                <td>3% Interest Subvention (PM-Vidyalaxmi)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; color: #6a8aaa;">Interest subvention for disbursed total principal loan amount <strong>upto ₹10 Lakh only</strong>. Maximum 1 lakh subventions per year.</p>
+
+                <h3>📌 Other Key Points</h3>
+                <ul class="rule-list">
+                    <li><strong>No collateral security</strong> required</li>
+                    <li><strong>No documentation charges</strong></li>
+                    <li><strong>No maintenance charges</strong></li>
+                    <li><strong>No inspection charges</strong></li>
+                    <li><strong>No prepayment penalty</strong></li>
+                    <li>All loans up to <strong>₹7.50 Lakh</strong> eligible for <strong>CGFSEL</strong></li>
+                    <li>Application must be routed through <strong>PM-Vidyalaxmi portal</strong> (<a href="https://pmvidyalaxmi.co.in/" target="_blank">https://pmvidyalaxmi.co.in/</a>)</li>
+                    <li>Disbursement directly to <strong>institution only</strong> (not to student account)</li>
+                    <li>Turn Around Time: <strong>10 days</strong></li>
+                    <li>Application fee: <strong>₹200 + GST</strong> to be borne by student after successful disbursement</li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>⚠️ Important:</strong></p>
+                    <ul class="rule-list">
+                        <li>Student availing any other Central/State Government Scholarship or interest subvention scheme <strong>NOT eligible</strong></li>
+                        <li>Interest subvention and credit guarantee <strong>NOT available</strong> to students who discontinue midstream or expelled</li>
+                        <li>Exception: Discontinuation due to <strong>medical grounds</strong> (with documentation)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: OTHER CONDITIONS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 10. Other Conditions</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li><strong>Insurance:</strong> Life insurance for student <strong>mandatory</strong></li>
+                    <li><strong>CERSAI:</strong> Mortgage particulars must be registered immediately upon creation</li>
+                    <li><strong>Reimbursement:</strong> Fee paid prior to sanction (gap ≤ 6 months) may be considered with documentary proof</li>
+                    <li><strong>Rejection:</strong> With concurrence of next higher authority and reason to be conveyed to student</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 All education loan applications (Normal, Abroad &amp; PM-Vidyalaxmi) shall be routed through <strong>PM-Vidyalaxmi portal</strong> mandatorily.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 11. Summary - Education Loan at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Education Loan Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Max Loan (India - Medicine PG)</strong></td><td>₹150 Lakh</td></tr>
+                            <tr><td><strong>Max Loan (Abroad)</strong></td><td>₹100 Lakh</td></tr>
+                            <tr><td><strong>Moratorium</strong></td><td>Course Period + 1 Year</td></tr>
+                            <tr><td><strong>Repayment</strong></td><td>180 EMIs (max)</td></tr>
+                            <tr><td><strong>Min CIBIL Score</strong></td><td>600</td></tr>
+                            <tr><td><strong>Collateral (Up to ₹7.5L)</strong></td><td>Nil (CGFSEL)</td></tr>
+                            <tr><td><strong>Collateral (₹7.5L-25L)</strong></td><td>150% property or 120% deposit</td></tr>
+                            <tr><td><strong>Collateral (Above ₹25L)</strong></td><td>150% SARFAESI property</td></tr>
+                            <tr><td><strong>Management Quota</strong></td><td>60% marks (55% with RCAC relaxation)</td></tr>
+                            <tr><td><strong>Processing Charges (Up to ₹7.5L)</strong></td><td>Nil</td></tr>
+                            <tr><td><strong>Processing Charges (Above ₹7.5L)</strong></td><td>0.6% (Max ₹25,000)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 12: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 12. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to Education Loan in this circular</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>Management Quota:</strong> Minimum 60% marks mandatory (55% with RCAC relaxation)</li>
+                            <li><strong>Collateral for Management Quota:</strong> Required even up to ₹7.5L (unlike merit students)</li>
+                            <li><strong>Processing Charges:</strong> Revised - Nil up to ₹7.5L, 0.6% (Max ₹25,000) above ₹7.5L</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

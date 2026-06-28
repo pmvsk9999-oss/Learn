@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EMI/NMI Ratio Calculator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header p { color: #4a6a8a; font-size: 15px; margin-top: 4px; }
+
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .calculator {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            border: 2px solid #00337a;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            margin-top: 16px;
+        }
+        .calculator h2 {
+            font-size: 20px;
+            color: #00337a;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .calc-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #00337a;
+        }
+        .calc-group input {
+            padding: 8px 12px;
+            border: 1.5px solid #d0dff0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+        .calc-group input:focus {
+            outline: none;
+            border-color: #00337a;
+        }
+        .calc-group .helper {
+            font-size: 11px;
+            color: #6a8aaa;
+        }
+
+        .calc-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .calc-buttons button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-calculate {
+            background: #00337a;
+            color: white;
+        }
+        .btn-calculate:hover { background: #002255; }
+        .btn-reset {
+            background: #e8eff8;
+            color: #2a4a6a;
+        }
+        .btn-reset:hover { background: #d0dff0; }
+
+        .result-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: #f8fbff;
+            border: 1px solid #e8eff8;
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #e8eff8;
+            font-size: 14px;
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-row .value {
+            font-weight: 700;
+        }
+        .result-row .value.eligible { color: #28a745; }
+        .result-row .value.not-eligible { color: #dc3545; }
+        .result-row .value.warning { color: #ff8c00; }
+
+        .status-box {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .status-box.pass { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-box.fail { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status-box.warning-status { background: #fff3cd; color: #856404; border: 1px solid #ffee8e; }
+
+        @media (max-width: 768px) {
+            .calc-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 22px; }
+            .calculator { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>🧮 EMI/NMI Ratio Calculator</h1>
+            <p>Calculate the percentage of your Net Monthly Income going towards loan EMIs</p>
+        </div>
+
+        <!-- ===== WHAT IS EMI/NMI RATIO ===== -->
+        <div class="info-box info-box-blue">
+            <h3 style="color: #00337a; margin-bottom: 8px;">📌 What is EMI/NMI Ratio?</h3>
+            <p style="font-size: 15px; color: #1a3a5a;">
+                <strong>EMI/NMI Ratio</strong> is the percentage of your <strong>Net Monthly Income (NMI)</strong> that goes towards paying <strong>Equated Monthly Installments (EMI)</strong> for all your loans.
+            </p>
+            <p style="font-size: 14px; color: #2a4a6a; margin-top: 6px;">
+                <strong>Formula:</strong> EMI/NMI Ratio = (Total Monthly EMI ÷ Net Monthly Income) × 100
+            </p>
+        </div>
+
+        <div class="info-box info-box-green">
+            <h4 style="color: #155724; margin-bottom: 4px;">✅ Acceptable EMI/NMI Ratios:</h4>
+            <ul style="margin-left: 20px; font-size: 14px; color: #155724;">
+                <li><strong>Net Annual Income ≤ ₹5 Lakh:</strong> Maximum 55%</li>
+                <li><strong>Net Annual Income ₹5-8 Lakh:</strong> Maximum 60%</li>
+                <li><strong>Net Annual Income ₹8-10 Lakh:</strong> Maximum 65%</li>
+                <li><strong>Net Annual Income > ₹10 Lakh:</strong> Maximum 70%</li>
+            </ul>
+        </div>
+
+        <!-- ===== CALCULATOR ===== -->
+        <div class="calculator">
+            <h2>📊 EMI/NMI Ratio Calculator</h2>
+
+            <div class="calc-grid">
+                <div class="calc-group">
+                    <label for="grossIncome">Gross Monthly Income (₹)</label>
+                    <input type="number" id="grossIncome" placeholder="e.g., 60000" value="60000" />
+                    <span class="helper">Total monthly salary/business income before deductions</span>
+                </div>
+                <div class="calc-group">
+                    <label for="incomeTax">Monthly Income Tax (₹)</label>
+                    <input type="number" id="incomeTax" placeholder="e.g., 5000" value="5000" />
+                    <span class="helper">Income Tax deducted per month</span>
+                </div>
+                <div class="calc-group">
+                    <label for="professionalTax">Professional Tax (₹)</label>
+                    <input type="number" id="professionalTax" placeholder="e.g., 200" value="200" />
+                    <span class="helper">Professional Tax per month</span>
+                </div>
+                <div class="calc-group">
+                    <label for="pfNps">PF / NPS Contribution (₹)</label>
+                    <input type="number" id="pfNps" placeholder="e.g., 3600" value="3600" />
+                    <span class="helper">Mandatory Provident Fund / NPS per month</span>
+                </div>
+                <div class="calc-group">
+                    <label for="existingEmi">Existing Loan EMI (₹)</label>
+                    <input type="number" id="existingEmi" placeholder="e.g., 8000" value="8000" />
+                    <span class="helper">Total EMI of all existing loans</span>
+                </div>
+                <div class="calc-group">
+                    <label for="proposedEmi">Proposed Loan EMI (₹)</label>
+                    <input type="number" id="proposedEmi" placeholder="e.g., 15000" value="15000" />
+                    <span class="helper">Estimated EMI for the proposed loan</span>
+                </div>
+            </div>
+
+            <div class="calc-buttons">
+                <button class="btn-calculate" onclick="calculateEMINMI()">Calculate Ratio</button>
+                <button class="btn-reset" onclick="resetCalculator()">Reset</button>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <div class="result-row">
+                    <span>Net Monthly Income (NMI)</span>
+                    <span class="value" id="resultNmi">₹51,200</span>
+                </div>
+                <div class="result-row">
+                    <span>Total Monthly EMI</span>
+                    <span class="value" id="resultEmi">₹23,000</span>
+                </div>
+                <div class="result-row">
+                    <span>EMI/NMI Ratio</span>
+                    <span class="value" id="resultRatio">44.92%</span>
+                </div>
+                <div class="result-row">
+                    <span>Annual Income Category</span>
+                    <span class="value" id="resultCategory">≤ ₹5 Lakh</span>
+                </div>
+                <div class="result-row">
+                    <span>Maximum Permissible Ratio</span>
+                    <span class="value" id="resultMaxRatio">55%</span>
+                </div>
+                <div class="result-row">
+                    <span>Available for New Loan EMI</span>
+                    <span class="value eligible" id="resultAvailable">₹28,160</span>
+                </div>
+
+                <div id="resultStatus" class="status-box pass">
+                    ✅ Your EMI/NMI Ratio is within the permissible limit. You are eligible for the proposed loan.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== EXAMPLE ===== -->
+        <div class="info-box info-box-orange" style="margin-top: 16px;">
+            <h4 style="color: #856404; margin-bottom: 4px;">📌 Example:</h4>
+            <p style="font-size: 14px; color: #5a3a1a;">
+                Gross Income ₹60,000 - IT ₹5,000 - PT ₹200 - PF ₹3,600 = <strong>NMI ₹51,200</strong>
+                <br>Existing EMI ₹8,000 + Proposed ₹15,000 = <strong>Total EMI ₹23,000</strong>
+                <br>Ratio = <strong>44.92%</strong> (Eligible)
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function calculateEMINMI() {
+            const grossIncome = parseFloat(document.getElementById('grossIncome').value) || 0;
+            const incomeTax = parseFloat(document.getElementById('incomeTax').value) || 0;
+            const professionalTax = parseFloat(document.getElementById('professionalTax').value) || 0;
+            const pfNps = parseFloat(document.getElementById('pfNps').value) || 0;
+            const existingEmi = parseFloat(document.getElementById('existingEmi').value) || 0;
+            const proposedEmi = parseFloat(document.getElementById('proposedEmi').value) || 0;
+
+            const nmi = grossIncome - incomeTax - professionalTax - pfNps;
+            const annualIncome = nmi * 12;
+            const totalEmi = existingEmi + proposedEmi;
+            const ratio = nmi > 0 ? (totalEmi / nmi) * 100 : 0;
+
+            let category = '', maxRatio = 0;
+            if (annualIncome <= 500000) { category = '≤ ₹5 Lakh'; maxRatio = 55; }
+            else if (annualIncome <= 800000) { category = '₹5 Lakh to ₹8 Lakh'; maxRatio = 60; }
+            else if (annualIncome <= 1000000) { category = '₹8 Lakh to ₹10 Lakh'; maxRatio = 65; }
+            else { category = '> ₹10 Lakh'; maxRatio = 70; }
+
+            const maxEmiAllowed = (nmi * maxRatio) / 100;
+            const availableForNew = Math.max(0, maxEmiAllowed - existingEmi);
+
+            let statusClass = 'pass', statusIcon = '✅', statusMsg = '';
+            if (ratio > maxRatio) {
+                statusClass = 'fail';
+                statusIcon = '❌';
+                statusMsg = `Your EMI/NMI Ratio of ${ratio.toFixed(2)}% exceeds the permissible limit of ${maxRatio}%. You may not be eligible.`;
+            } else if (ratio > maxRatio * 0.85) {
+                statusClass = 'warning-status';
+                statusIcon = '⚠️';
+                statusMsg = `Your EMI/NMI Ratio of ${ratio.toFixed(2)}% is close to the limit of ${maxRatio}%.`;
+            } else {
+                statusClass = 'pass';
+                statusIcon = '✅';
+                statusMsg = `Your EMI/NMI Ratio of ${ratio.toFixed(2)}% is within the permissible limit of ${maxRatio}%. You are eligible.`;
+            }
+
+            document.getElementById('resultNmi').textContent = '₹' + Math.round(nmi).toLocaleString('en-IN');
+            document.getElementById('resultEmi').textContent = '₹' + Math.round(totalEmi).toLocaleString('en-IN');
+            document.getElementById('resultRatio').textContent = ratio.toFixed(2) + '%';
+            document.getElementById('resultCategory').textContent = category;
+            document.getElementById('resultMaxRatio').textContent = maxRatio + '%';
+            document.getElementById('resultAvailable').textContent = '₹' + Math.round(availableForNew).toLocaleString('en-IN');
+
+            const statusDiv = document.getElementById('resultStatus');
+            statusDiv.className = 'status-box ' + statusClass;
+            statusDiv.textContent = statusIcon + ' ' + statusMsg;
+        }
+
+        function resetCalculator() {
+            document.getElementById('grossIncome').value = '60000';
+            document.getElementById('incomeTax').value = '5000';
+            document.getElementById('professionalTax').value = '200';
+            document.getElementById('pfNps').value = '3600';
+            document.getElementById('existingEmi').value = '8000';
+            document.getElementById('proposedEmi').value = '15000';
+            calculateEMINMI();
+        }
+
+        window.onload = calculateEMINMI;
+    </script>
+</body>
+</html>

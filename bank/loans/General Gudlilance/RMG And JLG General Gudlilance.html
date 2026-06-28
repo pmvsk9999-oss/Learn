@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RMG & JLG Guidelines - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: #00337a;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🤝</span>
+                        RMG &amp; JLG Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>Rythu Mitra Groups (RMG)</strong> and <strong>Joint Liability Groups (JLG)</strong> are collective farming groups formed to enable small and marginal farmers, tenant farmers, and sharecroppers to access institutional credit and other farm services.
+                    </p>
+                </div>
+
+                <h3>📌 Purpose</h3>
+                <ul class="rule-list">
+                    <li>To provide <strong>collective access to credit</strong> for small and marginal farmers</li>
+                    <li>To enable <strong>tenant farmers and sharecroppers</strong> to avail KCC benefits</li>
+                    <li>To promote <strong>joint liability</strong> and peer monitoring</li>
+                    <li>To facilitate <strong>economies of scale</strong> in farming operations</li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Note:</strong> All applicable terms and conditions of the Kisan Credit Card (KCC) scheme shall apply to RMG and JLG loans.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: COMPARISON - RMG vs JLG - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 2. RMG vs JLG - Comparison</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table comparison-table">
+                        <caption>RMG vs JLG - Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Rythu Mitra Group (RMG)</th>
+                                <th>Joint Liability Group (JLG)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Group Size</strong></td>
+                                <td>Minimum: 9 members<br>Maximum: 20 members</td>
+                                <td>Minimum: 4 members<br>Maximum: 10 members</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Family Representation</strong></td>
+                                <td>Only one member per family</td>
+                                <td>Only one member per family</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Authorization</strong></td>
+                                <td>Mandal Agriculture Officer</td>
+                                <td>Mandal Agriculture Officer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Preference</strong></td>
+                                <td>Small Farmers, Marginal Farmers, Tenant Farmers, Share Croppers</td>
+                                <td>Similar socio-economic background, same village/locality, mutual trust</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Landholding Norms</strong></td>
+                                <td>Total landholding (own + leased) ≤ 5 acres</td>
+                                <td>Total landholding (own + leased) ≤ 5 acres</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Credit History</strong></td>
+                                <td>Members must not be defaulters to any formal financial institution</td>
+                                <td>Members must not be defaulters to any formal financial institution</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Corpus to Debt Ratio</strong></td>
+                                <td>Maximum 1:20</td>
+                                <td>Not specified</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Maximum Loan per Borrower</strong></td>
+                                <td>₹1,00,000</td>
+                                <td>₹1,00,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Maximum Loan per Group</strong></td>
+                                <td>₹10,00,000</td>
+                                <td>₹10,00,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: RYTHU MITRA GROUP (RMG) - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🌾 3. Rythu Mitra Group (RMG)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Formation &amp; Authorization</h3>
+                <ul class="rule-list">
+                    <li>Any newly formed RMG must be <strong>authorized by the Mandal Agriculture Officer</strong></li>
+                </ul>
+
+                <h3>📌 Group Size</h3>
+                <ul class="rule-list">
+                    <li><strong>Minimum:</strong> 9 members</li>
+                    <li><strong>Maximum:</strong> 20 members</li>
+                </ul>
+
+                <h3>📌 Family Representation</h3>
+                <ul class="rule-list">
+                    <li>Only <strong>one member per family</strong> is eligible to be part of the RMG</li>
+                    <li>Family definition: Married person + spouse + unmarried children</li>
+                </ul>
+
+                <h3>📌 Eligibility Preference</h3>
+                <ul class="rule-list">
+                    <li>RMGs consisting predominantly of <strong>Small Farmers, Marginal Farmers, Tenant Farmers, or Share Croppers</strong> shall be given preference</li>
+                </ul>
+
+                <h3>📌 Landholding Norms</h3>
+                <ul class="rule-list">
+                    <li>Total landholding (own land + leased land) should <strong>not exceed 5 acres</strong> (threshold for small farmer classification)</li>
+                </ul>
+
+                <h3>📌 Credit History</h3>
+                <ul class="rule-list">
+                    <li>Members must <strong>not be defaulters</strong> to any formal financial institution</li>
+                </ul>
+
+                <h3>📌 Corpus to Debt Ratio</h3>
+                <ul class="rule-list">
+                    <li>Maximum allowable corpus-to-debt ratio: <strong>1:20</strong></li>
+                </ul>
+
+                <h3>📌 Loan Limits</h3>
+                <ul class="rule-list">
+                    <li><strong>Maximum per borrower:</strong> ₹1,00,000</li>
+                    <li><strong>Maximum per group:</strong> ₹10,00,000</li>
+                </ul>
+
+                <h3>📌 Group Functionality Requirements</h3>
+                <ul class="rule-list">
+                    <li>Groups must demonstrate effective group dynamics, including:
+                        <ul>
+                            <li><strong>Regular meetings</strong></li>
+                            <li><strong>Consistent savings</strong> and internal lending</li>
+                            <li><strong>Good recovery performance</strong></li>
+                            <li><strong>Proper and up-to-date bookkeeping</strong></li>
+                            <li><strong>Active and continuous existence</strong></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Note:</strong> All applicable terms and conditions of the Kisan Credit Card (KCC) scheme shall apply to RMG loans.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: JOINT LIABILITY GROUP (JLG) - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🤝 4. Joint Liability Group (JLG)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Formation &amp; Authorization</h3>
+                <ul class="rule-list">
+                    <li>Any newly formed JLG must be <strong>authorized by the Mandal Agriculture Officer</strong></li>
+                </ul>
+
+                <h3>📌 Group Size</h3>
+                <ul class="rule-list">
+                    <li><strong>Minimum:</strong> 4 members</li>
+                    <li><strong>Maximum:</strong> 10 members</li>
+                </ul>
+
+                <h3>📌 Family Representation</h3>
+                <ul class="rule-list">
+                    <li>Only <strong>one member per family</strong> is eligible to be part of the JLG</li>
+                    <li>Family definition: Married person + spouse + unmarried children</li>
+                </ul>
+
+                <h3>📌 Group Composition</h3>
+                <ul class="rule-list">
+                    <li>Members should belong to a <strong>similar socio-economic background and environment</strong></li>
+                    <li>Members should reside in the <strong>same village or locality</strong></li>
+                    <li>Members should share a <strong>level of mutual trust</strong> to accept joint liability obligations</li>
+                </ul>
+
+                <h3>📌 Landholding Norms</h3>
+                <ul class="rule-list">
+                    <li>Total landholding (own land + leased land) should <strong>not exceed 5 acres</strong> (maintaining small farmer classification)</li>
+                </ul>
+
+                <h3>📌 Credit History</h3>
+                <ul class="rule-list">
+                    <li>Members must <strong>not be defaulters</strong> to any formal financial institution</li>
+                </ul>
+
+                <h3>📌 Loan Limits</h3>
+                <ul class="rule-list">
+                    <li><strong>Maximum per borrower:</strong> ₹1,00,000</li>
+                    <li><strong>Maximum per group:</strong> ₹10,00,000</li>
+                </ul>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Note:</strong> All applicable terms and conditions of the Kisan Credit Card (KCC) scheme shall apply to JLG loans.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: KEY DIFFERENCES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 5. Key Differences - At a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #28a745;">
+                        <strong>🌾 Rythu Mitra Group (RMG)</strong>
+                        <ul style="margin-top: 8px; font-size: 13px; color: #2a4a6a;">
+                            <li>✅ <strong>9-20 members</strong></li>
+                            <li>✅ Preference to <strong>Small/Marginal/Tenant Farmers</strong></li>
+                            <li>✅ <strong>Corpus to Debt Ratio: 1:20</strong></li>
+                            <li>✅ Must be <strong>authorized by Mandal Agriculture Officer</strong></li>
+                            <li>✅ Only <strong>one member per family</strong></li>
+                            <li>✅ Landholding ≤ <strong>5 acres</strong></li>
+                            <li>✅ <strong>No defaulters</strong> to any financial institution</li>
+                            <li>✅ Must demonstrate <strong>regular meetings, savings, recovery</strong></li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #007bff;">
+                        <strong>🤝 Joint Liability Group (JLG)</strong>
+                        <ul style="margin-top: 8px; font-size: 13px; color: #2a4a6a;">
+                            <li>✅ <strong>4-10 members</strong></li>
+                            <li>✅ <strong>Similar socio-economic background</strong></li>
+                            <li>✅ <strong>Same village/locality</strong></li>
+                            <li>✅ Must be <strong>authorized by Mandal Agriculture Officer</strong></li>
+                            <li>✅ Only <strong>one member per family</strong></li>
+                            <li>✅ Landholding ≤ <strong>5 acres</strong></li>
+                            <li>✅ <strong>No defaulters</strong> to any financial institution</li>
+                            <li>✅ <strong>Mutual trust</strong> for joint liability</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box info-box-blue" style="margin-top: 16px;">
+                    <p><strong>📌 Common Features:</strong></p>
+                    <ul class="rule-list">
+                        <li>Maximum loan per borrower: <strong>₹1,00,000</strong></li>
+                        <li>Maximum loan per group: <strong>₹10,00,000</strong></li>
+                        <li>KCC terms and conditions apply</li>
+                        <li>Family definition: Married person + spouse + unmarried children</li>
+                        <li>Landholding norm: ≤ 5 acres</li>
+                        <li>No defaulters allowed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 6. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to RMG/JLG in this circular</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>Aggregate Collateral:</strong> RMG and JLG loans <strong>exempted</strong> from aggregate collateral norms</li>
+                            <li>Individual exposure to RMG/JLG shall <strong>not</strong> be considered for aggregate collateral norms</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box info-box-green" style="margin-top: 12px;">
+                    <p><strong>✅ Key Takeaway from Cir.132:</strong></p>
+                    <ul class="rule-list">
+                        <li>RMG and JLG loans are <strong>exempted from aggregate collateral limit of ₹3 Lakh</strong></li>
+                        <li>This means individual exposure to RMG/JLG will <strong>not</strong> be clubbed with other agricultural loans for collateral calculation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: QUICK REFERENCE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 7. Quick Reference - RMG &amp; JLG at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>RMG &amp; JLG Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>RMG</th>
+                                <th>JLG</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Group Size</strong></td><td>9-20 members</td><td>4-10 members</td></tr>
+                            <tr><td><strong>Authorization</strong></td><td>Mandal Agriculture Officer</td><td>Mandal Agriculture Officer</td></tr>
+                            <tr><td><strong>Family Representation</strong></td><td>One per family</td><td>One per family</td></tr>
+                            <tr><td><strong>Landholding</strong></td><td>≤ 5 acres</td><td>≤ 5 acres</td></tr>
+                            <tr><td><strong>Corpus to Debt Ratio</strong></td><td>1:20</td><td>Not specified</td></tr>
+                            <tr><td><strong>Max Loan per Borrower</strong></td><td>₹1,00,000</td><td>₹1,00,000</td></tr>
+                            <tr><td><strong>Max Loan per Group</strong></td><td>₹10,00,000</td><td>₹10,00,000</td></tr>
+                            <tr><td><strong>Defaulters Allowed?</strong></td><td>No</td><td>No</td></tr>
+                            <tr><td><strong>KCC Terms Apply?</strong></td><td>Yes</td><td>Yes</td></tr>
+                            <tr><td><strong>Exempted from Aggregate Collateral?</strong></td><td>Yes <span class="amendment-badge">🔄</span></td><td>Yes <span class="amendment-badge">🔄</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

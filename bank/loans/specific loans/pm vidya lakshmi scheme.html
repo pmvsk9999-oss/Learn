@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PM-Vidyalaxmi Scheme - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🎓</span>
+                        PM-Vidyalaxmi Scheme - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>PM-Vidyalaxmi</strong> is a central sector scheme approved by the Union Cabinet on <strong>06.11.2024</strong> to provide <strong>financial support to meritorious students</strong> for pursuing quality higher education in <strong>Quality Higher Education Institutes (QHEIs)</strong>.
+                    </p>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Key Objective:</strong> To ensure that <strong>no student is denied the opportunity to pursue higher education due to financial constraints</strong>.</p>
+                </div>
+
+                <h3>📌 Scope</h3>
+                <ul class="rule-list">
+                    <li>Supersedes the <strong>IBA Model Education Loan for Premier Institutions</strong></li>
+                    <li>Applicable only to loans sanctioned for pursuing higher education in <strong>Quality Higher Education Institutes (QHEIs)</strong> as notified from time to time</li>
+                    <li>Applicable for all education loans sanctioned from <strong>06.11.2024</strong></li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Note:</strong> All education loan applications (Normal, Abroad &amp; PM-Vidyalaxmi) shall be <strong>routed through PM-Vidyalaxmi portal</strong> mandatorily.</p>
+                    <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">
+                        Portal: <a href="https://pmvidyalaxmi.co.in/" target="_blank" style="color: #00337a;">https://pmvidyalaxmi.co.in/</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: ELIGIBILITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>👥 2. Eligibility</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Student Eligibility</h3>
+                <ul class="rule-list">
+                    <li>Should have secured admission through <strong>open competition or on merit basis</strong></li>
+                    <li>The educational institute should be featuring in the <strong>860 QHEIs list</strong> prepared by Department of Higher Education for the year in which admission has been secured</li>
+                    <li>List will be updated on <strong>yearly basis</strong>. Ensure institute is featuring in latest list during sanction of loan.</li>
+                    <li>All <strong>Graduation/Post Graduation degree and diploma courses</strong> offered by QHEIs are eligible</li>
+                </ul>
+
+                <h3>📌 QHEIs (Quality Higher Education Institutes)</h3>
+                <div class="info-box info-box-blue">
+                    <p>The list of 860 QHEIs includes:</p>
+                    <ul class="rule-list">
+                        <li>Top Government and Private Institutions</li>
+                        <li>Institutes of National Importance</li>
+                        <li>NAAC Accredited Institutions</li>
+                        <li>NIRF Ranked Institutions</li>
+                    </ul>
+                    <p style="font-size: 12px; color: #5a7a9a; margin-top: 4px;">Refer to Department of Higher Education website for updated list</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: INTEREST SUBVENTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 3. Interest Subvention</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Interest Subvention Structure</caption>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Technical/Professional Courses</th>
+                                <th>Other Courses</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Annual Income up to ₹4.50 Lakh</strong></td>
+                                <td>100% Interest Subvention (PM-USP-CSIS)</td>
+                                <td>3% Interest Subvention (PM-Vidyalaxmi)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Annual Income ₹4.50 Lakh to ₹8.00 Lakh</strong></td>
+                                <td>3% Interest Subvention (PM-Vidyalaxmi)</td>
+                                <td>3% Interest Subvention (PM-Vidyalaxmi)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>⚠️ Important Conditions:</strong></p>
+                    <ul class="rule-list">
+                        <li>Interest subvention shall be provided for <strong>disbursed total principal loan amount upto ₹10 Lakh only</strong></li>
+                        <li>In a year, a maximum of <strong>one lakh</strong> such interest subventions will be provided under PM Vidyalaxmi</li>
+                        <li>Interest subvention amount shall be paid only to the <strong>education loan account</strong> (only if loan account is live)</li>
+                        <li>Release of interest subvention from <strong>2nd year onwards</strong> is subject to <strong>satisfactory academic performance</strong></li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Not Eligible for Benefits:</strong></p>
+                    <ul class="rule-list">
+                        <li>Students availing any other <strong>Central/State Government Scholarship</strong> or interest subvention scheme</li>
+                        <li>Students availing <strong>Fee reimbursement</strong> from any other scheme</li>
+                        <li>Students who <strong>discontinue their course midstream</strong></li>
+                        <li>Students who are <strong>expelled</strong> from the Institution on disciplinary or academic grounds</li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ Exception:</strong> Interest subvention and credit guarantee would be available if discontinuation is due to <strong>medical grounds</strong> (with necessary documentation to the satisfaction of Head of educational institution).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: LOAN FEATURES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 4. Loan Features</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Quantum of Loan</h3>
+                <ul class="rule-list">
+                    <li><strong>No capping</strong> on Maximum Limit</li>
+                    <li>Expenses considered: Tuition fee, other fees charged by QHEI, mess, hostel fee, refundable/non-refundable fees, cost of reasonable quality laptop, <strong>reasonable amount of living expenses</strong></li>
+                </ul>
+
+                <h3>📌 Margin</h3>
+                <ul class="rule-list">
+                    <li><strong>Not to be insisted</strong></li>
+                </ul>
+
+                <h3>📌 Loan Term</h3>
+                <ul class="rule-list">
+                    <li><strong>Course Period + 1 Year + 15 Years</strong></li>
+                </ul>
+
+                <h3>📌 Repayment</h3>
+                <ul class="rule-list">
+                    <li>Loan to be repaid in a maximum of <strong>15 years</strong></li>
+                </ul>
+
+                <h3>📌 Rate of Interest</h3>
+                <ul class="rule-list">
+                    <li>As per <strong>Rate of Interest Circular</strong></li>
+                </ul>
+
+                <div class="info-box info-box-green">
+                    <p><strong>✅ All Benefits are Interest-Free/Subsidized:</strong></p>
+                    <ul class="rule-list">
+                        <li>Interest Subvention as per above table</li>
+                        <li>No documentation charges</li>
+                        <li>No processing charges (as per circular)</li>
+                        <li>No maintenance charges</li>
+                        <li>No inspection charges</li>
+                        <li>No prepayment penalty</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: SECURITY & GUARANTEE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 5. Security &amp; Guarantee</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Security</h3>
+                <ul class="rule-list">
+                    <li><strong>Primary Security:</strong> Assignment of future income of student and personal guarantee of Parent Borrower</li>
+                    <li><strong>Collateral Security:</strong> <span class="tag tag-green">No collateral security</span> to be insisted upon</li>
+                </ul>
+
+                <h3>📌 Credit Guarantee</h3>
+                <ul class="rule-list">
+                    <li>All loans up to <strong>₹7.50 Lakh</strong>, sanctioned under this scheme shall be eligible for coverage under <strong>Credit Guarantee Fund Scheme for Education Loans (CGFSEL)</strong></li>
+                </ul>
+
+                <h3>📌 Insurance</h3>
+                <ul class="rule-list">
+                    <li><strong>Comprehensive Insurance</strong> to be obtained for student borrower</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: DISBURSEMENT & PROCESS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 6. Disbursement &amp; Process</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Application Process</h3>
+                <ul class="rule-list">
+                    <li>Loan should be applied only through <strong>PM-Vidyalaxmi portal</strong></li>
+                    <li>Portal: <a href="https://pmvidyalaxmi.co.in/" target="_blank" style="color: #00337a;">https://pmvidyalaxmi.co.in/</a></li>
+                    <li>Application fee: <strong>₹200 + GST</strong> to be borne by the student <strong>after successful disbursement</strong> of EL</li>
+                </ul>
+
+                <h3>📌 Disbursement</h3>
+                <ul class="rule-list">
+                    <li>To be disbursed <strong>directly to the institution</strong> by way of RTGS/NEFT/Demand Draft</li>
+                    <li><strong>In no case</strong>, the amount shall be disbursed to the savings account of the borrowers</li>
+                </ul>
+
+                <h3>📌 Turn Around Time (TAT)</h3>
+                <ul class="rule-list">
+                    <li><strong>10 days</strong> from the date of submission of all the required documents by the borrower</li>
+                </ul>
+
+                <h3>📌 Stamp Duty</h3>
+                <ul class="rule-list">
+                    <li>Applicable as per <strong>State Stamp Act</strong> in the State</li>
+                </ul>
+
+                <h3>📌 Interest during Moratorium</h3>
+                <ul class="rule-list">
+                    <li>The possibility of repaying interest during moratorium to be explored by <strong>explaining the benefits</strong> to the borrowers</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: ACADEMIC PERFORMANCE REQUIREMENTS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 7. Academic Performance Requirements</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="info-box info-box-orange">
+                    <p><strong>📌 Release of interest subvention from 2nd year onwards is subject to:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>Satisfactory academic performance</strong> of the student as per scheme guidelines</li>
+                        <li>The QHEI and student shall be responsible for providing <strong>updated academic results</strong> as per course design</li>
+                        <li>The QHEI should actively endeavor to upload the academic results of each trimester/semester/year in <strong>Automated Permanent Academic Account Registry (APAAR)</strong></li>
+                        <li>If QHEI has not uploaded results in APAAR, student should submit <strong>self-attested copies</strong> of the result in the PM Vidyalaxmi portal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: KEY POINTS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📌 8. Key Points to Remember</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <ul class="rule-list">
+                    <li class="green-bullet">The loan should be applied only through <strong>PM-Vidyalaxmi portal</strong></li>
+                    <li class="green-bullet">Admission should only be secured on <strong>merit basis / open competition</strong></li>
+                    <li class="green-bullet">The institute must feature in the <strong>latest list of QHEIs</strong> during the time of sanction of loan</li>
+                    <li class="green-bullet">Interest subvention and credit guarantee benefits under PM-Vidyalaxmi shall be admissible only <strong>once</strong> either for Under Graduate or Post Graduate or Integrated course</li>
+                    <li class="green-bullet">Student availing any other Central/State Government Scholarship or fee reimbursement <strong>not eligible</strong></li>
+                    <li class="green-bullet">As per IBA Lr.No.RB&amp;SB/C/2025/1921 Dated.17.03.2025 all education loan applications (Normal, Abroad &amp; PMVidyalaxmi) shall be routed through <strong>PM Vidyalaxmi portal mandatorily</strong></li>
+                    <li class="green-bullet">An application fee of <strong>₹200 + GST</strong> to be borne by the student after successful disbursement of EL</li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Benefits NOT Available For:</strong></p>
+                    <ul class="rule-list">
+                        <li>Students who discontinue their course midstream</li>
+                        <li>Students expelled on disciplinary or academic grounds</li>
+                        <li>Students availing other Central/State Government scholarships</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 9. Summary - PM-Vidyalaxmi at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>PM-Vidyalaxmi Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Approved On</strong></td><td>06.11.2024</td></tr>
+                            <tr><td><strong>Eligible Institutes</strong></td><td>QHEIs (860 Institutes)</td></tr>
+                            <tr><td><strong>Admission Basis</strong></td><td>Merit / Open Competition</td></tr>
+                            <tr><td><strong>Max Loan Limit</strong></td><td>No Capping</td></tr>
+                            <tr><td><strong>Margin</strong></td><td>Nil</td></tr>
+                            <tr><td><strong>Loan Term</strong></td><td>Course + 1 Year + 15 Years</td></tr>
+                            <tr><td><strong>Repayment</strong></td><td>15 Years (Max)</td></tr>
+                            <tr><td><strong>Collateral</strong></td><td>Not Required</td></tr>
+                            <tr><td><strong>Interest Subvention</strong></td><td>3% to 100% (based on income &amp; course)</td></tr>
+                            <tr><td><strong>Subvention Limit</strong></td><td>Up to ₹10 Lakh</td></tr>
+                            <tr><td><strong>Credit Guarantee</strong></td><td>CGFSEL (up to ₹7.5L)</td></tr>
+                            <tr><td><strong>Processing/Documentation Charges</strong></td><td>Nil</td></tr>
+                            <tr><td><strong>Prepayment Penalty</strong></td><td>Nil</td></tr>
+                            <tr><td><strong>TAT</strong></td><td>10 Days</td></tr>
+                            <tr><td><strong>Disbursement</strong></td><td>Directly to Institution</td></tr>
+                            <tr><td><strong>Application Fee</strong></td><td>₹200 + GST (after disbursement)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 10. Amendments Summary</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to PM-Vidyalaxmi in this circular</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li><strong>No specific amendments</strong> to PM-Vidyalaxmi in this circular</li>
+                            <li>Existing scheme guidelines continue</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box info-box-blue" style="margin-top: 12px;">
+                    <p><strong>📌 Important Update:</strong></p>
+                    <ul class="rule-list">
+                        <li>As per IBA Lr.No.RB&amp;SB/C/2025/1921 Dated.17.03.2025, <strong>all education loan applications</strong> (Normal, Abroad &amp; PMVidyalaxmi) shall be routed through <strong>PM Vidyalaxmi portal mandatorily</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

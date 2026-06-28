@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Locker Policy FY 2026-27</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .circular-ref {
+            background: #eaf2fd;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #00337a;
+        }
+        .ref-label {
+            background: #00337a;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .effective-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            overflow-x: auto;
+        }
+        .nav-tab {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: none;
+            background: #f0f4f9;
+            color: #4a6a8a;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .nav-tab:hover { background: #e8f0fe; }
+        .nav-tab.active {
+            background: #00337a;
+            color: white;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            display: none;
+        }
+        .section-card.active { display: block; }
+        .section-card h2 {
+            font-size: 22px;
+            color: #00337a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+        }
+        .section-card h3 {
+            font-size: 17px;
+            color: #00337a;
+            margin: 20px 0 12px 0;
+        }
+        .section-card h4 {
+            font-size: 15px;
+            color: #00337a;
+            margin: 16px 0 8px 0;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        /* Table Wrapper */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 10px 16px 6px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        /* Lists */
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 6px 0 6px 28px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            font-size: 14px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #155724;
+        }
+
+        /* Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        /* Mini Cards */
+        .mini-card {
+            background: #f8fbff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; }
+
+        /* Tags */
+        .tag { padding: 2px 12px; border-radius: 30px; font-size: 11px; font-weight: 600; }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        /* Footer */
+        .footer {
+            margin-top: 32px;
+            padding: 24px 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .footer p { font-size: 14px; color: #4a6a8a; }
+        .footer-ref { margin-top: 6px; font-size: 13px; color: #6a8aaa; }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .circular-ref { align-self: flex-start; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 400px; }
+            .data-table th, .data-table td { padding: 6px 8px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .nav-tab { font-size: 11px; padding: 6px 12px; }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #00337a;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,51,122,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: #002255; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+    <div class="container" id="top">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><span class="bank-icon">🔒</span> Locker Policy FY 2026-27</h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="circular-ref">
+                        <span class="ref-label">Circular</span>
+                        <a href="https://drive.google.com/drive/folders/1wkObVJbtTe_1mYeeFEo5GvIknYd_q6R1" target="_blank">📄Cir.476 / 13.03.2026</a>
+                        
+                    </span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Policy Period:</span> 01.04.2026 to 31.03.2027</span>
+                <span class="meta-item"><span class="meta-label">Board Approval:</span> 10th Meeting, Resolution No.461</span>
+                <span class="meta-item"><span class="meta-label">Status:</span> <span class="effective-badge">✅ Effective</span></span>
+                <span class="meta-item"><span class="meta-label">Department:</span> Operations</span>
+            </div>
+        </header>
+
+        <!-- ===== NAVIGATION TABS ===== -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">📋 Overview</button>
+            <button class="nav-tab" onclick="showTab('eligibility')">👥 Eligibility</button>
+            <button class="nav-tab" onclick="showTab('allotment')">📌 Allotment</button>
+            <button class="nav-tab" onclick="showTab('operations')">🔑 Operations</button>
+            <button class="nav-tab" onclick="showTab('rent')">💰 Rent</button>
+            <button class="nav-tab" onclick="showTab('nomination')">📝 Nomination</button>
+            <button class="nav-tab" onclick="showTab('breaking')">🔨 Breaking Open</button>
+            <button class="nav-tab" onclick="showTab('liability')">⚖️ Liability</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: OVERVIEW -->
+        <!-- ============================================================ -->
+        <div class="section-card active" id="tab-overview">
+            <h2>📋 Policy Overview</h2>
+
+            <div class="info-box info-box-blue">
+                <p style="font-size: 15px; color: #1a3a5a;">
+                    <strong>Purpose:</strong> Safe Deposit Lockers improve clientele base, earn non-interest income, and enable cross-selling. 
+                    The relationship between Bank and hirer is that of a <strong>licensor and licensee</strong>.
+                </p>
+            </div>
+
+            <h3>📌 Key Highlights</h3>
+            <div class="grid-2">
+                <div class="mini-card"><strong>🔑 Double Locking System</strong><br>Master Key (Bank) + Hirer's Key (Customer)</div>
+                <div class="mini-card"><strong>📅 Policy Period</strong><br>01.04.2026 to 31.03.2027 (extendable up to 3 months)</div>
+                <div class="mini-card"><strong>👥 Maximum Joint Hirers</strong><br>Maximum 4 persons under joint operation</div>
+                <div class="mini-card"><strong>📋 CASA Mandatory</strong><br>Operational account required for rent recovery</div>
+            </div>
+
+            <!-- PROHIBITED ITEMS -->
+            <h3>🚫 Prohibited Items in Locker</h3>
+            <div class="info-box info-box-red">
+                <p style="font-weight: 700; color: #721c24; font-size: 15px; margin-bottom: 8px;">⚠️ The Customer shall NOT store:</p>
+                <ul class="rule-list">
+                    <li class="red-bullet"><strong>Arms, weapons, explosives, drugs</strong> and/or any contraband material</li>
+                    <li class="red-bullet"><strong>Perishable material, radioactive material</strong> and/or any illegal substance</li>
+                    <li class="red-bullet"><strong>Any material</strong> which can create hazard or nuisance</li>
+                    <li class="red-bullet"><strong>Cash or currency</strong> - Locker is for valuables like jewellery and documents only</li>
+                </ul>
+            </div>
+
+            <h3>📋 Lockers Can Be Hired To:</h3>
+            <div class="grid-3">
+                <div class="mini-card"><strong>👤 Individuals</strong> (singly or jointly - max 4)</div>
+                <div class="mini-card"><strong>🏢 Firms</strong> (Partnership letter required)</div>
+                <div class="mini-card"><strong>🏛️ Limited Companies</strong> (Board resolution required)</div>
+                <div class="mini-card"><strong>🤝 Associations &amp; Clubs</strong> (Bye-laws required)</div>
+                <div class="mini-card"><strong>📜 Trusts</strong> (HO permission required)</div>
+                <div class="mini-card"><strong>👔 Staff Members</strong> (including retired staff)</div>
+            </div>
+            <div class="info-box info-box-orange"><strong>⚠️ Lockers should NOT be hired to:</strong> Minors (age &lt; 18 years)</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: ELIGIBILITY -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-eligibility">
+            <h2>👥 Eligibility &amp; KYC</h2>
+
+            <h3>📋 KYC Requirements</h3>
+            <div class="info-box info-box-blue">
+                <p>Customer Due Diligence (CDD) must be done at least to the levels prescribed for <strong>Medium Risk</strong> category. If classified as <strong>Higher Risk</strong>, CDD as per that category applies.</p>
+            </div>
+
+            <h3>📌 Joint Hirer Instructions</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Operating Instructions for Joint Lockers</caption>
+                    <thead><tr><th>Instruction Type</th><th>Wording</th><th>Meaning</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Joint Operation</strong></td><td>"All of us jointly or all the survivors jointly or the last survivor"</td><td>All must sign together</td></tr>
+                        <tr><td><strong>Individual Operation</strong></td><td>"Any one of us or any one of the survivors or the last survivor"</td><td>Any one can operate</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: ALLOTMENT -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-allotment">
+            <h2>📌 Allotment of Lockers</h2>
+
+            <h3>📋 Allotment Process</h3>
+            <ul class="rule-list">
+                <li>Applicant should be <strong>well-known</strong> to the Bank and KYC compliant</li>
+                <li>Proposed hirer should be <strong>interviewed</strong> by Manager / Second Line Officer</li>
+                <li>Information about occupation, business, address should be collected and kept on record</li>
+            </ul>
+
+            <h3>📊 Allotment Ratio</h3>
+            <div class="grid-2">
+                <div class="mini-card"><strong>80%</strong> - First Come First Served</div>
+                <div class="mini-card"><strong>20%</strong> - Branch Head discretion (valued constituents)</div>
+            </div>
+
+            <h3>📋 Caution Deposit (Security Deposit)</h3>
+            <div class="info-box info-box-blue">
+                <p>Reinvestment Deposit covering:</p>
+                <ul style="margin-left: 20px; font-size: 14px; color: #2a4a6a;">
+                    <li><strong>3 years rent</strong></li>
+                    <li><strong>Charges for breaking open</strong> the locker in case of eventuality</li>
+                </ul>
+                <p style="margin-top: 8px; font-size: 13px; color: #5a7a9a;">Note: Banks shall <strong>not insist</strong> on such deposits from existing locker holders or those with satisfactory operative accounts.</p>
+            </div>
+
+            <h3>📋 Documents Required</h3>
+            <ul class="rule-list">
+                <li><strong>Application-cum-Specimen Signature Form</strong></li>
+                <li><strong>Memorandum of Letting of Safe</strong></li>
+                <li><strong>Locker Hire Agreement</strong></li>
+            </ul>
+            <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">All documents must be filled completely without blanks. Hirer's signature on all pages including back side conditions.</p>
+
+            <div class="info-box info-box-orange"><strong>🔑 Password:</strong> Every hirer must provide a password (e.g., Sun, Moon) - one of the means to identify the hirer.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: OPERATIONS -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-operations">
+            <h2>🔑 Locker Operations</h2>
+
+            <h3>🔑 Key Management</h3>
+            <div class="grid-2">
+                <div class="mini-card">
+                    <strong>🏦 Master Key</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">Common to all lockers in a unit.<br><strong>Held by Custodian</strong> during office hours.<br><strong>Under joint custody overnight.</strong></p>
+                </div>
+                <div class="mini-card">
+                    <strong>🔑 Hirer's Key</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">Only one key per locker.<br><strong>No duplicate available.</strong><br>If lost → locker must be broken open (at hirer's cost).</p>
+                </div>
+            </div>
+
+            <h3>📋 Operation Limits</h3>
+            <div class="info-box info-box-blue">
+                <p><strong>Free Operations:</strong> 10 times per quarter<br><strong>Additional Operations:</strong> ₹50 per operation beyond 10 times<br><strong>No carry over</strong> allowed.</p>
+            </div>
+
+            <h3>📋 Addition / Deletion of Names</h3>
+            <div class="info-box info-box-orange">
+                <p><strong>Addition:</strong> Possible only when all existing hirers agree (consent letter required)<br>
+                <strong>Deletion:</strong> <span class="tag tag-red">NOT POSSIBLE</span> - Existing locker must be surrendered and fresh locker taken.</p>
+            </div>
+
+            <h3>📋 CCTV &amp; Security</h3>
+            <ul class="rule-list">
+                <li>One CCTV camera must cover <strong>vault entrance and exit</strong></li>
+                <li>CCTV backup <strong>not less than 180 days</strong></li>
+                <li>Email and SMS alert to be sent before end of day confirming locker operation</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 5: RENT -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-rent">
+            <h2>💰 Rent &amp; Charges</h2>
+
+            <h3>💰 Rent Collection</h3>
+            <ul class="rule-list">
+                <li>Rent depends on <strong>type/size/dimensions</strong> of locker</li>
+                <li>Rent collected <strong>in advance</strong> for the contract period</li>
+                <li>Cut-off date: <strong>31st March</strong> every year</li>
+            </ul>
+
+            <h3>📋 Rent Refund on Surrender</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Rent Refund Policy</caption>
+                    <thead><tr><th>Situation</th><th>Rent Collected</th></tr></thead>
+                    <tbody>
+                        <tr><td>Locker vacated <strong>within 1 year</strong></td><td>1 year rent</td></tr>
+                        <tr><td>Locker vacated <strong>after 1 year</strong></td><td>Quarter-wise proportionate rent</td></tr>
+                        <tr><td>Unexpired quarters</td><td>Refund by debiting to P&amp;L Account</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📋 Rent Recovery Process</h3>
+            <ol style="margin-left: 20px; color: #2a4a6a; line-height: 1.8;">
+                <li><strong>Advance Notice</strong> (Annexure VI) - 3 weeks before due date</li>
+                <li><strong>Reminder Notice</strong> (Annexure VII) - 15 days after due date</li>
+                <li><strong>Second Reminder</strong> (Annexure VIII) - After 15 more days (by Registered Post AD)</li>
+                <li><strong>Personal Enquiry</strong> - Depute employee to trace hirer</li>
+                <li><strong>Submit to Head Office</strong> (Annexure X) - For permission to break open</li>
+                <li><strong>Final Notice</strong> (Annexure IX) - 15 days notice before breaking open</li>
+            </ol>
+
+            <div class="info-box info-box-red"><strong>⚠️ Note:</strong> In case of joint hirers, every notice must be sent to <strong>each joint hirer separately</strong>.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 6: NOMINATION -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-nomination">
+            <h2>📝 Nomination Facility</h2>
+
+            <h3>📋 Nomination Eligibility</h3>
+            <ul class="rule-list">
+                <li><strong>Single Name:</strong> Only one person can be nominated</li>
+                <li><strong>Joint Names (Joint Operation):</strong> More than one person can be nominated</li>
+                <li><strong>Joint Names (Single Signature):</strong> <span class="tag tag-red">Nomination NOT available</span></li>
+                <li><strong>Maximum Nominees:</strong> Should NOT exceed number of locker hirers</li>
+            </ul>
+
+            <h3>📋 Who Can Access After Hirer's Death?</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Death of Hirer - Access Rules</caption>
+                    <thead><tr><th>Situation</th><th>Who Can Access</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Single Name</strong> (No Nomination)</td><td>Legal heirs of the deceased</td></tr>
+                        <tr><td><strong>Joint - "Any one of us"</strong> (No Nomination)</td><td>Surviving hirer/s</td></tr>
+                        <tr><td><strong>Joint - Jointly</strong> (No Nomination)</td><td>Legal heirs of deceased + Survivors</td></tr>
+                        <tr><td><strong>Single Name</strong> (With Nomination)</td><td>Nominee</td></tr>
+                        <tr><td><strong>Joint Names</strong> (With Nomination)</td><td>Nominee/s + Surviving hirers</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box info-box-blue">
+                <p>Claim settlement within <strong>15 calendar days</strong> from date of receipt of all requisite documents.</p>
+            </div>
+
+            <div class="info-box info-box-orange"><strong>⚠️ Note:</strong> Name of nominee should <strong>not</strong> be written in the ledger. Only nomination number and date.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 7: BREAKING OPEN -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-breaking">
+            <h2>🔨 Breaking Open of Lockers</h2>
+
+            <h3>📋 When Can Lockers Be Broken Open?</h3>
+            <ul class="rule-list">
+                <li class="red-bullet">When hirer <strong>loses keys</strong> and applies to Bank</li>
+                <li class="red-bullet">When hirer <strong>defaults in payment of rent</strong> for 3 consecutive years</li>
+                <li class="red-bullet">When locker remains <strong>inoperative for 7 years or more</strong> (regardless of rent paid)</li>
+                <li class="red-bullet">After termination notice period expires and locker not surrendered</li>
+                <li class="red-bullet">When <strong>Government enforcement agencies</strong> approach with court orders</li>
+            </ul>
+
+            <h3>📋 Who Must Be Present?</h3>
+            <ul class="rule-list">
+                <li>Officer-in-charge of safe deposit lockers</li>
+                <li><strong>Branch Manager</strong></li>
+                <li><strong>Two respectable witnesses</strong> (one may be approved Advocate)</li>
+            </ul>
+
+            <h3>📋 If Locker Has Contents</h3>
+            <ul class="rule-list">
+                <li>Full description noted in Inventory Report (Annexure XIII)</li>
+                <li>Contents kept under joint custody in sealed packet</li>
+                <li>Contents released only on <strong>payment of all dues</strong></li>
+                <li>Bank can exercise <strong>lien</strong> over contents for arrears</li>
+            </ul>
+
+            <h3>📋 If Locker is Empty</h3>
+            <ul class="rule-list">
+                <li>Words "The locker is found empty" written in inventory</li>
+                <li>Caution Deposit cancelled, expenses paid from proceeds</li>
+                <li>Balance sent to hirer by DD/NEFT</li>
+            </ul>
+
+            <div class="info-box info-box-orange">
+                <p><strong>Inoperative Lockers:</strong><br>
+                <strong>Medium Risk:</strong> Un-operated for more than 3 years<br>
+                <strong>High Risk:</strong> Un-operated for more than 1 year<br>
+                Branch must contact hirer immediately and advise to operate or surrender.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 8: LIABILITY -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-liability">
+            <h2>⚖️ Bank's Liability</h2>
+
+            <h3>📋 Bank is NOT Liable For:</h3>
+            <ul class="rule-list">
+                <li>Damage/loss from <strong>natural calamities</strong> (earthquake, floods, lightning, thunderstorm)</li>
+                <li><strong>Acts of God</strong></li>
+                <li>Any act attributable to <strong>fault or negligence of customer</strong></li>
+            </ul>
+
+            <h3>📋 Bank IS Liable For:</h3>
+            <ul class="rule-list">
+                <li class="green-bullet"><strong>Fire</strong></li>
+                <li class="green-bullet"><strong>Theft/Burglary/Robbery</strong></li>
+                <li class="green-bullet"><strong>Building collapse</strong> due to its own shortcomings or negligence</li>
+                <li class="green-bullet">Loss attributable to <strong>fraud by employee(s)</strong></li>
+            </ul>
+
+            <div class="info-box info-box-blue">
+                <p><strong>Liability Limit:</strong> Bank's liability shall be for an amount equivalent to <strong>one hundred times the prevailing annual rent</strong> of the Safe Deposit Locker.</p>
+            </div>
+
+            <h3>📋 Important Notes</h3>
+            <ul class="rule-list">
+                <li>Bank is <strong>not under any liability</strong> to insure the contents of the locker</li>
+                <li>Contents of locker are <strong>not considered insured</strong> by the Bank</li>
+                <li>Relationship between Bank and hirer is that of <strong>licensor and licensee</strong></li>
+                <li>Hirer has <strong>no right of property</strong> in the locker - only right to access and use</li>
+            </ul>
+
+            <div class="info-box info-box-green">
+                <p><strong>Discharge of Liability:</strong> When contents have been removed by nominee/surviving hirers in accordance with nomination rules, <strong>Bank's liability stands discharged</strong>.</p>
+            </div>
+
+            <h3>📋 Search/Seizure</h3>
+            <div class="info-box info-box-orange">
+                <p>If government enforcement agencies approach with court orders:</p>
+                <ul style="margin-left: 20px; font-size: 14px; color: #2a4a6a;">
+                    <li>Carefully read search warrant</li>
+                    <li>Obtain copy of Panchanama and Inventory</li>
+                    <li><strong>Inform hirer</strong> about search/seizure</li>
+                    <li>Send detailed report to Head Office immediately</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <p>📋 For internal circulation only • All Branches and Offices to strictly adhere to policy guidelines</p>
+            <p class="footer-ref">Andhra Pradesh Grameena Bank • Operations Department • Cir.No.476 dt.13.03.2026</p>
+            <p style="margin-top: 8px; font-size: 13px; color: #6a8aaa;">✅ Effective: 01.04.2026 to 31.03.2027 • Board Approved: 10th Meeting, Resolution No.461</p>
+        </footer>
+
+        <!-- Scroll to Top -->
+        <a href="#top" class="scroll-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></a>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.section-card').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+                const btnText = btn.textContent.toLowerCase();
+                if (btnText.includes(tabId.toLowerCase())) btn.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollTopBtn');
+            btn.classList.toggle('visible', window.scrollY > 500);
+        });
+    </script>
+</body>
+</html>

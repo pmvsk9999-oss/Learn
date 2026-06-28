@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MSME Financial Ratios - Guide & Calculators</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+
+        /* Collapsible Cards */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        /* Calculator Styles */
+        .calc-box {
+            background: #f8fbff;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border: 2px solid #00337a;
+            margin: 12px 0;
+        }
+        .calc-box h4 {
+            color: #00337a;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .calc-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        .calc-row .calc-group {
+            flex: 1;
+            min-width: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .calc-row .calc-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #00337a;
+        }
+        .calc-row .calc-group input {
+            padding: 6px 10px;
+            border: 1.5px solid #d0dff0;
+            border-radius: 6px;
+            font-size: 13px;
+            width: 100%;
+        }
+        .calc-row .calc-group input:focus {
+            outline: none;
+            border-color: #00337a;
+        }
+        .calc-row .calc-btn {
+            padding: 6px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #00337a;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .calc-row .calc-btn:hover { background: #002255; }
+        .calc-result {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #eaf2fd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #00337a;
+        }
+        .calc-result .status-pass { color: #28a745; }
+        .calc-result .status-fail { color: #dc3545; }
+        .calc-result .status-warning { color: #ff8c00; }
+        .calc-result .status-info { color: #00337a; }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+            .calc-row { flex-direction: column; }
+            .calc-row .calc-group { min-width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">📊</span>
+                        MSME Financial Ratios
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Purpose:</span> Credit Risk Assessment for MSME Loans</span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction to Financial Ratios</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>Financial ratios</strong> are mathematical comparisons of financial statement accounts or categories. They help in evaluating the <strong>financial health, performance, and creditworthiness</strong> of a business. For MSME lending, banks use these ratios to assess the <strong>risk profile</strong> of borrowers.
+                    </p>
+                </div>
+
+                <h3>📌 Importance of Financial Ratios</h3>
+                <ul class="rule-list">
+                    <li>Evaluate <strong>liquidity</strong> - ability to meet short-term obligations</li>
+                    <li>Assess <strong>solvency</strong> - ability to meet long-term obligations</li>
+                    <li>Measure <strong>profitability</strong> - efficiency in generating profits</li>
+                    <li>Analyze <strong>efficiency</strong> - how well assets are utilized</li>
+                    <li>Determine <strong>creditworthiness</strong> - ability to repay loans</li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>MSME Loan Assessment - Ratios Used</caption>
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Ratio</th>
+                                <th>Type</th>
+                                <th>Formula</th>
+                                <th>Benchmark</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td><strong>Current Ratio</strong></td><td>Liquidity</td><td>Current Assets / Current Liabilities</td><td>1.25 - 1.33</td></tr>
+                            <tr><td>2</td><td><strong>Total Debt Equity Ratio (TOL/TNW)</strong></td><td>Solvency</td><td>Total Liabilities / Tangible Net Worth</td><td>≤ 5:1</td></tr>
+                            <tr><td>3</td><td><strong>Debt Service Coverage Ratio (DSCR)</strong></td><td>Repayment</td><td>(NP + Dep + Interest) / (Interest + Instalment)</td><td>≥ 1.30</td></tr>
+                            <tr><td>4</td><td><strong>Gross Profit Ratio</strong></td><td>Profitability</td><td>Gross Profit / Net Sales</td><td>Positive</td></tr>
+                            <tr><td>5</td><td><strong>Operating Profit Ratio</strong></td><td>Profitability</td><td>Operating Profit / Net Sales</td><td>Positive</td></tr>
+                            <tr><td>6</td><td><strong>Net Profit Ratio</strong></td><td>Profitability</td><td>Net Profit / Net Sales</td><td>Positive</td></tr>
+                            <tr><td>7</td><td><strong>Inventory Turnover Ratio</strong></td><td>Efficiency</td><td>Cost of Goods Sold / Average Inventory</td><td>Higher is Better</td></tr>
+                            <tr><td>8</td><td><strong>Debtors Turnover Ratio</strong></td><td>Efficiency</td><td>Sales / Average Debtors</td><td>Higher is Better</td></tr>
+                            <tr><td>9</td><td><strong>Creditors Turnover Ratio</strong></td><td>Efficiency</td><td>Purchases / Average Creditors</td><td>Higher is Better</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: CURRENT RATIO - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 2. Current Ratio</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p><strong>What is Current Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        The <strong>Current Ratio</strong> measures a company's ability to pay its <strong>short-term obligations</strong> (due within one year) using its <strong>current assets</strong>. It indicates the liquidity position of the business.
+                    </p>
+                </div>
+
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> Current Ratio = Current Assets ÷ Current Liabilities</p>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>✅ Benchmark:</strong> Minimum 1.25 to 1.33 (for MSME loans)</p>
+                    <ul style="margin-left: 20px; font-size: 13px; color: #2a4a6a;">
+                        <li><strong>1.33 &amp; above</strong> - Excellent (10 marks)</li>
+                        <li><strong>1.25 to &lt; 1.33</strong> - Good (8 marks)</li>
+                        <li><strong>1.20 to &lt; 1.25</strong> - Average (6 marks)</li>
+                        <li><strong>Less than 1.20</strong> - Poor (0 marks)</li>
+                    </ul>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate Current Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="currentAssets">Current Assets (₹)</label>
+                            <input type="number" id="currentAssets" placeholder="e.g., 740000" value="740000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="currentLiabilities">Current Liabilities (₹)</label>
+                            <input type="number" id="currentLiabilities" placeholder="e.g., 700000" value="700000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateCurrentRatio()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="currentRatioResult">
+                        <strong>Current Ratio:</strong> <span id="currentRatioValue">1.06</span> : 1 &nbsp;|&nbsp;
+                        <span id="currentRatioStatus" class="status-fail">❌ Poor - Below 1.20</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: TOTAL DEBT EQUITY RATIO (TOL/TNW) - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 3. Total Debt Equity Ratio (TOL/TNW)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p><strong>What is TOL/TNW Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        The <strong>Total Outstanding Liabilities to Tangible Net Worth Ratio</strong> measures the <strong>leverage</strong> or <strong>solvency</strong> of the business. It shows how much the company is dependent on debt financing compared to owner's equity.
+                    </p>
+                </div>
+
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> TOL/TNW = Total Liabilities ÷ Tangible Net Worth</p>
+                    <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">
+                        <strong>Tangible Net Worth:</strong> Capital + Reserves (excluding intangible &amp; revaluation reserves) - Accumulated Losses
+                    </p>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>✅ Benchmark:</strong> Shall not exceed <strong>5:1</strong></p>
+                    <ul style="margin-left: 20px; font-size: 13px; color: #2a4a6a;">
+                        <li><strong>2.5 &amp; below</strong> - Excellent (5 marks)</li>
+                        <li><strong>2.6 to 3.5</strong> - Good (4 marks)</li>
+                        <li><strong>3.6 to 5.0</strong> - Average (3 marks)</li>
+                        <li><strong>5.1 to 6.0</strong> - Poor (2 marks)</li>
+                        <li><strong>Above 6.0</strong> - Very Poor (1 mark)</li>
+                    </ul>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate TOL/TNW Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="totalLiabilities">Total Liabilities (₹)</label>
+                            <input type="number" id="totalLiabilities" placeholder="e.g., 5000000" value="5000000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="tnw">Tangible Net Worth (₹)</label>
+                            <input type="number" id="tnw" placeholder="e.g., 1000000" value="1000000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateTOLTNW()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="toltNWResult">
+                        <strong>TOL/TNW Ratio:</strong> <span id="toltNWValue">5.00</span> : 1 &nbsp;|&nbsp;
+                        <span id="toltNWStatus" class="status-warning">⚠️ Average - Within limit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: DEBT SERVICE COVERAGE RATIO - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 4. Debt Service Coverage Ratio (DSCR)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p><strong>What is DSCR?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        The <strong>Debt Service Coverage Ratio</strong> measures a company's ability to <strong>repay its debt obligations</strong>. It compares the cash flow available for debt servicing with the total debt service (interest + principal instalments).
+                    </p>
+                </div>
+
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> DSCR = (Net Profit + Depreciation + Interest on TL) ÷ (Interest on TL + Instalment on TL)</p>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <p><strong>✅ Benchmark:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 13px; color: #2a4a6a;">
+                        <li><strong>MSME:</strong> Minimum <strong>1.30</strong></li>
+                        <li><strong>Others:</strong> Minimum <strong>1.50</strong></li>
+                    </ul>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate DSCR</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="dscrNetProfit">Net Profit (₹)</label>
+                            <input type="number" id="dscrNetProfit" placeholder="e.g., 500000" value="500000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="dscrDepreciation">Depreciation (₹)</label>
+                            <input type="number" id="dscrDepreciation" placeholder="e.g., 100000" value="100000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="dscrInterest">Interest on TL (₹)</label>
+                            <input type="number" id="dscrInterest" placeholder="e.g., 150000" value="150000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="dscrInstalment">Instalment on TL (₹)</label>
+                            <input type="number" id="dscrInstalment" placeholder="e.g., 200000" value="200000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateDSCR()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="dscrResult">
+                        <strong>DSCR:</strong> <span id="dscrValue">1.86</span> &nbsp;|&nbsp;
+                        <span id="dscrStatus" class="status-pass">✅ Good - Above 1.50</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: PROFITABILITY RATIOS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 5. Profitability Ratios</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Gross Profit Ratio</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>What is Gross Profit Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        It measures the <strong>profitability of core business operations</strong> by comparing gross profit to net sales. Higher ratio indicates better efficiency in production and cost management.
+                    </p>
+                </div>
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> Gross Profit Ratio = (Gross Profit ÷ Net Sales) × 100</p>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate Gross Profit Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="grossProfit">Gross Profit (₹)</label>
+                            <input type="number" id="grossProfit" placeholder="e.g., 300000" value="300000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="netSales">Net Sales (₹)</label>
+                            <input type="number" id="netSales" placeholder="e.g., 1000000" value="1000000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateGrossProfit()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="grossProfitResult">
+                        <strong>Gross Profit Ratio:</strong> <span id="grossProfitValue">30.00%</span> &nbsp;|&nbsp;
+                        <span id="grossProfitStatus" class="status-pass">✅ Positive</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">📌 Operating Profit Ratio</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>What is Operating Profit Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        It measures the <strong>profitability from regular business operations</strong> (before interest and tax). It indicates how efficiently the business manages its operating expenses.
+                    </p>
+                </div>
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> Operating Profit Ratio = (Operating Profit ÷ Net Sales) × 100</p>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate Operating Profit Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="operatingProfit">Operating Profit (₹)</label>
+                            <input type="number" id="operatingProfit" placeholder="e.g., 200000" value="200000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="netSalesOp">Net Sales (₹)</label>
+                            <input type="number" id="netSalesOp" placeholder="e.g., 1000000" value="1000000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateOperatingProfit()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="operatingProfitResult">
+                        <strong>Operating Profit Ratio:</strong> <span id="operatingProfitValue">20.00%</span> &nbsp;|&nbsp;
+                        <span id="operatingProfitStatus" class="status-pass">✅ Positive</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">📌 Net Profit Ratio</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>What is Net Profit Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        It measures the <strong>overall profitability</strong> of the business after all expenses including interest and tax. Higher ratio indicates better overall financial performance.
+                    </p>
+                </div>
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> Net Profit Ratio = (Net Profit ÷ Net Sales) × 100</p>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate Net Profit Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="netProfit">Net Profit (₹)</label>
+                            <input type="number" id="netProfit" placeholder="e.g., 100000" value="100000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="netSalesNp">Net Sales (₹)</label>
+                            <input type="number" id="netSalesNp" placeholder="e.g., 1000000" value="1000000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateNetProfit()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="netProfitResult">
+                        <strong>Net Profit Ratio:</strong> <span id="netProfitValue">10.00%</span> &nbsp;|&nbsp;
+                        <span id="netProfitStatus" class="status-pass">✅ Positive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: TURNOVER RATIOS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 6. Turnover Ratios</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Inventory Turnover Ratio</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>What is Inventory Turnover Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        It measures <strong>how efficiently the company converts raw materials into sales</strong>. Higher ratio indicates better inventory management.
+                    </p>
+                </div>
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> Inventory Turnover Ratio = Cost of Goods Sold ÷ Average Inventory</p>
+                </div>
+                <div class="info-box info-box-orange">
+                    <p><strong>✅ Benchmark:</strong> Higher ratio is better</p>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate Inventory Turnover Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="cogs">Cost of Goods Sold (₹)</label>
+                            <input type="number" id="cogs" placeholder="e.g., 700000" value="700000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="avgInventory">Average Inventory (₹)</label>
+                            <input type="number" id="avgInventory" placeholder="e.g., 200000" value="200000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateInventoryTurnover()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="inventoryTurnoverResult">
+                        <strong>Inventory Turnover Ratio:</strong> <span id="inventoryTurnoverValue">3.50</span> times &nbsp;|&nbsp;
+                        <span id="inventoryTurnoverStatus" class="status-info">ℹ️ Higher is better</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">📌 Debtors Turnover Ratio</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>What is Debtors Turnover Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        It measures <strong>how quickly the company collects payments from customers</strong>. Higher ratio indicates efficient credit management and faster collection.
+                    </p>
+                </div>
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> Debtors Turnover Ratio = Sales ÷ Average Debtors</p>
+                </div>
+                <div class="info-box info-box-orange">
+                    <p><strong>✅ Benchmark:</strong> Higher is better (faster collection)</p>
+                    <p style="font-size: 13px; color: #5a7a9a;">Debtors Holding Period = (Average Debtors ÷ Sales) × 365 days</p>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate Debtors Turnover Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="sales">Sales (₹)</label>
+                            <input type="number" id="sales" placeholder="e.g., 1000000" value="1000000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="avgDebtors">Average Debtors (₹)</label>
+                            <input type="number" id="avgDebtors" placeholder="e.g., 200000" value="200000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateDebtorsTurnover()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="debtorsTurnoverResult">
+                        <strong>Debtors Turnover Ratio:</strong> <span id="debtorsTurnoverValue">5.00</span> times &nbsp;|&nbsp;
+                        <span id="debtorsHoldingPeriod">Debtors Holding Period: 73 days</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">📌 Creditors Turnover Ratio</h3>
+                <div class="info-box info-box-blue">
+                    <p><strong>What is Creditors Turnover Ratio?</strong></p>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        It measures <strong>how quickly the company pays its trade creditors</strong>. Higher ratio indicates faster payment to suppliers.
+                    </p>
+                </div>
+                <div class="info-box info-box-green">
+                    <p><strong>Formula:</strong> Creditors Turnover Ratio = Purchases ÷ Average Creditors</p>
+                </div>
+                <div class="info-box info-box-orange">
+                    <p><strong>✅ Benchmark:</strong> Higher is better</p>
+                    <p style="font-size: 13px; color: #5a7a9a;">Creditors Holding Period = (Average Creditors ÷ Purchases) × 365 days</p>
+                </div>
+
+                <div class="calc-box">
+                    <h4>🧮 Calculate Creditors Turnover Ratio</h4>
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label for="purchases">Purchases (₹)</label>
+                            <input type="number" id="purchases" placeholder="e.g., 600000" value="600000" />
+                        </div>
+                        <div class="calc-group">
+                            <label for="avgCreditors">Average Creditors (₹)</label>
+                            <input type="number" id="avgCreditors" placeholder="e.g., 150000" value="150000" />
+                        </div>
+                        <button class="calc-btn" onclick="calculateCreditorsTurnover()">Calculate</button>
+                    </div>
+                    <div class="calc-result" id="creditorsTurnoverResult">
+                        <strong>Creditors Turnover Ratio:</strong> <span id="creditorsTurnoverValue">4.00</span> times &nbsp;|&nbsp;
+                        <span id="creditorsHoldingPeriod">Creditors Holding Period: 91 days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: SUMMARY TABLE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 7. Summary - Ratios at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>MSME Financial Ratios - Quick Reference</caption>
+                        <thead>
+                            <tr>
+                                <th>Ratio</th>
+                                <th>Type</th>
+                                <th>Formula</th>
+                                <th>Benchmark</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Current Ratio</strong></td><td>Liquidity</td><td>Current Assets / Current Liabilities</td><td>1.25 - 1.33</td></tr>
+                            <tr><td><strong>TOL/TNW Ratio</strong></td><td>Solvency</td><td>Total Liabilities / Tangible Net Worth</td><td>≤ 5:1</td></tr>
+                            <tr><td><strong>DSCR</strong></td><td>Repayment</td><td>(NP+Dep+Int)/(Int+Instalment)</td><td>≥ 1.30 (MSME)</td></tr>
+                            <tr><td><strong>Gross Profit Ratio</strong></td><td>Profitability</td><td>(Gross Profit / Sales) × 100</td><td>Positive</td></tr>
+                            <tr><td><strong>Operating Profit Ratio</strong></td><td>Profitability</td><td>(Operating Profit / Sales) × 100</td><td>Positive</td></tr>
+                            <tr><td><strong>Net Profit Ratio</strong></td><td>Profitability</td><td>(Net Profit / Sales) × 100</td><td>Positive</td></tr>
+                            <tr><td><strong>Inventory Turnover Ratio</strong></td><td>Efficiency</td><td>COGS / Average Inventory</td><td>Higher is Better</td></tr>
+                            <tr><td><strong>Debtors Turnover Ratio</strong></td><td>Efficiency</td><td>Sales / Average Debtors</td><td>Higher is Better</td></tr>
+                            <tr><td><strong>Creditors Turnover Ratio</strong></td><td>Efficiency</td><td>Purchases / Average Creditors</td><td>Higher is Better</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #e8eff8;">
+                    <p style="font-size: 12px; color: #6a8aaa;">Andhra Pradesh Grameena Bank • Credit Department • For internal circulation only</p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+
+        // Current Ratio
+        function calculateCurrentRatio() {
+            const ca = parseFloat(document.getElementById('currentAssets').value) || 0;
+            const cl = parseFloat(document.getElementById('currentLiabilities').value) || 1;
+            const ratio = ca / cl;
+            document.getElementById('currentRatioValue').textContent = ratio.toFixed(2);
+
+            const statusEl = document.getElementById('currentRatioStatus');
+            if (ratio >= 1.33) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Excellent - Above 1.33';
+            } else if (ratio >= 1.25) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Good - 1.25 to 1.33';
+            } else if (ratio >= 1.20) {
+                statusEl.className = 'status-warning';
+                statusEl.textContent = '⚠️ Average - 1.20 to 1.25';
+            } else {
+                statusEl.className = 'status-fail';
+                statusEl.textContent = '❌ Poor - Below 1.20';
+            }
+        }
+
+        // TOL/TNW Ratio
+        function calculateTOLTNW() {
+            const tl = parseFloat(document.getElementById('totalLiabilities').value) || 0;
+            const tnw = parseFloat(document.getElementById('tnw').value) || 1;
+            const ratio = tl / tnw;
+            document.getElementById('toltNWValue').textContent = ratio.toFixed(2);
+
+            const statusEl = document.getElementById('toltNWStatus');
+            if (ratio <= 2.5) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Excellent - Below 2.5';
+            } else if (ratio <= 3.5) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Good - 2.6 to 3.5';
+            } else if (ratio <= 5.0) {
+                statusEl.className = 'status-warning';
+                statusEl.textContent = '⚠️ Average - 3.6 to 5.0';
+            } else if (ratio <= 6.0) {
+                statusEl.className = 'status-warning';
+                statusEl.textContent = '⚠️ Poor - 5.1 to 6.0';
+            } else {
+                statusEl.className = 'status-fail';
+                statusEl.textContent = '❌ Very Poor - Above 6.0';
+            }
+        }
+
+        // DSCR
+        function calculateDSCR() {
+            const np = parseFloat(document.getElementById('dscrNetProfit').value) || 0;
+            const dep = parseFloat(document.getElementById('dscrDepreciation').value) || 0;
+            const int = parseFloat(document.getElementById('dscrInterest').value) || 0;
+            const inst = parseFloat(document.getElementById('dscrInstalment').value) || 1;
+            const dscr = (np + dep + int) / (int + inst);
+            document.getElementById('dscrValue').textContent = dscr.toFixed(2);
+
+            const statusEl = document.getElementById('dscrStatus');
+            if (dscr >= 1.50) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Good - Above 1.50';
+            } else if (dscr >= 1.30) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Acceptable - 1.30 to 1.50 (MSME)';
+            } else {
+                statusEl.className = 'status-fail';
+                statusEl.textContent = '❌ Poor - Below 1.30';
+            }
+        }
+
+        // Gross Profit Ratio
+        function calculateGrossProfit() {
+            const gp = parseFloat(document.getElementById('grossProfit').value) || 0;
+            const ns = parseFloat(document.getElementById('netSales').value) || 1;
+            const ratio = (gp / ns) * 100;
+            document.getElementById('grossProfitValue').textContent = ratio.toFixed(2) + '%';
+
+            const statusEl = document.getElementById('grossProfitStatus');
+            if (ratio > 0) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Positive';
+            } else {
+                statusEl.className = 'status-fail';
+                statusEl.textContent = '❌ Negative';
+            }
+        }
+
+        // Operating Profit Ratio
+        function calculateOperatingProfit() {
+            const op = parseFloat(document.getElementById('operatingProfit').value) || 0;
+            const ns = parseFloat(document.getElementById('netSalesOp').value) || 1;
+            const ratio = (op / ns) * 100;
+            document.getElementById('operatingProfitValue').textContent = ratio.toFixed(2) + '%';
+
+            const statusEl = document.getElementById('operatingProfitStatus');
+            if (ratio > 0) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Positive';
+            } else {
+                statusEl.className = 'status-fail';
+                statusEl.textContent = '❌ Negative';
+            }
+        }
+
+        // Net Profit Ratio
+        function calculateNetProfit() {
+            const np = parseFloat(document.getElementById('netProfit').value) || 0;
+            const ns = parseFloat(document.getElementById('netSalesNp').value) || 1;
+            const ratio = (np / ns) * 100;
+            document.getElementById('netProfitValue').textContent = ratio.toFixed(2) + '%';
+
+            const statusEl = document.getElementById('netProfitStatus');
+            if (ratio > 0) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Positive';
+            } else {
+                statusEl.className = 'status-fail';
+                statusEl.textContent = '❌ Negative';
+            }
+        }
+
+        // Inventory Turnover
+        function calculateInventoryTurnover() {
+            const cogs = parseFloat(document.getElementById('cogs').value) || 0;
+            const avgInv = parseFloat(document.getElementById('avgInventory').value) || 1;
+            const ratio = cogs / avgInv;
+            document.getElementById('inventoryTurnoverValue').textContent = ratio.toFixed(2);
+
+            const statusEl = document.getElementById('inventoryTurnoverStatus');
+            if (ratio > 4) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Excellent - High turnover';
+            } else if (ratio > 2) {
+                statusEl.className = 'status-pass';
+                statusEl.textContent = '✅ Good - Moderate turnover';
+            } else {
+                statusEl.className = 'status-warning';
+                statusEl.textContent = '⚠️ Low turnover - Review inventory management';
+            }
+        }
+
+        // Debtors Turnover
+        function calculateDebtorsTurnover() {
+            const sales = parseFloat(document.getElementById('sales').value) || 0;
+            const avgDeb = parseFloat(document.getElementById('avgDebtors').value) || 1;
+            const ratio = sales / avgDeb;
+            document.getElementById('debtorsTurnoverValue').textContent = ratio.toFixed(2);
+
+            const days = 365 / ratio;
+            document.getElementById('debtorsHoldingPeriod').textContent = 'Debtors Holding Period: ' + Math.round(days) + ' days';
+        }
+
+        // Creditors Turnover
+        function calculateCreditorsTurnover() {
+            const purchases = parseFloat(document.getElementById('purchases').value) || 0;
+            const avgCred = parseFloat(document.getElementById('avgCreditors').value) || 1;
+            const ratio = purchases / avgCred;
+            document.getElementById('creditorsTurnoverValue').textContent = ratio.toFixed(2);
+
+            const days = 365 / ratio;
+            document.getElementById('creditorsHoldingPeriod').textContent = 'Creditors Holding Period: ' + Math.round(days) + ' days';
+        }
+
+        // Auto calculate on load
+        window.onload = function() {
+            calculateCurrentRatio();
+            calculateTOLTNW();
+            calculateDSCR();
+            calculateGrossProfit();
+            calculateOperatingProfit();
+            calculateNetProfit();
+            calculateInventoryTurnover();
+            calculateDebtorsTurnover();
+            calculateCreditorsTurnover();
+        };
+    </script>
+</body>
+</html>

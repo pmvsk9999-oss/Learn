@@ -1,0 +1,1166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cir.102 - Delegation of Lending Powers (Complete)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .app-container { max-width: 1400px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .circular-ref {
+            background: #eaf2fd;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #00337a;
+            white-space: nowrap;
+        }
+        .ref-label {
+            background: #00337a;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .effective-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            overflow-x: auto;
+        }
+        .nav-tab {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: none;
+            background: #f0f4f9;
+            color: #4a6a8a;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .nav-tab:hover { background: #e8f0fe; }
+        .nav-tab.active {
+            background: #00337a;
+            color: white;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            display: none;
+        }
+        .section-card.active { display: block; }
+        .section-card h2 {
+            font-size: 22px;
+            color: #00337a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+        }
+        .section-card h3 {
+            font-size: 17px;
+            color: #00337a;
+            margin: 20px 0 12px 0;
+        }
+        .section-card h4 {
+            font-size: 15px;
+            color: #00337a;
+            margin: 16px 0 8px 0;
+        }
+
+        /* Table Wrapper */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 600px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 10px 16px 6px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+        .data-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 11px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+        .data-table .agri-row { border-left: 3px solid #28a745; }
+        .data-table .msme-row { border-left: 3px solid #007bff; }
+        .data-table .retail-row { border-left: 3px solid #ff8c00; }
+        .data-table .others-row { border-left: 3px solid #6f42c1; }
+
+        /* Committee Grid */
+        .committee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .committee-card {
+            background: #f8fbff;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border: 1px solid #e8eff8;
+            transition: all 0.2s;
+        }
+        .committee-card:hover {
+            border-color: #00337a;
+            box-shadow: 0 2px 12px rgba(0,51,122,0.1);
+        }
+        .committee-card .name {
+            font-weight: 700;
+            color: #00337a;
+            font-size: 17px;
+        }
+        .committee-card .head {
+            color: #2a4a6a;
+            font-size: 14px;
+            margin: 4px 0 8px 0;
+        }
+        .committee-card .quorum {
+            background: #eaf2fd;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #00337a;
+            display: inline-block;
+        }
+        .committee-card .members {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #4a6a8a;
+        }
+        .committee-card .members strong { color: #1a2a3a; }
+
+        /* Per Party Limits */
+        .per-party-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            background: #f8fbff;
+            padding: 16px;
+            border-radius: 12px;
+        }
+        .per-party-item {
+            text-align: center;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e8eff8;
+        }
+        .per-party-item .authority {
+            font-weight: 600;
+            color: #00337a;
+            font-size: 12px;
+        }
+        .per-party-item .limit {
+            font-size: 16px;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        /* Reversal Grid */
+        .reversal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .reversal-item {
+            background: #f8fbff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .reversal-item .authority {
+            font-weight: 600;
+            color: #00337a;
+        }
+        .reversal-item .limit {
+            font-size: 18px;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        /* Deviation Grid */
+        .deviation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .deviation-item {
+            background: #f8fbff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .deviation-item .rule {
+            font-weight: 600;
+            color: #00337a;
+            font-size: 13px;
+        }
+        .deviation-item .limits {
+            font-size: 12px;
+            color: #2a4a6a;
+            margin-top: 4px;
+        }
+        .deviation-item .limits span {
+            display: inline-block;
+            background: #eaf2fd;
+            padding: 0 8px;
+            border-radius: 4px;
+            margin: 2px 2px;
+            font-size: 11px;
+        }
+
+        /* Tags */
+        .tag { padding: 2px 10px; border-radius: 30px; font-size: 10px; font-weight: 600; }
+        .tag-agri { background: #d4edda; color: #155724; }
+        .tag-msme { background: #cce5ff; color: #004085; }
+        .tag-retail { background: #fff3cd; color: #856404; }
+        .tag-others { background: #e8d4f0; color: #6f42c1; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        /* Footer */
+        .footer {
+            margin-top: 32px;
+            padding: 24px 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .footer p { font-size: 14px; color: #4a6a8a; }
+        .footer-icon { margin-right: 8px; }
+        .footer-ref { margin-top: 6px; font-size: 13px; color: #6a8aaa; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-container { padding: 12px; }
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .circular-ref { align-self: flex-start; white-space: normal; }
+            .committee-grid { grid-template-columns: 1fr; }
+            .data-table { font-size: 10px; min-width: 400px; }
+            .data-table th, .data-table td { padding: 4px 6px; }
+            .per-party-grid { grid-template-columns: repeat(3, 1fr); }
+            .nav-tab { font-size: 11px; padding: 6px 12px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .per-party-grid { grid-template-columns: 1fr 1fr; }
+            .reversal-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #00337a;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,51,122,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: #002255; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="top">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🏦</span>
+                        Delegation of Lending Powers
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="circular-ref">
+                        <span class="ref-label">Circular</span>
+                        <a href="https://drive.google.com/drive/folders/1Nc0xhr8yT9oXazAOU55_KRShqdz_LmAb">Cir.102 / 17.06.2026</a>
+                        
+                    </span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Credit/12</span>
+                <span class="meta-item"><span class="meta-label">Department:</span> Credit</span>
+                <span class="meta-item"><span class="meta-label">Effective From:</span> <span class="effective-badge">19.06.2026</span></span>
+                <span class="meta-item"><span class="meta-label">Supersedes:</span> Cir.165/21.08.2025, Cir.251/22.10.2025 (Partial), Cir.124/04.07.2025</span>
+            </div>
+        </header>
+
+        <!-- ===== NAVIGATION TABS ===== -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">📋 Overview</button>
+            <button class="nav-tab" onclick="showTab('agriculture')">🌾 Agriculture</button>
+            <button class="nav-tab" onclick="showTab('msme')">🏭 MSME</button>
+            <button class="nav-tab" onclick="showTab('retail')">🛒 Retail</button>
+            <button class="nav-tab" onclick="showTab('others')">📦 Others</button>
+            <button class="nav-tab" onclick="showTab('committees')">👥 Committees</button>
+            <button class="nav-tab" onclick="showTab('deviations')">📊 Deviations</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== TAB 1: OVERVIEW ======================== -->
+        <!-- ============================================================ -->
+        <div class="section-card active" id="tab-overview">
+            <h2><i class="fas fa-bullseye" style="color: #00337a;"></i> Purpose &amp; Key Information</h2>
+            
+            <div class="info-box info-box-blue">
+                <p style="font-size: 15px; color: #1a3a5a;">
+                    <strong>Consolidated Guidelines:</strong> This circular brings together all loan-related delegatory authorities into a single comprehensive document. 
+                    Previously issued via multiple separate circulars, now unified for easy reference.
+                </p>
+            </div>
+
+            <!-- Per Party Limits -->
+            <h3>📌 Per Party Delegation Limits (Amount in ₹ Lakh)</h3>
+            <div class="per-party-grid">
+                <div class="per-party-item"><div class="authority">Scale-I</div><div class="limit">30</div></div>
+                <div class="per-party-item"><div class="authority">Scale-II</div><div class="limit">50</div></div>
+                <div class="per-party-item"><div class="authority">Scale-III</div><div class="limit">75</div></div>
+                <div class="per-party-item"><div class="authority">Scale-IV/V</div><div class="limit">200</div></div>
+                <div class="per-party-item"><div class="authority">CPCAC III</div><div class="limit">300</div></div>
+                <div class="per-party-item"><div class="authority">CPCAC IV/V</div><div class="limit">400</div></div>
+                <div class="per-party-item"><div class="authority">RCAC</div><div class="limit">800</div></div>
+                <div class="per-party-item"><div class="authority">HCAC</div><div class="limit">1500</div></div>
+                <div class="per-party-item"><div class="authority">GCAC</div><div class="limit">2500</div></div>
+                <div class="per-party-item"><div class="authority">CCAC</div><div class="limit">10000</div></div>
+            </div>
+
+            <!-- Product Classification -->
+            <h3>📋 Product Classification</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0;">
+                <span class="tag tag-agri"><i class="fas fa-seedling"></i> Agriculture (Agri)</span>
+                <span class="tag tag-msme"><i class="fas fa-industry"></i> MSME</span>
+                <span class="tag tag-retail"><i class="fas fa-shopping-bag"></i> Retail</span>
+                <span class="tag tag-others"><i class="fas fa-box"></i> Others</span>
+            </div>
+
+            <!-- Important Rules -->
+            <div class="info-box info-box-orange">
+                <strong>⚠️ Important:</strong> Delegated powers apply based on <strong>total exposure at borrower level</strong> for that product, not individual proposal level.
+                <br><br>
+                <strong>Example:</strong> Existing home loan ₹50 Lakh (outstanding ₹48 Lakh) + new home loan ₹30 Lakh = <strong>₹78 Lakh cumulative exposure</strong>. 
+                Even if new ₹30 Lakh proposal falls within CPCAC III, it must go to RCAC.
+            </div>
+
+            <!-- Quick Committee Reference -->
+            <h3>🏛️ Committees at a Glance</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0;">
+                <div style="background: #f8fbff; padding: 12px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>🏛️ CCAC</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">Chairman • Quorum: 3</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>📊 GCAC</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">GM Credit • Quorum: 3</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>📋 HCAC</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">HOD Credit • Quorum: 4</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>📍 RCAC</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">Regional Manager • Quorum: 4</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>💼 CPCAC</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">CPC Head • Quorum: 3</span>
+                </div>
+            </div>
+
+            <!-- Branch Manager Rule -->
+            <div class="info-box info-box-red">
+                <strong>⚠️ Branch Manager Power Rule:</strong>
+                <p style="font-size: 14px; color: #2a4a6a; margin-top: 6px;">
+                    Branch Managers shall exercise the lending powers <strong>corresponding to their cadre</strong>, regardless of the branch's classification.
+                </p>
+                <p style="font-size: 13px; color: #5a2a2a; margin-top: 4px;">
+                    Example: A Scale II Branch Manager heading a Scale IV branch may <strong>only exercise Scale II powers</strong>.
+                </p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== TAB 2: AGRICULTURE ===================== -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-agriculture">
+            <h2><i class="fas fa-seedling" style="color: #28a745;"></i> Agriculture Loans</h2>
+            <p style="margin-bottom: 12px; color: #2a4a6a;">
+                All agriculture-related loan products with delegation limits (Amount in ₹ Lakh)
+            </p>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Agriculture Loan Products - Delegation Matrix</caption>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Product</th>
+                            <th>Scale-I</th>
+                            <th>Scale-II</th>
+                            <th>Scale-III</th>
+                            <th>Scale-IV/V</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="agri-row"><td>1</td><td>KCC / KCC-AH &amp; FA</td><td>3</td><td>10</td><td>15</td><td>25</td><td>30</td><td>40</td><td>75</td><td>90</td><td>100</td><td>100</td></tr>
+                        <tr class="agri-row"><td>2</td><td>KCC Nursery &amp; Fish Tanks</td><td>5</td><td>20</td><td>40</td><td>50</td><td>75</td><td>150</td><td>300</td><td>400</td><td>500</td><td>700</td></tr>
+                        <tr class="agri-row"><td>3</td><td>RMG/JLG</td><td>5</td><td>7.5</td><td>10</td><td>15</td><td>30</td><td>40</td><td>75</td><td>90</td><td>100</td><td>100</td></tr>
+                        <tr class="agri-row"><td>4</td><td>Sugarcane crop (KCC Tie-up)</td><td>3</td><td>3</td><td>3</td><td>3</td><td>30</td><td>40</td><td>60</td><td>70</td><td>80</td><td>100</td></tr>
+                        <tr class="agri-row"><td>5</td><td>Tobacco crop (KCC Tie-up)</td><td>7</td><td>15</td><td>20</td><td>20</td><td>30</td><td>40</td><td>60</td><td>70</td><td>80</td><td>100</td></tr>
+                        <tr class="agri-row"><td>6</td><td>Warehouse Receipts</td><td>—</td><td>10</td><td>15</td><td>30</td><td>40</td><td>50</td><td>50</td><td>50</td><td>50</td><td>50</td></tr>
+                        <tr class="agri-row"><td>7</td><td>e-NWR &amp; NWR</td><td>3</td><td>5</td><td>10</td><td>15</td><td>30</td><td>40</td><td>50</td><td>50</td><td>50</td><td>50</td></tr>
+                        <tr class="agri-row"><td>8</td><td>FPGs</td><td>5</td><td>10</td><td>10</td><td>10</td><td>20</td><td>30</td><td>50</td><td>75</td><td>100</td><td>100</td></tr>
+                        <tr class="agri-row"><td>9</td><td>Poultry Plus</td><td>2</td><td>5</td><td>10</td><td>25</td><td>50</td><td>70</td><td>75</td><td>100</td><td>150</td><td>200</td></tr>
+                        <tr class="agri-row"><td>10</td><td>Shrimp Farmer Financing</td><td>—</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td></tr>
+                        <tr class="agri-row"><td>11</td><td>Agri Clinics &amp; Business Cent.</td><td>2</td><td>5</td><td>10</td><td>10</td><td>20</td><td>25</td><td>30</td><td>50</td><td>75</td><td>100</td></tr>
+                        <tr class="agri-row"><td>12</td><td>SHG</td><td>15</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td><td>30</td><td>20</td><td>20</td><td>20</td></tr>
+                        <tr class="agri-row"><td>13</td><td>NSFDC</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td></tr>
+                        <tr class="agri-row"><td>14</td><td>AIF</td><td>—</td><td>—</td><td>30</td><td>75</td><td>100</td><td>300</td><td>500</td><td>1000</td><td>2500</td><td>—</td></tr>
+                        <tr class="agri-row"><td>15</td><td>Kisan Drone</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr class="agri-row"><td>16</td><td>Drone Didi</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+                        <tr class="agri-row"><td>17</td><td>Gold Loan (Income generation)</td><td>15</td><td>20</td><td>30</td><td>50</td><td>—</td><td>—</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr class="agri-row"><td>18</td><td>Krishi Shakti (Agri Term)</td><td>2</td><td>6</td><td>10</td><td>15</td><td>50</td><td>70</td><td>75</td><td>100</td><td>150</td><td>200</td></tr>
+                        <tr class="agri-row"><td>19</td><td>Allied (Dairy, Poultry, etc.)</td><td>2</td><td>5</td><td>10</td><td>25</td><td>50</td><td>75</td><td>100</td><td>200</td><td>300</td><td>500</td></tr>
+                        <tr class="agri-row"><td>20</td><td>Other Agri Term Loans</td><td>2</td><td>5</td><td>10</td><td>20</td><td>40</td><td>50</td><td>75</td><td>100</td><td>150</td><td>300</td></tr>
+                        <tr class="agri-row"><td>21</td><td>Agri Land Purchase</td><td>—</td><td>—</td><td>—</td><td>20</td><td>25</td><td>60</td><td>75</td><td>100</td><td>100</td><td>—</td></tr>
+                        <tr class="agri-row"><td>22</td><td>Kisan Vahan</td><td>2</td><td>5</td><td>10</td><td>15</td><td>25</td><td>25</td><td>35</td><td>50</td><td>100</td><td>200</td></tr>
+                        <tr class="agri-row"><td>23</td><td>Lakhpathi Didi</td><td>1.5</td><td>1.5</td><td>1.5</td><td>1.5</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr class="agri-row"><td>24</td><td>FPO/FPC</td><td>5</td><td>10</td><td>10</td><td>10</td><td>25</td><td>50</td><td>75</td><td>100</td><td>150</td><td>200</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">FP = Full Powers as per respective authority | Values in ₹ Lakh</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== TAB 3: MSME ============================= -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-msme">
+            <h2><i class="fas fa-industry" style="color: #007bff;"></i> MSME Loans</h2>
+            <p style="margin-bottom: 12px; color: #2a4a6a;">
+                All MSME-related loan products with delegation limits (Amount in ₹ Lakh)
+            </p>
+
+            <div class="info-box info-box-blue">
+                <strong>📌 Note:</strong> No collateral security required for MSME loan proposals up to ₹20 Lakh (except voluntary gold pledge).
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>MSME Loan Products - Delegation Matrix</caption>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Product</th>
+                            <th>Scale-I</th>
+                            <th>Scale-II</th>
+                            <th>Scale-III</th>
+                            <th>Scale-IV/V</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="msme-row"><td>25</td><td>SHG</td><td>15</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td></tr>
+                        <tr class="msme-row"><td>26</td><td>NSFDC</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td><td>1.25</td></tr>
+                        <tr class="msme-row"><td>27</td><td>PM Mudra Yojana</td><td>3</td><td>5</td><td>10</td><td>10</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td></tr>
+                        <tr class="msme-row"><td>28</td><td>MSME-Mithra CGTMSE</td><td>—</td><td>—</td><td>—</td><td>40</td><td>50</td><td>100</td><td>150</td><td>200</td><td>200</td><td>200</td></tr>
+                        <tr class="msme-row"><td>29</td><td>MSME-Mithra Hybrid CGTMSE</td><td>—</td><td>—</td><td>—</td><td>20</td><td>40</td><td>50</td><td>100</td><td>200</td><td>500</td><td>2500</td></tr>
+                        <tr class="msme-row"><td>30</td><td>MSME-Secured by Collateral</td><td>—</td><td>—</td><td>—</td><td>25</td><td>75</td><td>100</td><td>300</td><td>500</td><td>700</td><td>2500</td></tr>
+                        <tr class="msme-row"><td>31</td><td>Doctor Plus CGTMSE</td><td>—</td><td>—</td><td>—</td><td>40</td><td>50</td><td>100</td><td>150</td><td>200</td><td>200</td><td>200</td></tr>
+                        <tr class="msme-row"><td>32</td><td>Doctor Plus Hybrid CGTMSE</td><td>—</td><td>—</td><td>—</td><td>20</td><td>40</td><td>50</td><td>100</td><td>200</td><td>500</td><td>2500</td></tr>
+                        <tr class="msme-row"><td>33</td><td>Doctor Plus by collateral</td><td>—</td><td>—</td><td>—</td><td>25</td><td>75</td><td>100</td><td>300</td><td>500</td><td>700</td><td>2500</td></tr>
+                        <tr class="msme-row"><td>34</td><td>SRTO / APGB Light CV</td><td>5</td><td>10</td><td>15</td><td>20</td><td>75</td><td>100</td><td>300</td><td>500</td><td>700</td><td>1000</td></tr>
+                        <tr class="msme-row"><td>35</td><td>Mid &amp; Heavy CV Finance</td><td>—</td><td>—</td><td>—</td><td>50</td><td>75</td><td>100</td><td>150</td><td>175</td><td>200</td><td>—</td></tr>
+                        <tr class="msme-row"><td>36</td><td>Lakhpathi Didi</td><td>1.5</td><td>1.5</td><td>1.5</td><td>1.5</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr class="msme-row"><td>37</td><td>PMEGP</td><td>5</td><td>10</td><td>10</td><td>10</td><td>30</td><td>40</td><td>50</td><td>100</td><td>200</td><td>500</td></tr>
+                        <tr class="msme-row"><td>38</td><td>Gold Loan (Income generation)</td><td>15</td><td>20</td><td>30</td><td>50</td><td>—</td><td>—</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr class="msme-row"><td>39</td><td>SHE Leads</td><td>0.15</td><td>0.15</td><td>0.15</td><td>0.15</td><td>0.15</td><td>—</td><td>0.15</td><td>0.15</td><td>0.15</td><td>0.15</td></tr>
+                        <tr class="msme-row"><td>40</td><td>PM SVANidhi</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+                        <tr class="msme-row"><td>41</td><td>Artisan Loan</td><td>3</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+                        <tr class="msme-row"><td>42</td><td>E - Cycle</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td></tr>
+                        <tr class="msme-row"><td>43</td><td>PMFME CGTMSE</td><td>—</td><td>—</td><td>—</td><td>40</td><td>50</td><td>100</td><td>150</td><td>200</td><td>200</td><td>200</td></tr>
+                        <tr class="msme-row"><td>44</td><td>PMFME Hybrid CGTMSE</td><td>—</td><td>—</td><td>—</td><td>20</td><td>40</td><td>50</td><td>100</td><td>200</td><td>500</td><td>2500</td></tr>
+                        <tr class="msme-row"><td>45</td><td>PMFME by collateral</td><td>—</td><td>—</td><td>—</td><td>25</td><td>75</td><td>100</td><td>300</td><td>500</td><td>700</td><td>2500</td></tr>
+                        <tr class="msme-row"><td>46</td><td>MSME Excess Over Limit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>15</td><td>25</td><td>50</td><td>100</td></tr>
+                        <tr class="msme-row"><td>47</td><td>Temp OD for Current Account</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>1</td><td>2</td><td>3</td><td>5</td></tr>
+                        <tr class="msme-row"><td>48</td><td>PM Viswakarma</td><td>2</td><td>2</td><td>2</td><td>2</td><td>—</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">FP = Full Powers as per respective authority | Values in ₹ Lakh</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== TAB 4: RETAIL =========================== -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-retail">
+            <h2><i class="fas fa-shopping-bag" style="color: #ff8c00;"></i> Retail Loans</h2>
+            <p style="margin-bottom: 12px; color: #2a4a6a;">
+                All retail loan products with delegation limits (Amount in ₹ Lakh)
+            </p>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Retail Loan Products - Delegation Matrix</caption>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Product</th>
+                            <th>Scale-I</th>
+                            <th>Scale-II</th>
+                            <th>Scale-III</th>
+                            <th>Scale-IV/V</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="retail-row"><td>49</td><td>Gold Loan (Consumption)</td><td>15</td><td>20</td><td>30</td><td>50</td><td>—</td><td>—</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr class="retail-row"><td>50</td><td>Ride Easy-2 Wheeler</td><td>1</td><td>2</td><td>2.5</td><td>2.5</td><td>3</td><td>3.5</td><td>5</td><td>6</td><td>7.5</td><td>10</td></tr>
+                        <tr class="retail-row"><td>51</td><td>Ride Easy-4 Wheeler</td><td>5</td><td>10</td><td>10</td><td>20</td><td>30</td><td>50</td><td>75</td><td>100</td><td>300</td><td>500</td></tr>
+                        <tr class="retail-row"><td>52</td><td>Vidya Vikas (Education)</td><td>4</td><td>7.5</td><td>7.5</td><td>7.5</td><td>40</td><td>50</td><td>75</td><td>100</td><td>150</td><td>FP</td></tr>
+                        <tr class="retail-row"><td>53</td><td>PM Vidya Laxmi</td><td>4</td><td>7.5</td><td>7.5</td><td>7.5</td><td>25</td><td>40</td><td>50</td><td>75</td><td>100</td><td>FP</td></tr>
+                        <tr class="retail-row"><td>54</td><td>Roof Top Solar</td><td>2</td><td>2</td><td>2</td><td>10</td><td>15</td><td>15</td><td>15</td><td>15</td><td>15</td><td>15</td></tr>
+                        <tr class="retail-row"><td>55</td><td>PL to Salaried Individuals</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5</td><td>8</td><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+                        <tr class="retail-row"><td>56</td><td>PL to Pensioners</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5</td><td>5</td><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+                        <tr class="retail-row"><td>57</td><td>PL to Jewel Appraisers</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+                        <tr class="retail-row"><td>58</td><td>Mortgage Loans</td><td>—</td><td>—</td><td>10</td><td>15</td><td>75</td><td>75</td><td>200</td><td>300</td><td>500</td><td>1000</td></tr>
+                        <tr class="retail-row"><td>59</td><td>Mortgage Loans (No ITR)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5</td><td>5</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr class="retail-row"><td>60</td><td>Home Loans (Fresh)</td><td>5</td><td>10</td><td>10</td><td>20</td><td>75</td><td>100</td><td>200</td><td>300</td><td>500</td><td>1000</td></tr>
+                        <tr class="retail-row"><td>61</td><td>Home Loans (Repairs)</td><td>3</td><td>3</td><td>5</td><td>10</td><td>15</td><td>15</td><td>20</td><td>25</td><td>50</td><td>200</td></tr>
+                        <tr class="retail-row"><td>62</td><td>Home Loans (Income Declaration)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10</td><td>10</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr class="retail-row"><td>63</td><td>Home Plus</td><td>—</td><td>—</td><td>10</td><td>10</td><td>75</td><td>75</td><td>100</td><td>125</td><td>150</td><td>200</td></tr>
+                        <tr class="retail-row"><td>64</td><td>PMAY 2.0</td><td>3</td><td>3</td><td>5</td><td>10</td><td>25</td><td>25</td><td>25</td><td>25</td><td>—</td><td>25</td></tr>
+                        <tr class="retail-row"><td>65</td><td>E - Cycle</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td><td>0.189</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">FP = Full Powers as per respective authority | Values in ₹ Lakh</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== TAB 5: OTHERS =========================== -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-others">
+            <h2><i class="fas fa-box" style="color: #6f42c1;"></i> Other Loans</h2>
+            <p style="margin-bottom: 12px; color: #2a4a6a;">
+                Other loan products including CRE, Loan Against Deposits, Bank Guarantees, etc.
+            </p>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Other Loan Products - Delegation Matrix</caption>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Product</th>
+                            <th>Scale-I</th>
+                            <th>Scale-II</th>
+                            <th>Scale-III</th>
+                            <th>Scale-IV/V</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="others-row"><td>66</td><td>CRE/CRE-RH</td><td>—</td><td>—</td><td>—</td><td>—</td><td>40</td><td>50</td><td>150</td><td>300</td><td>500</td><td>1000</td></tr>
+                        <tr class="others-row"><td>67</td><td>Loan Against Bank's Own Deposits</td><td>100</td><td>100</td><td>100</td><td>200</td><td>300</td><td>500</td><td>1000</td><td>1500</td><td>2500</td><td>FP</td></tr>
+                        <tr class="others-row"><td>68</td><td>Approved Securities (NSC/KVP/LIC)</td><td>30</td><td>30</td><td>30</td><td>30</td><td>100</td><td>100</td><td>200</td><td>300</td><td>400</td><td>500</td></tr>
+                        <tr class="others-row"><td>69</td><td>Bank Guarantee (100% Cash)</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>100</td><td>100</td><td>200</td><td>300</td><td>FP</td><td>FP</td></tr>
+                        <tr class="others-row"><td>70</td><td>BG (25% Cash + 75% Coll)</td><td>—</td><td>10</td><td>25</td><td>50</td><td>100</td><td>200</td><td>500</td><td>700</td><td>1000</td><td>FP</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">FP = Full Powers as per respective authority | Values in ₹ Lakh</p>
+
+            <!-- Exemptions -->
+            <h3 style="margin-top: 20px;">📌 Exemptions from Per Party Limits</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 12px 0;">
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>👥 Group Loans</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">SHG / RMG / JLG / FPG / FPO / FPC</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>🥇 Gold Loans</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">All Gold Loan products</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>📜 Approved Securities</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">KVP / NSC / LIC</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>🏦 100% Bank Deposits</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">Against our bank's own deposits</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8;">
+                    <strong>🏢 Ltd./Pvt. Ltd. Loans</strong><br>
+                    <span style="font-size: 13px; color: #2a4a6a;">Where applicant is a director</span>
+                </div>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">These are exempted while arriving at per party delegation powers.</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== TAB 6: COMMITTEES ====================== -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-committees">
+            <h2><i class="fas fa-users" style="color: #00337a;"></i> Credit Approval Committees</h2>
+
+            <div class="committee-grid">
+                <!-- CCAC -->
+                <div class="committee-card">
+                    <div class="name">🏛️ CCAC</div>
+                    <div class="head"><strong>Headed by:</strong> Chairman</div>
+                    <span class="quorum">Quorum: 3 Members</span>
+                    <div class="members">
+                        <strong>Members:</strong><br>
+                        • Chairman – Head (Compulsory)<br>
+                        • GM (Credit) – Compulsory<br>
+                        • GM (Risk) – Compulsory<br>
+                        • GM (HR) – For staff proposals<br>
+                        • GM (Operations) – Optional
+                    </div>
+                </div>
+
+                <!-- GCAC -->
+                <div class="committee-card">
+                    <div class="name">📊 GCAC</div>
+                    <div class="head"><strong>Headed by:</strong> GM – Credit</div>
+                    <span class="quorum">Quorum: 3 Members</span>
+                    <div class="members">
+                        <strong>Members:</strong><br>
+                        • GM (Credit) – Head (Compulsory)<br>
+                        • GM (Risk) – Compulsory<br>
+                        • GM (HR) – For staff proposals<br>
+                        • GM (Operations) – Optional
+                    </div>
+                </div>
+
+                <!-- HCAC -->
+                <div class="committee-card">
+                    <div class="name">📋 HCAC</div>
+                    <div class="head"><strong>Headed by:</strong> HOD – Credit, HO</div>
+                    <span class="quorum">Quorum: 4 Members</span>
+                    <div class="members">
+                        <strong>Members:</strong><br>
+                        • HOD (Credit) – Head (Compulsory)<br>
+                        • HOD (Risk) – Compulsory<br>
+                        • HOD (HR) – For staff proposals<br>
+                        • HOD (Ops) – Optional<br>
+                        • HOD (Compliance) – Member
+                    </div>
+                </div>
+
+                <!-- RCAC -->
+                <div class="committee-card">
+                    <div class="name">📍 RCAC</div>
+                    <div class="head"><strong>Headed by:</strong> Regional Manager</div>
+                    <span class="quorum">Quorum: 4 Members</span>
+                    <div class="members">
+                        <strong>Members:</strong><br>
+                        • Regional Manager – Head (Compulsory)<br>
+                        • In-charge (Credit) – Compulsory<br>
+                        • In-charge (HR) – For staff proposals<br>
+                        • Other HODs – As nominated
+                    </div>
+                </div>
+
+                <!-- CPCAC -->
+                <div class="committee-card">
+                    <div class="name">💼 CPCAC</div>
+                    <div class="head"><strong>Headed by:</strong> CPC Head (Scale III/IV/V)</div>
+                    <span class="quorum">Quorum: 3 Members</span>
+                    <div class="members">
+                        <strong>Members:</strong><br>
+                        • CPC Head – Chairperson<br>
+                        • Two other CPC Officers<br>
+                        • Risk Officer (for proposals > ₹25L)
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px;">📋 Committee Composition Rules</h3>
+            <ul style="margin-left: 20px; color: #2a4a6a; line-height: 1.8;">
+                <li>Head of the committee is <strong>mandatory for quorum</strong></li>
+                <li><strong>Staff proposals:</strong> HR Department member is compulsory</li>
+                <li><strong>Virtual attendance</strong> allowed for members</li>
+                <li><strong>Board of the Bank</strong> handles proposals beyond CCAC powers</li>
+                <li><strong>Conflict of Interest:</strong> Members must recuse if borrower is relative</li>
+            </ul>
+
+            <!-- Relatives Definition -->
+            <div class="info-box info-box-orange">
+                <strong>👪 Relatives Definition (for Conflict of Interest):</strong>
+                <p style="font-size: 14px; color: #2a4a6a; margin-top: 6px;">
+                    Spouse, Father, Mother (including stepmother), Son (including stepson), Son's wife, Daughter (including stepdaughter), 
+                    Daughter's husband, Brother (including stepbrother), Brother's wife, Sister (including stepsister), Sister's husband, 
+                    Spouse's brother (including stepbrother), Spouse's sister (including stepsister).
+                </p>
+            </div>
+
+            <!-- Ratification Process -->
+            <h3 style="margin-top: 20px;">⏱️ Ratification Process Timelines</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0;">
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8; text-align: center;">
+                    <strong style="color: #00337a;">RCAC</strong><br>
+                    <span style="font-size: 18px; font-weight: 700; color: #28a745;">15</span><br>
+                    <span style="font-size: 13px; color: #5a7a9a;">Working Days</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8; text-align: center;">
+                    <strong style="color: #00337a;">HCAC</strong><br>
+                    <span style="font-size: 18px; font-weight: 700; color: #28a745;">30</span><br>
+                    <span style="font-size: 13px; color: #5a7a9a;">Working Days</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8; text-align: center;">
+                    <strong style="color: #00337a;">GCAC</strong><br>
+                    <span style="font-size: 18px; font-weight: 700; color: #28a745;">30</span><br>
+                    <span style="font-size: 13px; color: #5a7a9a;">Working Days</span>
+                </div>
+                <div style="background: #f8fbff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e8eff8; text-align: center;">
+                    <strong style="color: #00337a;">CCAC</strong><br>
+                    <span style="font-size: 18px; font-weight: 700; color: #28a745;">30</span><br>
+                    <span style="font-size: 13px; color: #5a7a9a;">Working Days</span>
+                </div>
+            </div>
+            <p style="font-size: 13px; color: #6a8aaa; margin-bottom: 12px;">
+                Note: Lower delegate must send proposal for ratification within <strong>3 working days</strong> of sanction.
+            </p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== TAB 7: DEVIATIONS ====================== -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-deviations">
+            <h2><i class="fas fa-exclamation-triangle" style="color: #ff8c00;"></i> Deviation Approval Guidelines</h2>
+
+            <h3>📊 Concession &amp; Relaxation Powers</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Relaxation Type</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Sustenance Norms</strong></td><td>Nil</td><td>Nil</td><td>5%</td><td>10%</td></tr>
+                        <tr><td><strong>Building Plan Deviation</strong></td><td>15%</td><td>20%</td><td>25%</td><td>30%</td></tr>
+                        <tr><td><strong>Building Age Relaxation</strong></td><td>Nil</td><td>5 Years</td><td>10 Years</td><td>15 Years</td></tr>
+                        <tr><td><strong>Margin Concession</strong></td><td>Nil</td><td>Nil</td><td>5%</td><td>10%</td></tr>
+                        <tr><td><strong>Age Limit Relaxation</strong></td><td>3 Years</td><td>5 Years</td><td>8 Years</td><td>10 Years</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>👤 Third Party Guarantor Waiver Limits (₹ in Lakh)</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0;">
+                <span style="background: #eaf2fd; padding: 4px 14px; border-radius: 30px;">RCAC: ₹10 Lakh</span>
+                <span style="background: #cce5ff; padding: 4px 14px; border-radius: 30px;">HCAC: ₹50 Lakh</span>
+                <span style="background: #d4edda; padding: 4px 14px; border-radius: 30px;">GCAC: ₹200 Lakh</span>
+                <span style="background: #00337a; color: white; padding: 4px 14px; border-radius: 30px;">CCAC: ₹500 Lakh</span>
+            </div>
+
+            <h3>📉 Credit Score Deviations</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>Loan Sanctioning Authority</th><th>Deviation Approving Authority</th></tr></thead>
+                    <tbody>
+                        <tr><td>Branch Manager / CPC</td><td>RCAC</td></tr>
+                        <tr><td>RCAC</td><td>HCAC</td></tr>
+                        <tr><td>HCAC</td><td>GCAC</td></tr>
+                        <tr><td>GCAC</td><td>CCAC</td></tr>
+                        <tr><td>CCAC</td><td>CCAC</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">Minimum CIR score: 600 (if not specified for product)</p>
+
+            <h3>📊 NPA Account Deviations</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>Time Since NPA Regular/Closed</th><th>Deviation Approving Authority</th></tr></thead>
+                    <tbody>
+                        <tr><td>Within 3 Months</td><td>GCAC (for all levels)</td></tr>
+                        <tr><td>3 – 6 Months</td><td>HCAC (up to HCAC) / GCAC &amp; CCAC</td></tr>
+                        <tr><td>6 – 24 Months</td><td>RCAC (up to RCAC) / HCAC &amp; above</td></tr>
+                        <tr><td>Above 24 Months</td><td>Respective Sanctioning Authority</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">Exceptions: KCC NPA renewal up to ₹10 Lakh by respective sanctioning authority.</p>
+
+            <h3>⏰ Cooling Period for Write-off/OTS/Settled</h3>
+            <ul style="margin-left: 20px; color: #2a4a6a; line-height: 1.8;">
+                <li><strong>Farm Credit (≤₹10 Lakh):</strong> 1 Day</li>
+                <li><strong>Farm Credit (&gt;₹10 Lakh):</strong> 3 Months</li>
+                <li><strong>Other Exposures:</strong> 12 Months (floor)</li>
+            </ul>
+
+            <!-- ===== KCC SPECIFIC RULES ===== -->
+            <h3 style="margin-top: 24px;">🌾 KCC-Specific Deviations &amp; Exceptions</h3>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 12px 0;">
+
+                <div class="info-box info-box-green">
+                    <strong>✅ KCC NPA Accounts - Renewal up to ₹10 Lakh</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 8px;">
+                        Renewal of existing KCC accounts classified as NPA (limits up to ₹10 Lakh) may be considered by the <strong>respective sanctioning authority</strong>.
+                    </p>
+                    <ul style="margin-left: 20px; font-size: 13px; color: #2a4a6a;">
+                        <li>Enhancement restricted to the <strong>lower</strong> of:</li>
+                        <ul>
+                            <li>Total amount recovered (Principal + Interest)</li>
+                            <li>Amount admissible as per Scale of Finance</li>
+                        </ul>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-orange">
+                    <strong>⚠️ KCC - CIR Deviations NOT Applicable</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 8px;">
+                        <strong>CIR deviation guidelines are NOT applicable</strong> for fresh/Renewal (with/without enhancement) of KCC accounts.
+                    </p>
+                    <p style="font-size: 13px; color: #2a4a6a; margin-top: 4px;">
+                        Sanctioning authority may exercise their powers based on the <strong>Scale of Finance</strong> of respective crops issued by SLTC/DLTC.
+                    </p>
+                </div>
+
+                <div class="info-box info-box-blue">
+                    <strong>📌 KCC - Exempted from Per Party Limits</strong>
+                    <p style="font-size: 14px; color: #1a3a5a; margin-top: 8px;">
+                        <strong>KCC up to and inclusive of ₹3 Lakh</strong> are <strong>exempted</strong> from per party delegation limits.
+                    </p>
+                    <p style="font-size: 13px; color: #1a3a5a; margin-top: 4px;">
+                        Can be sanctioned as per the lending powers applicable to such loan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box info-box-blue">
+                <strong>📋 Summary - KCC Rules:</strong>
+                <ul style="margin-left: 20px; font-size: 14px; color: #1a3a5a; margin-top: 6px; line-height: 1.8;">
+                    <li><strong>KCC NPA Renewal:</strong> Up to ₹10 Lakh by respective sanctioning authority</li>
+                    <li><strong>KCC Enhancement:</strong> Limited to lower of (Amount Recovered) or (Scale of Finance)</li>
+                    <li><strong>KCC CIR Deviation:</strong> NOT required - use Scale of Finance</li>
+                    <li><strong>KCC Per Party Limit:</strong> Exempted up to ₹3 Lakh</li>
+                </ul>
+            </div>
+
+            <!-- ===== DELEGATION FOR EXISTING LOANS ===== -->
+            <h3 style="margin-top: 24px;">📋 Delegation for Existing Loans (Annexure III)</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Transfer of Loan Files &amp; Sanctioning Authority</caption>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Previous Loan Sanctioning Authority</th>
+                            <th>Present Sanctioning Authority</th>
+                            <th>Proposed Loan Sanctioning Authority</th>
+                            <th>Property Already Mortgaged?</th>
+                            <th>Delegated Authority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>SRK/AMH/CPC</td><td>Branch/CPC</td><td>Branch</td><td>Yes/No</td><td>Branch</td></tr>
+                        <tr><td>2</td><td>SRK/AMH</td><td>CPC</td><td>CPC</td><td>Yes/No</td><td>CPC</td></tr>
+                        <tr><td>3</td><td>Regional Office/HO</td><td>Branch/CPC</td><td>Branch/CPC</td><td>Yes/No</td><td>CPC</td></tr>
+                        <tr><td>4</td><td>Regional Office/HO</td><td>RCAC</td><td>Branch/CPC</td><td>No</td><td>CPC</td></tr>
+                        <tr><td>5</td><td>Regional Office/HO</td><td>RCAC</td><td>Branch/CPC</td><td>Yes</td><td>RCAC</td></tr>
+                        <tr><td>6</td><td>Regional Office/HO</td><td>RCAC</td><td>RCAC</td><td>Yes/No</td><td>RCAC</td></tr>
+                        <tr><td>7</td><td>Head Office</td><td>HCAC &amp; above</td><td>Branch/CPC</td><td>No</td><td>CPC</td></tr>
+                        <tr><td>8</td><td>Head Office</td><td>HCAC &amp; above</td><td>RCAC</td><td>No</td><td>RCAC</td></tr>
+                        <tr><td>9</td><td>Head Office</td><td>HCAC &amp; above</td><td>Branch/CPC/RCAC &amp; above</td><td>Yes</td><td>HCAC &amp; above</td></tr>
+                        <tr><td>10</td><td>Head Office</td><td>HCAC &amp; above</td><td>HCAC &amp; above</td><td>Yes/No</td><td>HCAC &amp; above</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ===== MULTIPLE DEVIATIONS RULE ===== -->
+            <div class="info-box info-box-blue" style="margin-top: 16px;">
+                <strong>📌 Multiple Deviations Rule:</strong>
+                <p style="font-size: 14px; color: #1a3a5a; margin-top: 6px;">
+                    If a single credit proposal contains <strong>multiple deviations</strong> that fall under different authority levels, 
+                    the <strong>highest applicable authority</strong> becomes the approving authority for the entire proposal.
+                </p>
+                <p style="font-size: 13px; color: #2a4a6a; margin-top: 4px;">
+                    Example: Proposal with one deviation requiring RCAC approval and another requiring CCAC approval → 
+                    <strong>Goes directly to CCAC</strong> (bypassing RCAC with RM recommendations).
+                </p>
+            </div>
+
+            <!-- ===== CIR VALIDITY ===== -->
+            <div class="info-box info-box-red" style="margin-top: 16px;">
+                <strong>⚠️ CIR Validity:</strong>
+                <span style="font-size: 14px; color: #2a4a6a;">
+                    CIR generated should <strong>not be more than 30 days old</strong> at the time of sanction. 
+                    If necessary, a fresh CIR report must be obtained before disbursement.
+                </span>
+            </div>
+
+            <!-- ===== REVERSAL OF EXCESS INTEREST ===== -->
+            <h3 style="margin-top: 24px;">💰 Reversal of Excess Interest/Charges</h3>
+            <div class="reversal-grid">
+                <div class="reversal-item"><div class="authority">RCAC</div><div class="limit">₹1,00,000</div></div>
+                <div class="reversal-item"><div class="authority">HCAC</div><div class="limit">₹1,50,000</div></div>
+                <div class="reversal-item"><div class="authority">GCAC</div><div class="limit">₹2,50,000</div></div>
+                <div class="reversal-item" style="background: #eaf2fd; border-color: #00337a;">
+                    <div class="authority" style="color: #00337a;">CCAC</div>
+                    <div class="limit" style="color: #00337a;">Full Powers</div>
+                </div>
+            </div>
+
+            <!-- SOP for Reversal -->
+            <div class="info-box info-box-blue" style="margin-top: 16px;">
+                <strong>📋 Standard Operating Procedure for Reversal:</strong>
+                <ol style="margin-left: 20px; font-size: 13px; color: #2a4a6a; line-height: 1.8;">
+                    <li>Branch submits proposal to RCAC with recommendations</li>
+                    <li>RCAC approves if within delegated limit (₹1,00,000)</li>
+                    <li>If beyond RCAC, forwards to HO with recommendations</li>
+                    <li>Credit Department processes and places before appropriate committee</li>
+                    <li>Branch makes necessary transactions in CBS</li>
+                    <li>Regional Office submits confirmation report by 5th of succeeding month</li>
+                </ol>
+            </div>
+
+            <!-- Deviation SOP -->
+            <h3 style="margin-top: 24px;">📋 Standard Operating Procedure for Deviation Approval</h3>
+            <div class="info-box info-box-blue">
+                <ol style="margin-left: 20px; font-size: 13px; color: #2a4a6a; line-height: 1.8;">
+                    <li>CPC processes and routes deviation requests to the respective authority</li>
+                    <li>If approving authority is RCAC → approves directly</li>
+                    <li>If deviation requires HCAC/GCAC/CCAC → CPC forwards to HO with RM recommendations</li>
+                    <li>If multiple deviations with different authority levels → <strong>Highest authority applies</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== FOOTER ================================= -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <p>
+                <span class="footer-icon">📋</span>
+                For internal circulation only • All operating units and lending authorities to ensure strict compliance
+            </p>
+            <p class="footer-ref">
+                Andhra Pradesh Grameena Bank • Credit Department • Cir.No.102 Credit/12 dt.17.06.2026
+            </p>
+            <p style="margin-top: 8px; font-size: 13px; color: #6a8aaa;">
+                <i class="fas fa-check-circle" style="color: #28a745;"></i>
+                Effective from 19.06.2026 • Supersedes Cir.165/21.08.2025, Cir.251/22.10.2025 (Partial), Cir.124/04.07.2025
+            </p>
+        </footer>
+
+        <!-- Scroll to Top -->
+        <a href="#top" class="scroll-top" id="scrollTopBtn">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <script>
+        // Tab Navigation
+        function showTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.section-card').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Show selected section
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            // Update tab buttons
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Find and activate the clicked tab
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const btnText = btn.textContent.toLowerCase();
+                if (btnText.includes(tabId.toLowerCase()) ||
+                    (tabId === 'agriculture' && btnText.includes('agriculture')) ||
+                    (tabId === 'msme' && btnText.includes('msme')) ||
+                    (tabId === 'retail' && btnText.includes('retail')) ||
+                    (tabId === 'others' && btnText.includes('others')) ||
+                    (tabId === 'committees' && btnText.includes('committees')) ||
+                    (tabId === 'deviations' && btnText.includes('deviations')) ||
+                    (tabId === 'overview' && btnText.includes('overview'))) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Scroll to top button
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

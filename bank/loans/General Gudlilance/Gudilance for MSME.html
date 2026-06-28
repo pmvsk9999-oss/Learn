@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MSME Loans - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+        }
+        .section-card h2 {
+            font-size: 22px;
+            color: #00337a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+        }
+        .section-card h3 {
+            font-size: 17px;
+            color: #00337a;
+            margin: 20px 0 12px 0;
+        }
+        .section-card h4 {
+            font-size: 15px;
+            color: #00337a;
+            margin: 16px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 10px 16px 6px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 6px 0 6px 28px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            font-size: 14px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; }
+
+        .tag {
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        /* Amendments Badge */
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding: 24px 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .footer p { font-size: 14px; color: #4a6a8a; }
+        .footer-ref { margin-top: 6px; font-size: 13px; color: #6a8aaa; }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 400px; }
+            .data-table th, .data-table td { padding: 6px 8px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🏭</span>
+                        MSME Loans - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION & DEFINITION -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 1. Introduction &amp; Definition</h2>
+
+            <div class="info-box info-box-blue">
+                <p style="font-size: 15px; color: #1a3a5a;">
+                    <strong>MSME sector</strong> contributes ~30% of India's GDP, ~45% to manufacturing output, and ~40% to exports.
+                    It covers around <strong>630 lakh units</strong> manufacturing 8000+ products.
+                </p>
+            </div>
+
+            <h3>📌 Definition of Micro, Small &amp; Medium Enterprises (As per MSMED Act, 2006 - Revised 01.07.2020)</h3>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>MSME Classification (Composite Criteria)</caption>
+                    <thead>
+                        <tr>
+                            <th>Enterprise Type</th>
+                            <th>Investment in Plant &amp; Machinery/Equipment</th>
+                            <th>Annual Turnover</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Micro Enterprise</strong></td><td>Not more than ₹2.5 Crores</td><td>Not more than ₹10 Crores</td></tr>
+                        <tr><td><strong>Small Enterprise</strong></td><td>Not more than ₹25 Crores</td><td>Not more than ₹100 Crores</td></tr>
+                        <tr><td><strong>Medium Enterprise</strong></td><td>Not more than ₹125 Crores</td><td>Not more than ₹500 Crores</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box info-box-orange">
+                <p><strong>⚠️ Composite Criteria:</strong> If enterprise crosses either investment OR turnover limit, it moves to next higher category.</p>
+                <p style="margin-top: 4px; font-size: 13px; color: #5a7a9a;">
+                    <strong>Udyam Registration:</strong> All MSMEs must register on Udyam Registration Portal. <br>
+                    <strong>Informal Micro Enterprises (IMEs):</strong> Udyam Assist Certificate treated at par with Udyam Registration.
+                </p>
+            </div>
+
+            <div class="info-box info-box-green">
+                <p><strong>✅ Priority Sector Classification:</strong> All bank loans to MSMEs (Manufacturing &amp; Services) qualify for priority sector classification.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: PRIORITY SECTOR TARGETS -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🎯 2. Priority Sector Targets for MSME</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Priority Sector Lending Targets (w.e.f. 01.04.2025)</caption>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Total Priority Sector</strong></td><td>75% of ANBC or CEOBE (whichever is higher)</td></tr>
+                        <tr><td><strong>Agriculture</strong></td><td>18% of ANBC</td></tr>
+                        <tr><td><strong>Small &amp; Marginal Farmers</strong></td><td>10% of ANBC</td></tr>
+                        <tr><td><strong>Micro Enterprises</strong></td><td>7.5% of ANBC</td></tr>
+                        <tr><td><strong>Weaker Sections</strong></td><td>15% of ANBC</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">ANBC = Adjusted Net Bank Credit | CEOBE = Credit Equivalent of Off-Balance Sheet Exposure</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: COMMON GUIDELINES -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 3. Common Guidelines for MSME Lending</h2>
+
+            <h3>📌 Time Norms for Disposal of Applications</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Credit Limit</th>
+                            <th>Time Limit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Up to ₹50,000</td><td>14 days (2 weeks)</td></tr>
+                        <tr><td>Above ₹50,000 up to ₹10 Lakh</td><td>28 days (4 weeks)</td></tr>
+                        <tr><td>Above ₹10 Lakh</td><td>42 days (6 weeks)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Collateral Security</h3>
+            <div class="info-box info-box-blue">
+                <p><strong>✅ No Collateral Security required for loans up to ₹10 Lakh</strong> extended to Micro &amp; Small Enterprises.</p>
+                <p style="margin-top: 4px; font-size: 13px; color: #5a7a9a;">Mandatory coverage under CGTMSE for such loans.</p>
+            </div>
+
+            <h3>📌 Credit Guarantee Schemes</h3>
+            <div class="grid-2">
+                <div class="mini-card">
+                    <strong>🛡️ CGTMSE</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        <strong>Coverage:</strong> Up to ₹200 Lakh<br>
+                        <strong>Fee:</strong> As per CGTMSE norms<br>
+                        <strong>Trading activities</strong> now eligible
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>🛡️ CGFMU (PMMY)</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        <strong>Coverage:</strong> Up to ₹10 Lakh<br>
+                        <strong>Portfolio basis</strong> coverage at HO level<br>
+                        <strong>No collateral/third party guarantee</strong>
+                    </p>
+                </div>
+            </div>
+
+            <h3>📌 Rejection of Proposals</h3>
+            <ul class="rule-list">
+                <li class="red-bullet">SC/ST borrowers: Rejection must be sent to <strong>next higher authority</strong> before informing applicant</li>
+                <li class="red-bullet">Final decision rests with <strong>Chairman</strong></li>
+                <li class="red-bullet">Jamsamarth Portal proposals: <strong>Cannot be rejected by Branch</strong> - only next higher authority</li>
+            </ul>
+
+            <h3>📌 Acknowledgement of Loan Applications</h3>
+            <ul class="rule-list">
+                <li>Issue <strong>acknowledgement receipt</strong> immediately</li>
+                <li>Enter details in <strong>Loan Applications Received and Disposal register</strong></li>
+                <li>Record date and status of disposal (sanction/rejection with reasons)</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: WORKING CAPITAL ASSESSMENT -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📊 4. Working Capital Assessment</h2>
+
+            <h3>📌 Method 1: Turnover Method</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Turnover Method Applicability</caption>
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>WC (FB) Limit Applicable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MSME (Manufacturing &amp; Services)</td><td>Up to ₹5 Crore</td></tr>
+                        <tr><td>Other than MSME</td><td>Up to ₹2 Crore</td></tr>
+                        <tr><td>Traders, Merchants, Exporters, etc.</td><td>Up to ₹2 Crore</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box info-box-blue">
+                <p><strong>Formula:</strong></p>
+                <ul class="rule-list">
+                    <li>Working Capital Requirement = <strong>25% of Projected Turnover</strong></li>
+                    <li>Bank Finance = <strong>20% of Projected Turnover</strong></li>
+                    <li>Minimum Margin = <strong>5%</strong> of Projected Turnover</li>
+                    <li>Projections capped at <strong>20% over previous year actual</strong></li>
+                    <li>Next year projections capped at <strong>10% over current year estimates</strong></li>
+                </ul>
+            </div>
+
+            <h3>📌 Method 2: MPBF Method</h3>
+            <ul class="rule-list">
+                <li>Applicable beyond Turnover Method limits</li>
+                <li>Normal Current Ratio: <strong>1.33</strong></li>
+                <li>NWC contribution: <strong>25% of Current Assets</strong></li>
+            </ul>
+
+            <h3>📌 Method 3: Cash Budget Method</h3>
+            <ul class="rule-list">
+                <li>For seasonal activities (contractors, educational institutions)</li>
+                <li>Based on projected cash flow and cash deficit estimate</li>
+            </ul>
+
+            <h3>📌 Enhancement Norms <span class="amendment-badge">🔄 Amended</span></h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Enhancement Approval Authority</caption>
+                    <thead>
+                        <tr>
+                            <th>Enhancement Range</th>
+                            <th>Approving Authority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Up to 25%</strong></td><td>Respective Sanctioning Authority</td></tr>
+                        <tr><td><strong>Above 25%</strong></td><td>Next Higher Authority</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">(As amended by Cir.132 dt.05.07.2025)</p>
+
+            <h3>📌 Drawing Power Computation</h3>
+            <ul class="rule-list">
+                <li><strong>Up to ₹10 Lakh:</strong> Simplified stock statements quarterly. No DP computation required.</li>
+                <li><strong>Above ₹10 Lakh:</strong> Monthly stock statements. DP updated monthly.</li>
+                <li><strong>Above ₹100 Lakh:</strong> CA certified stock statements once in a quarter.</li>
+                <li>DP = (Paid Stock - Margin) + (Book Debts - Margin on Book Debts)</li>
+            </ul>
+
+            <h3>📌 Review &amp; Extension of Limits</h3>
+            <ul class="rule-list">
+                <li>Renewal proposal to be submitted <strong>60 days before expiry</strong></li>
+                <li>Short renewal up to <strong>3 months</strong>: RO Committee</li>
+                <li>Short renewal up to <strong>6 months</strong>: HO Committee (GM)</li>
+                <li>Delay beyond <strong>180 days</strong> of expiry → account slips to NPA</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: TERM LOAN ASSESSMENT -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🏗️ 5. Term Loan Assessment</h2>
+
+            <h3>📌 Benchmark Financial Parameters</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ratio</th>
+                            <th>Formula</th>
+                            <th>Benchmark</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Debt to Equity Ratio</strong></td><td>Debt / Equity</td><td>MSME: 3:1 (Max) | Others: 2.5:1</td></tr>
+                        <tr><td><strong>Debt Service Coverage Ratio</strong></td><td>(NP+Dep+Interest)/Interest+Instalment</td><td>MSME: Min 1.30 | Others: Min 1.50</td></tr>
+                        <tr><td><strong>TOL/TNW</strong></td><td>Total Liabilities / Tangible Networth</td><td>Shall not exceed 5:1</td></tr>
+                        <tr><td><strong>Fixed Asset Coverage Ratio</strong></td><td>Net Fixed Assets / Long Term Debts</td><td>Minimum 1.5:1</td></tr>
+                        <tr><td><strong>Security Coverage Ratio</strong></td><td>Value of Security / Total Loan Amount</td><td>Minimum 150%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Sensitivity Analysis</h3>
+            <ul class="rule-list">
+                <li>Applicable for term loans <strong>₹50 Lakh and above</strong> OR project cost <strong>₹1 Crore and above</strong></li>
+                <li>Parameters: 5% increase in expenses, 5% fall in revenue, 10% increase in capex, 10% decrease in sale price</li>
+            </ul>
+
+            <h3>📌 Term Loan Review</h3>
+            <ul class="rule-list">
+                <li>All term loans reviewed <strong>annually</strong></li>
+                <li>Credit rating done on annual basis</li>
+                <li>Annual Review Charges as per guidelines</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: MUDRA LOANS (PMMY) -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>💳 6. Pradhan Mantri Mudra Yojana (PMMY)</h2>
+
+            <div class="info-box info-box-blue">
+                <p><strong>Objective:</strong> Provide financial support to unfunded micro enterprises. Launched on 08.04.2015.</p>
+            </div>
+
+            <h3>📌 Categories of MUDRA Loans</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Loan Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Shishu</strong></td><td>Up to ₹50,000</td></tr>
+                        <tr><td><strong>Kishor</strong></td><td>₹50,001 to ₹5 Lakh</td></tr>
+                        <tr><td><strong>Tarun</strong></td><td>₹5,00,001 to ₹10 Lakh</td></tr>
+                        <tr><td><strong>Tarun Plus</strong></td><td>₹10,00,001 to ₹20 Lakh <span class="amendment-badge">🔄 Added</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Eligibility</h3>
+            <ul class="rule-list">
+                <li>Individuals, Proprietorships, Partnerships (excluding HUF), LLPs, OPCs, Private Limited Companies (excluding NBFCs)</li>
+                <li>SHGs, JLGs, and other legal entities</li>
+                <li><strong>Tarun Plus:</strong> Only for those who have successfully repaid previous Tarun loans</li>
+                <li><strong>Activities allied to Agriculture</strong> (Pisciculture, Bee-keeping, Poultry, Dairy, Fishery, Agri-clinics, Food &amp; Agro-processing, etc.) - eligible</li>
+                <li><strong>Exclusions:</strong> Crop loans, Land improvement (irrigation, canals, wells)</li>
+            </ul>
+
+            <h3>📌 Assessment &amp; Margin</h3>
+            <ul class="rule-list">
+                <li><strong>Term Loan:</strong> Max 85% of project cost</li>
+                <li><strong>Working Capital:</strong> As per Turnover method</li>
+                <li><strong>Max Finance:</strong> ₹20 Lakh</li>
+                <li><strong>Margin:</strong> Up to ₹50,000 - Nil | Above ₹50,000 - 15%</li>
+            </ul>
+
+            <h3>📌 Disbursement Guidelines <span class="amendment-badge">🔄 Amended</span></h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Disbursement Norms (As per Cir.132 dt.05.07.2025)</caption>
+                    <thead>
+                        <tr>
+                            <th>Loan Amount</th>
+                            <th>Mode of Disbursement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Up to ₹1,00,000</strong></td>
+                            <td>To borrower's savings account OR directly to vendor.<br>Quotation/bills <strong>NOT mandatory</strong>. Utilization certificate to be obtained.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>₹1,00,001 to ₹2,00,000</strong></td>
+                            <td>Can be disbursed to borrower's account OR vendor.<br><strong>Two phases:</strong> 50% initially for stock purchase, then site visit, then 2nd instalment.<br>Quotation/bills <strong>NOT mandatory</strong> (for stock purchase only).<br>For machinery/fixed assets → disbursement to vendor account.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Above ₹2,00,000</strong></td>
+                            <td>Disbursement to vendor based on quotation.<br>Bills <strong>mandatory</strong> for loan amounts above ₹2 Lakh.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Security &amp; Guarantee</h3>
+            <ul class="rule-list">
+                <li><strong>Primary Security:</strong> Hypothecation of stocks &amp; Book Debts. Charge on assets created out of bank finance.</li>
+                <li><strong>Collateral:</strong> Up to ₹10 Lakh - Nil (mandatory CGTMSE coverage)</li>
+                <li><strong>₹10 Lakh to ₹20 Lakh:</strong> SARFAESI compliant property (150%) OR Term Deposits (110%)</li>
+                <li><strong>Third Party Guarantee:</strong> Not required (covered under CGTMSE)</li>
+                <li><strong>Personal Guarantee:</strong> All partners/promoters</li>
+            </ul>
+
+            <h3>📌 Repayment</h3>
+            <ul class="rule-list">
+                <li><strong>Term Loan:</strong> Max 5 years (including moratorium up to 6 months)</li>
+                <li><strong>Working Capital:</strong> Valid for 36 months, annual review</li>
+                <li>Repayment in monthly/quarterly/half-yearly instalments</li>
+            </ul>
+
+            <h3>📌 Interest Rate</h3>
+            <div class="info-box info-box-blue">
+                <p><strong>MUDRA Loans (with CGTMSE):</strong> 12% per annum</p>
+                <p style="font-size: 13px; color: #5a7a9a;">(As per Interest Rate Circular - Page 275)</p>
+            </div>
+
+            <h3>📌 Processing Charges</h3>
+            <ul class="rule-list">
+                <li><strong>Up to ₹50,000:</strong> Nil</li>
+                <li><strong>₹50,000 to ₹10 Lakh:</strong> 0.3% of sanction limit</li>
+                <li><strong>Above ₹10 Lakh:</strong> 0.4% of sanction limit</li>
+            </ul>
+
+            <h3>📌 Inspection &amp; Stock Statements</h3>
+            <ul class="rule-list">
+                <li><strong>Pre &amp; Post Sanction Inspection:</strong> Mandatory</li>
+                <li><strong>Post Sanction Inspection:</strong> Quarterly</li>
+                <li><strong>Stock Statements:</strong> Quarterly</li>
+            </ul>
+
+            <h3>📌 CIC Score</h3>
+            <ul class="rule-list">
+                <li>Credit Information Report to be verified as per Bank's CIC Policy</li>
+                <li>Minimum CIBIL score: <strong>600</strong></li>
+                <li>If score is below 600 but no defaults/overdues → RCAC approval required <span class="amendment-badge">🔄 Amended</span></li>
+            </ul>
+
+            <h3>📌 Classification</h3>
+            <ul class="rule-list">
+                <li>Classified under <strong>Micro — Manufacturing</strong> or <strong>Micro — Trading/Services</strong></li>
+                <li>Reported under <strong>Priority Sector</strong></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: TAKEOVER OF ACCOUNTS -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🔄 7. Takeover of Borrowal Accounts</h2>
+
+            <h3>📌 Takeover Norms <span class="amendment-badge">🔄 Amended</span></h3>
+            <div class="info-box info-box-blue">
+                <p><strong>As per Cir.132 dt.05.07.2025:</strong></p>
+                <ul class="rule-list">
+                    <li>If loan amount <strong>below RCAC powers</strong> → Prior approval from <strong>RCAC</strong> required</li>
+                    <li>If loan amount <strong>within RCAC or higher powers</strong> → Respective authority can approve directly</li>
+                </ul>
+            </div>
+
+            <h3>📌 General Guidelines</h3>
+            <ul class="rule-list">
+                <li><strong>Prior Clearance:</strong> From next higher sanctioning authority</li>
+                <li><strong>Account must be Standard Asset</strong> in transferor bank</li>
+                <li><strong>Current Ratio:</strong> Not less than 1.33 (1.25 for Turnover method)</li>
+                <li><strong>Debt-Equity Ratio:</strong> Not more than 2:1 (exception up to 2.5 selectively)</li>
+                <li><strong>DSCR:</strong> Not less than 1.80</li>
+                <li><strong>Account statement:</strong> 1 year (TL) / 6 months (WC)</li>
+                <li><strong>Audited financials:</strong> Previous 3 years (not older than 6 months)</li>
+                <li><strong>Switch over reason:</strong> Must be ascertained and satisfied</li>
+                <li><strong>Gap to last switch over:</strong> Minimum 2 years</li>
+            </ul>
+
+            <h3>📌 MSME Takeover Relaxations</h3>
+            <ul class="rule-list">
+                <li class="green-bullet">Current ratio can be relaxed up to <strong>1:1</strong></li>
+                <li class="green-bullet">Debt-Equity ratio can be relaxed up to <strong>3:1</strong></li>
+                <li class="green-bullet">NOC from other banks <strong>not required</strong></li>
+            </ul>
+
+            <h3>📌 Prepayment Penalty</h3>
+            <ul class="rule-list">
+                <li><strong>2%</strong> on prepaid amount for takeover to other banks/FIs</li>
+                <li>No penalty for pre-closure not involving transfer</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: CREDIT INFORMATION REPORT (CIR) -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📄 8. Credit Information Report (CIR) Guidelines</h2>
+
+            <h3>📌 Credit Information Companies (CICs)</h3>
+            <ul class="rule-list">
+                <li>Transunion CIBIL</li>
+                <li>Experian</li>
+                <li>Equifax</li>
+                <li>CRIF High Mark</li>
+            </ul>
+
+            <h3>📌 CIR Score Interpretation</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Score Range</th>
+                            <th>Rating</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>800 - 900</td><td>Excellent</td><td>Exemplary repayment history</td></tr>
+                        <tr><td>750 - 799</td><td>Very Good</td><td>Consistently timely repayments</td></tr>
+                        <tr><td>700 - 749</td><td>Good</td><td>Reasonably good credit behaviour</td></tr>
+                        <tr><td>650 - 699</td><td>Fair</td><td>Some late payments</td></tr>
+                        <tr><td>550 - 649</td><td>Poor</td><td>Multiple delinquencies</td></tr>
+                        <tr><td>300 - 549</td><td>Very Poor</td><td>Chronic defaults</td></tr>
+                        <tr><td>-1 / 1-5 / 100-200</td><td>No History</td><td>Treated as New to Credit <span class="amendment-badge">🔄 Amended</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">(As per Cir.132 dt.05.07.2025: -1, 1-5, and 100-200 are treated similarly)</p>
+
+            <h3>📌 CIR Score Deviation Guidelines <span class="amendment-badge">🔄 Amended</span></h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Score Below Prescribed Range (As per Cir.132 dt.05.07.2025)</caption>
+                    <thead>
+                        <tr>
+                            <th>Sanctioning Authority</th>
+                            <th>Deviation Approving Authority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Branch / HUB / CPC / RCAC</td><td>RCAC (Administrative Approval)</td></tr>
+                        <tr><td>HCAC &amp; Above</td><td>Respective Sanctioning Authority</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">Minimum score: 600 (if not specified for product)</p>
+
+            <h3>📌 Overdue Deviations</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Overdue Amount</th>
+                            <th>Deviation Approving Authority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Up to ₹10,000 in all accounts</td><td>Sanctioning Authority</td></tr>
+                        <tr><td>Above ₹10,000 in all accounts</td><td>Regional Office Committee</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 DPD Deviations</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Days Per Instance</th>
+                            <th>Total Instances</th>
+                            <th>Deviation Approving Authority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>&lt;90 Days</td><td>Up to 9</td><td>Sanctioning Authority</td></tr>
+                        <tr><td>&lt;90 Days</td><td>Greater than 9</td><td>Regional Office</td></tr>
+                        <tr><td>&gt;90 Days</td><td>Up to 9</td><td>Committee</td></tr>
+                        <tr><td>&gt;90 Days</td><td>Greater than 9</td><td>Head Office GM Level Committee</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: INTEREST RATES & CHARGES -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>💰 9. Interest Rates &amp; Service Charges</h2>
+
+            <h3>📌 Interest Rates for MSME</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Rate of Interest</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>MSME Loans with CGTMSE Coverage</strong></td><td>12.00%</td></tr>
+                        <tr><td><strong>MSME Loans without CGTMSE Coverage</strong></td><td>11.00%</td></tr>
+                        <tr><td><strong>PM Viswakarma</strong></td><td>13.00%</td></tr>
+                        <tr><td><strong>Lakhpati Didi</strong></td><td>12.00%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Service Charges on Advances</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>MSME Working Capital</caption>
+                    <thead>
+                        <tr>
+                            <th>Sanction Limit</th>
+                            <th>Processing Charges</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Up to ₹50,000</td><td>Nil</td></tr>
+                        <tr><td>₹50,000 to ₹10 Lakh</td><td>0.3% of sanction limit</td></tr>
+                        <tr><td>Above ₹10 Lakh</td><td>0.4% of sanction limit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper" style="margin-top: 12px;">
+                <table class="data-table">
+                    <caption>MSME Term Loan</caption>
+                    <thead>
+                        <tr>
+                            <th>Sanction Limit</th>
+                            <th>Processing Charges</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Up to ₹50,000</td><td>Nil</td></tr>
+                        <tr><td>₹50,000 to ₹2 Lakh</td><td>0.5% of sanction limit</td></tr>
+                        <tr><td>Above ₹2 Lakh</td><td>1% of sanction limit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Inspection / Administrative Charges</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sanction Limit</th>
+                            <th>Charges (per half year)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Up to ₹50,000</td><td>Nil</td></tr>
+                        <tr><td>₹50,000 to ₹2 Lakh</td><td>₹200</td></tr>
+                        <tr><td>₹2 Lakh to ₹5 Lakh</td><td>₹300</td></tr>
+                        <tr><td>₹5 Lakh to ₹25 Lakh</td><td>₹600</td></tr>
+                        <tr><td>Above ₹25 Lakh</td><td>₹750</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">GST @ 18% applicable on all charges.</p>
+
+            <h3>📌 Penal Charges</h3>
+            <ul class="rule-list">
+                <li><strong>2% per annum</strong> on overdue amount + applicable GST</li>
+                <li>For loans above ₹50,000</li>
+                <li>Penal charges <strong>shall not be capitalized</strong></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: CREDIT RATING -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📊 10. Credit Rating System</h2>
+
+            <h3>📌 Credit Rating Sheet (CRS) - Annexure 1</h3>
+            <div class="info-box info-box-blue">
+                <p><strong>Applicable:</strong> Working Capital limits above ₹2 Lakh up to ₹50 Lakh</p>
+            </div>
+
+            <h4>Parameters &amp; Scores</h4>
+            <ul class="rule-list">
+                <li><strong>Current Ratio:</strong> 1.33+ (10 marks) | 1.20-1.32 (8) | 1.10-1.19 (6) | 1.00-1.09 (4) | Below 1.00 (0)</li>
+                <li><strong>Total Debt Equity Ratio:</strong> 2.5 &amp; below (5) | 2.6-3.5 (4) | 3.6-5.0 (3) | 5.1-6.0 (2) | Above 6.0 (1)</li>
+                <li><strong>Term Loan / LC / BG Interest Commitments:</strong> Timely (5) | Delayed up to 30 days (3) | Delayed up to 90 days (2) | Delayed over 90 days (0)</li>
+                <li><strong>Compliance with Terms:</strong> Complied promptly (5) | Complied with delay (3) | Not complied (0)</li>
+                <li><strong>Turnover:</strong> Above 4 times (5) | 3-4 times (4) | 2-3 times (2) | 2 times &amp; below (0)</li>
+                <li><strong>Submission of Statements:</strong> Timely (5) | Reasonable time (3) | Delayed/irregular (1)</li>
+                <li><strong>Achievement of Projected Sales:</strong> 86%+ (5) | 76-85% (4) | 51-75% (2) | 50% &amp; below (0)</li>
+                <li><strong>Collateral Security Coverage:</strong> 76%+ (5) | 26-75% (4) | 25% &amp; below (1)</li>
+                <li><strong>Operational Experience:</strong> Not exceeded DP (5) | Exceeded occasionally (3) | Exceeded frequently (1)</li>
+            </ul>
+
+            <h4>Credit Rating Grades</h4>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Score %</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>95% and above</td><td>A+++ (HO decision)</td></tr>
+                        <tr><td>90% to 94%</td><td>A++ (HO decision)</td></tr>
+                        <tr><td>85% to 89%</td><td>A+</td></tr>
+                        <tr><td>80% to 84%</td><td>A</td></tr>
+                        <tr><td>70% to 79%</td><td>B</td></tr>
+                        <tr><td>Less than 70%</td><td>C</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Credit Risk Assessment Sheet (CRAS) - Annexure 2</h3>
+            <div class="info-box info-box-blue">
+                <p><strong>Applicable:</strong> All advances of ₹50 Lakh &amp; above</p>
+                <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">Total marks: 100 (Management Risk: 20, Industry &amp; Unit Risk: 20, Financial Risk: 60)</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: DELEGATION POWERS -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 11. Delegation Powers for MSME</h2>
+
+            <h3>📌 MSME Lending Powers (Amount in ₹ Lakh)</h3>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>MUDRA with CGTMSE Coverage</caption>
+                    <thead>
+                        <tr>
+                            <th>JM-I</th>
+                            <th>MM-II</th>
+                            <th>MM-III</th>
+                            <th>SM-IV</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>10</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper" style="margin-top: 12px;">
+                <table class="data-table">
+                    <caption>MUDRA without CGTMSE Coverage</caption>
+                    <thead>
+                        <tr>
+                            <th>JM-I</th>
+                            <th>MM-II</th>
+                            <th>MM-III</th>
+                            <th>SM-IV</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>—</td><td>—</td><td>—</td><td>—</td><td>15</td><td>25</td><td>50</td><td>100</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper" style="margin-top: 12px;">
+                <table class="data-table">
+                    <caption>SRTO with CGTMSE</caption>
+                    <thead>
+                        <tr>
+                            <th>JM-I</th>
+                            <th>MM-II</th>
+                            <th>MM-III</th>
+                            <th>SM-IV</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>10</td><td>20</td><td>FP</td><td>—</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper" style="margin-top: 12px;">
+                <table class="data-table">
+                    <caption>SRTO without CGTMSE</caption>
+                    <thead>
+                        <tr>
+                            <th>JM-I</th>
+                            <th>MM-II</th>
+                            <th>MM-III</th>
+                            <th>SM-IV</th>
+                            <th>CPCAC III</th>
+                            <th>CPCAC IV/V</th>
+                            <th>RCAC</th>
+                            <th>HCAC</th>
+                            <th>GCAC</th>
+                            <th>CCAC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>—</td><td>—</td><td>—</td><td>—</td><td>15</td><td>25</td><td>50</td><td>100</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="font-size: 12px; color: #6a8aaa; margin-top: 8px;">FP = Full Powers | JM = Junior Manager | MM = Middle Manager | SM = Senior Manager | CPCAC = Credit Processing Cell Approval Committee | RCAC/HCAC/GCAC/CCAC = Credit Approval Committees</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <p>📋 For internal circulation only • All Branches and Offices to strictly adhere to guidelines</p>
+            <p class="footer-ref">Andhra Pradesh Grameena Bank • Credit Department • Updated as on 05.07.2025</p>
+            <p style="margin-top: 8px; font-size: 13px; color: #6a8aaa;">
+                ✅ Based on Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025 • Amended vide Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025
+            </p>
+        </footer>
+
+    </div>
+</body>
+</html>

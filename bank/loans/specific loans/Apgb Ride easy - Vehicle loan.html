@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>APGB Ride Easy - Vehicle Loan Scheme</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .section-header:hover {
+            background: #f5f9ff;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header .toggle-icon {
+            font-size: 18px;
+            color: #6a8aaa;
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .section-body.open {
+            max-height: 5000px;
+            padding: 0 24px 24px 24px;
+        }
+        .section-body h3 {
+            font-size: 16px;
+            color: #00337a;
+            margin: 18px 0 10px 0;
+        }
+        .section-body h4 {
+            font-size: 14px;
+            color: #00337a;
+            margin: 14px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 10px 0 14px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 8px 14px 4px 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+            font-size: 12px;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 5px 0 5px 26px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            font-size: 13px;
+            color: #2a4a6a;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #155724;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 14px;
+            color: #721c24;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; font-size: 14px; }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-purple { background: #e8d4f0; color: #6f42c1; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 350px; }
+            .data-table th, .data-table td { padding: 5px 8px; }
+            .section-header h2 { font-size: 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🚗</span>
+                        APGB Ride Easy - Vehicle Loan Scheme
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Circular:</span> Cir. No: 55 dt.31.05.2025 &amp; Cir. No: 269 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Reference:</span> Credit/15 &amp; Credit/37</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 29.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1A2ImXMsjcVzzhtN6GUPqyAH7gvGic-_Q" target="_blank" class="drive-link">
+                        📂 View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 1. Introduction</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="info-box info-box-blue">
+                    <p style="font-size: 15px; color: #1a3a5a;">
+                        <strong>APGB Ride Easy - Vehicle Loan Scheme</strong> is a unified vehicle finance product across all branches, designed to provide <strong>easy, competitive, and customer-friendly</strong> vehicle finance for the purchase of new two-wheelers and four-wheelers.
+                    </p>
+                </div>
+
+                <h3>📌 Purpose</h3>
+                <ul class="rule-list">
+                    <li>Financial assistance to <strong>individuals</strong> for personal use (new 4-wheelers including electric &amp; hybrid vehicles, new 2-wheelers including electric &amp; hybrid vehicles)</li>
+                    <li>Financial assistance to <strong>Companies/Firms</strong> for professional use (new 4-wheelers for use by Directors, Partners, Proprietors, or employees)</li>
+                </ul>
+
+                <div class="info-box info-box-red">
+                    <p><strong>❌ Not Eligible Under the Scheme:</strong></p>
+                    <ul class="rule-list">
+                        <li>Finance for <strong>3-wheelers</strong> and <strong>commercial vehicles</strong></li>
+                        <li>Purchase of <strong>used</strong> 2-wheelers or 4-wheelers</li>
+                        <li>Vehicles intended for <strong>taxi or transport</strong> use (as per RTO registration)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: ELIGIBILITY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>👥 2. Eligibility</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Individuals</h3>
+                <ul class="rule-list">
+                    <li>May apply <strong>singly or jointly</strong>, with a maximum of <strong>three applicants</strong> (Main applicant + up to 2 co-applicants)</li>
+                    <li>Only the following family members are eligible as co-applicants:
+                        <ul>
+                            <li>Spouse</li>
+                            <li>Father</li>
+                            <li>Mother</li>
+                            <li>Son</li>
+                            <li><strong>Unmarried Daughter</strong></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>📌 Companies / Firms</h3>
+                <ul class="rule-list">
+                    <li>Eligible only for purchasing <strong>new 4-wheelers</strong> for official use by key personnel</li>
+                </ul>
+
+                <h3>📌 Age Norms</h3>
+                <ul class="rule-list">
+                    <li><strong>Minimum age:</strong> Above 18 years</li>
+                    <li><strong>Maximum age at end of repayment:</strong> 70 years (for both salaried and non-salaried)</li>
+                    <li>Individuals having regular source of income after 60 years can be considered for repayment beyond 60 years of age</li>
+                    <li>For individuals with income only up to age of 60 years, loans should be considered only till age of 60 years</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: LOAN QUANTUM & MARGIN - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 3. Loan Quantum &amp; Margin</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Quantum of Loan</h3>
+                <ul class="rule-list">
+                    <li><strong>4-Wheeler:</strong> No maximum limit (subject to delegated authority)</li>
+                    <li><strong>2-Wheeler:</strong> Maximum ₹10.00 lakh</li>
+                </ul>
+
+                <h3>📌 Margin Norms <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-orange">
+                    <p><strong>As per Cir.269 dt.05.07.2025:</strong></p>
+                </div>
+                <ul class="rule-list">
+                    <li><strong>2-Wheelers:</strong> Minimum margin - <strong>25%</strong></li>
+                    <li><strong>4-Wheelers:</strong> Minimum margin - <strong>10%</strong></li>
+                    <li><strong>Margin Calculation Base (Revised):</strong> Margin to be calculated on the <strong>on-road price</strong>, including registration, <strong>accessories</strong>, insurance, road tax</li>
+                    <li><strong>Accessories Limit:</strong> Maximum 10% of the invoice amount (Ex Showroom Price) or ₹50,000 (whichever is lower)</li>
+                </ul>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Important Notes:</strong></p>
+                    <ul class="rule-list">
+                        <li>Tax Collection at Source (TCS) and extended warranty to be <strong>excluded</strong> from unit cost</li>
+                        <li>Maximum cash margin accepted directly to the dealer: <strong>10% of vehicle cost or ₹50,000</strong> (whichever lower)</li>
+                        <li><strong>No limit</strong> applies if margin is paid via bank transaction (Cheque/NEFT) and reflected in applicant's account</li>
+                        <li><strong>For bank staff:</strong> Clubbing loans under Staff Vehicle Loan and Ride Easy scheme for same vehicle <strong>NOT permitted</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: REPAYMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>⏱️ 4. Repayment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Repayment Tenure</caption>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Type</th>
+                                <th>Maximum Repayment Tenure</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>4-Wheeler</strong></td><td>84 months</td></tr>
+                            <tr><td><strong>2-Wheeler</strong></td><td>36 months</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <ul class="rule-list">
+                    <li><strong>No moratorium period</strong> is permitted</li>
+                    <li>Repayment must commence from the <strong>month following disbursement</strong></li>
+                    <li>Loan to be repaid in <strong>Equated Monthly Installments (EMIs)</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: INTEREST RATES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📈 5. Interest Rates</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 4-Wheeler Interest Rates</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>CIBIL Score</th>
+                                <th>Rate of Interest</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>775 &amp; above</strong></td><td>9.25% p.a.</td></tr>
+                            <tr><td><strong>750-774</strong></td><td>9.45% p.a.</td></tr>
+                            <tr><td><strong>700-749</strong></td><td>9.65% p.a.</td></tr>
+                            <tr><td><strong>-1 &amp; 1 to 5, NTC, 650-699</strong></td><td>10.00% p.a.</td></tr>
+                            <tr><td><strong>Below 650</strong></td><td>10.25% p.a.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 2-Wheeler Interest Rates</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>CIBIL Score</th>
+                                <th>Rate of Interest</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>700 &amp; above</strong></td><td>11.00% p.a.</td></tr>
+                            <tr><td><strong>Below 700</strong></td><td>12.00% p.a.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Concessions <span class="amendment-badge">🔄 Amended</span></h3>
+                <div class="info-box info-box-orange">
+                    <p><strong>As per Cir.269 dt.05.07.2025:</strong></p>
+                </div>
+                <ul class="rule-list">
+                    <li><strong>0.25%</strong> is applicable for employees working in State or Central Government, Public Sector Undertakings (PSUs), and other Government sectors</li>
+                    <li><strong>This concession shall also be applicable to pensioners</strong> who are retired from above sectors and who receive pension from State or Central Government, PSUs, and other Government sectors <span class="amendment-badge">🔄 Added</span></li>
+                    <li><strong>0.10%</strong> additional concession for purchase of <strong>electric/hybrid vehicles</strong></li>
+                </ul>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 For loans secured by 100% Term Deposit <span class="amendment-badge">🔄 New</span>:</strong></p>
+                    <ul class="rule-list">
+                        <li><strong>ROI:</strong> 7.75% p.a. (No additional concessions applicable)</li>
+                        <li><strong>Margin:</strong> Nil (maximum loan amount = lower of on-road price or 100% of term deposit excluding interest portion)</li>
+                        <li><strong>Guarantee:</strong> No third party guarantee shall be insisted</li>
+                        <li><strong>CIBIL Norms:</strong> Minimum score requirements need not be applied</li>
+                        <li><strong>Processing Fee:</strong> Nil</li>
+                    </ul>
+                </div>
+
+                <div class="info-box info-box-purple">
+                    <p><strong>📌 Negative Lien Relaxation <span class="amendment-badge">🔄 New</span>:</strong></p>
+                    <ul class="rule-list">
+                        <li>Where borrower offers a SARFAESI-enforceable property already mortgaged to our Bank under an additional <strong>negative lien declaration</strong>, an additional ROI concession of <strong>0.50%</strong> may be allowed over the applicable rate</li>
+                        <li>Property should be in the name of borrower or spouse</li>
+                        <li>Residual value of already mortgaged property shall be at least <strong>100%</strong> of the loan amount</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: INCOME ASSESSMENT - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 6. Income Assessment</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 For Salaried Individuals</h3>
+                <ul class="rule-list">
+                    <li>Income shall be taken as per latest salary slip/pension slip/Form 16/latest ITR</li>
+                    <li>ITRs/Form 16 of the previous <strong>2 years</strong> and salary slips for past <strong>3 months</strong> should be obtained</li>
+                    <li>In exceptional cases where ITR/Form 16 is unavailable due to recent employment, sanctioning authority may consider based on available records</li>
+                    <li>Other regular income (rental, agricultural) may be considered if reflected in ITR or supported with documentary evidence</li>
+                    <li><strong>Gross pension income should not be more than 50% of present gross income</strong> (for salaried individuals)</li>
+                </ul>
+
+                <h3>📌 For Self-Employed Individuals / Firms / Companies</h3>
+                <ul class="rule-list">
+                    <li>ITR for the last <strong>two years</strong> to be obtained and scrutinized</li>
+                    <li>Average of two years ITR to be considered for arriving at eligible loan amount/repayment capacity</li>
+                    <li>Supporting documents: P&L, Balance Sheet, Computation of Income</li>
+                    <li><strong>Depreciation may be added back</strong> based on:
+                        <ul>
+                            <li>Average depreciation from past three years audited financials OR current year's depreciation (whichever is lower)</li>
+                            <li>Borrower unit must be <strong>profitable in both ITRs</strong> for the past two years</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>📌 For Agriculturists</h3>
+                <ul class="rule-list">
+                    <li>Considered under self-employed category</li>
+                    <li>Acceptable income proof: Form-J / Tehsildar Certificate / ITRs / landholding documents</li>
+                    <li>In absence of ITRs, an income certificate from a <strong>Competent Authority</strong> is mandatory</li>
+                    <li><strong>Minimum annual income:</strong> ₹3.00 lakh (for four-wheeler loan)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: SUSTENANCE & ELIGIBLE LOAN - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 7. Sustenance &amp; Eligible Loan Calculation</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Sustenance Percentage</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Sustenance Percentage based on Gross Income &amp; CIBIL Score</caption>
+                        <thead>
+                            <tr>
+                                <th>Annual Gross Income</th>
+                                <th>CIBIL &lt; 700 / -1 / 1 to 5, NTC</th>
+                                <th>CIBIL ≥ 700</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Up to ₹3.00 lakh</td><td>40%</td><td>35%</td></tr>
+                            <tr><td>₹3.01 - ₹6.00 lakh</td><td>35%</td><td>35%</td></tr>
+                            <tr><td>₹6.01 - ₹12.00 lakh</td><td>30%</td><td>30%</td></tr>
+                            <tr><td>₹12.01 - ₹18.00 lakh</td><td>30%</td><td>25%</td></tr>
+                            <tr><td>Above ₹18.00 lakh</td><td>25%</td><td>20%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; color: #6a8aaa;">Amount for sustenance = Sustenance Percentage × Gross Income</p>
+
+                <h3>📌 Eligible Loan Calculation</h3>
+                <ul class="rule-list">
+                    <li>Borrower's eligible loan amount is worked out based on <strong>repayment capacity</strong></li>
+                    <li><strong>Formula:</strong> Eligible loan quantum = <strong>Lowest of</strong> (H, I, J)</li>
+                    <li><strong>H:</strong> Calculated based on maximum possible EMI so that entire loan is liquidated by end of tenure</li>
+                    <li><strong>I:</strong> Cost of Vehicle proposed to be purchased less margin</li>
+                    <li><strong>J:</strong> Loan amount requested by the borrower</li>
+                </ul>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Income Beyond Retirement:</strong></p>
+                    <p style="font-size: 14px; color: #1a3a5a;">
+                        Eligible loan quantum = Loan amount at lower income level (e.g., pension) for full tenure + Loan amount at (Higher income - Lower income) for tenure during which higher income is available
+                    </p>
+                    <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">
+                        <strong>Condition:</strong> EMI (II) should not exceed 1.5 times EMI (I)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: SECURITY & GUARANTEE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>🛡️ 8. Security &amp; Guarantee</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Security</h3>
+                <ul class="rule-list">
+                    <li>Loan is secured through <strong>hypothecation of vehicle</strong></li>
+                    <li>Bank's charge / lien to be noted with the <strong>Regional Transport Authority (RTA)</strong></li>
+                    <li>In case of loan to company, Bank's charge is also to be noted with <strong>ROC</strong></li>
+                    <li>Copy of RC book to be held on record</li>
+                </ul>
+
+                <h3>📌 Guarantee</h3>
+                <ul class="rule-list">
+                    <li><strong>Individual borrowers:</strong>
+                        <ul>
+                            <li><strong>No Guarantee Required</strong> if CIBIL score is <strong>650 or above</strong></li>
+                            <li>If CIBIL score below 650 or -1/1 to 5/NTC → Third-party guarantee from person having net worth equivalent to loan amount</li>
+                            <li>Third-party guarantee may be waived by Regional Office on case-to-case basis with proper justification</li>
+                        </ul>
+                    </li>
+                    <li><strong>Companies:</strong>
+                        <ul>
+                            <li>Personal guarantee of all promoters/directors holding <strong>20% or more</strong> shareholding</li>
+                            <li>Where no individual holds 20% or more → personal guarantee of key managerial personnel and/or collectively of directors</li>
+                        </ul>
+                    </li>
+                    <li><strong>Partnership Firms / LLPs:</strong>
+                        <ul>
+                            <li>Personal guarantee of <strong>all partners</strong> shall be obtained</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>📌 Insurance</h3>
+                <ul class="rule-list">
+                    <li>Vehicle should be insured with <strong>Bank clause</strong></li>
+                    <li>The sum insured shall <strong>not be less than</strong> the vehicle's cost or the sanctioned loan amount (whichever is higher)</li>
+                    <li><strong>Third-party insurance</strong> must also be obtained</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: CHARGES - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>💰 9. Charges</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <h3>📌 Processing Fee <span class="amendment-badge">🔄 Amended</span></h3>
+                <ul class="rule-list">
+                    <li><strong>0.5%</strong> of sanctioned loan amount; maximum ₹5,000 + GST</li>
+                    <li>Full waiver if any applicant is a staff member of the Bank</li>
+                    <li><strong>For Government employees/pensioners:</strong>
+                        <ul>
+                            <li>If salary/pension is credited with our Bank: <span class="tag tag-green">Full waiver</span> <span class="amendment-badge">🔄 Amended</span></li>
+                            <li>Other Government employees/pensioners: <strong>50%</strong> of applicable processing fee <span class="amendment-badge">🔄 Amended</span></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>📌 Prepayment Charges</h3>
+                <ul class="rule-list">
+                    <li><strong>No prepayment penalty</strong> if loan is adjusted from own verifiable sources</li>
+                </ul>
+
+                <h3>📌 Take-over Penalty</h3>
+                <ul class="rule-list">
+                    <li><strong>2%</strong> of the outstanding loan amount</li>
+                </ul>
+
+                <h3>📌 Penal Charges</h3>
+                <ul class="rule-list">
+                    <li><strong>2%</strong> on the instalment/s that are delayed</li>
+                </ul>
+
+                <h3>📌 Stamp Duty</h3>
+                <ul class="rule-list">
+                    <li>As per <strong>State Stamp Act</strong></li>
+                </ul>
+
+                <div class="info-box info-box-blue">
+                    <p><strong>📌 Note:</strong> All charges should be mandatorily recovered from <strong>SB account</strong> and <strong>not from the loan account</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: DELEGATION POWERS - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 10. Delegation Powers</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>Sanctioning Authority (Amount in ₹ Lakh)</caption>
+                        <thead>
+                            <tr>
+                                <th>Sanctioning Authority</th>
+                                <th>2-Wheeler</th>
+                                <th>4-Wheeler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>OJM Grade-I</td><td>1.00</td><td>5.00</td></tr>
+                            <tr><td>Manager MM Grade-II</td><td>1.50</td><td>10.00</td></tr>
+                            <tr><td>Senior Manager MM Grade-III</td><td>2.00</td><td>10.00</td></tr>
+                            <tr><td>Chief Manager SM Grade-IV</td><td>2.50</td><td>15.00</td></tr>
+                            <tr><td>AGM SM Grade-V</td><td>3.00</td><td>20.00</td></tr>
+                            <tr><td>CAC headed by Regional Manager</td><td>5.00</td><td>50.00</td></tr>
+                            <tr><td>CAC headed by General Manager - Credit</td><td>7.50</td><td>100.00</td></tr>
+                            <tr><td>CAC headed by Chairman</td><td>10.00</td><td>200.00</td></tr>
+                            <tr><td>Board</td><td colspan="2">Full Power</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📌 Deviation Approving Authority</h3>
+                <ul class="rule-list">
+                    <li><strong>ITR related deviations:</strong>
+                        <ul>
+                            <li>ITR filed beyond due date but within same assessment year → <strong>Not treated as deviation</strong></li>
+                            <li>ITR filed in next assessment year → Approved by <strong>next higher-level sanctioning authority</strong></li>
+                            <li>If proposal falls within CAC-RM powers → RCAC authorized to approve deviation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Age norms deviation / Co-applicant relationship deviation / ITR related deviations:</strong>
+                        <ul>
+                            <li>Approved by <strong>CAC headed by Regional Manager</strong></li>
+                            <li>If loan amount exceeds RCAC powers → Both loan sanction and deviation must be placed before next higher competent authority</li>
+                        </ul>
+                    </li>
+                    <li><strong>Registration outside Andhra Pradesh:</strong> For Telangana state and Yanam (Puducherry), may be approved by <strong>CAC headed by Regional Manager &amp; above</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: AMENDMENTS SUMMARY - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📋 11. Amendments Summary (Cir.269)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left: 4px solid #28a745;">
+                        <strong>✅ 1. 100% Term Deposit Security</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>ROI: <strong>7.75%</strong> p.a.</li>
+                            <li>Nil margin</li>
+                            <li>No third party guarantee</li>
+                            <li>CIBIL norms not applicable</li>
+                            <li>Processing Fee: Nil</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #6f42c1;">
+                        <strong>✅ 2. Negative Lien on Existing Property</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Additional ROI concession: <strong>0.50%</strong></li>
+                            <li>Property in name of borrower/spouse</li>
+                            <li>Residual value ≥ 100% of loan amount</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                        <strong>✅ 3. Margin Calculation</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Accessories included in margin calculation</li>
+                            <li>Accessories limit: 10% of invoice OR ₹50,000 (lower)</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #007bff;">
+                        <strong>✅ 4. Pensioners ROI Concession</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>0.25% concession extended to <strong>pensioners</strong></li>
+                            <li>Retired from Govt/PSU/Government sectors</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left: 4px solid #28a745;">
+                        <strong>✅ 5. Processing Fee for Govt Employees/Pensioners</strong>
+                        <ul style="margin-top: 6px; font-size: 13px; color: #2a4a6a;">
+                            <li>Full waiver if salary/pension credited with our Bank</li>
+                            <li>50% of applicable fee for others</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 12: QUICK REFERENCE - Collapsible -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>📊 12. Quick Reference - Ride Easy at a Glance</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-body open">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <caption>APGB Ride Easy - Key Parameters</caption>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Eligibility</strong></td><td>Individuals (single/joint), Firms, Companies</td></tr>
+                            <tr><td><strong>Max 2-Wheeler Loan</strong></td><td>₹10.00 Lakh</td></tr>
+                            <tr><td><strong>4-Wheeler Tenure</strong></td><td>84 months</td></tr>
+                            <tr><td><strong>2-Wheeler Tenure</strong></td><td>36 months</td></tr>
+                            <tr><td><strong>4-Wheeler ROI</strong></td><td>9.25% - 10.25% (based on CIBIL)</td></tr>
+                            <tr><td><strong>2-Wheeler ROI</strong></td><td>11.00% - 12.00% (based on CIBIL)</td></tr>
+                            <tr><td><strong>100% Deposit ROI</strong></td><td>7.75% p.a. <span class="amendment-badge">🔄</span></td></tr>
+                            <tr><td><strong>Margin (4-Wheeler)</strong></td><td>10% (on-road price including accessories)</td></tr>
+                            <tr><td><strong>Margin (2-Wheeler)</strong></td><td>25%</td></tr>
+                            <tr><td><strong>Processing Fee</strong></td><td>0.5% (Max ₹5,000) <span class="amendment-badge">🔄</span></td></tr>
+                            <tr><td><strong>CIBIL Score Required</strong></td><td>650 for no guarantee</td></tr>
+                            <tr><td><strong>Takeover Penalty</strong></td><td>2% of outstanding</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div style="background: #fff8f0; border-radius: 12px; padding: 16px 20px; border: 1px solid #ff8c00; border-left: 4px solid #ff8c00;">
+                    <p style="font-size: 14px; color: #5a3a1a; margin: 0;">
+                        <strong>📌 Please go through the complete circular carefully.</strong>
+                    </p>
+                    <p style="font-size: 13px; color: #6a4a2a; margin-top: 4px;">
+                        If you find any mistakes, discrepancies, or have suggestions for improvement,
+                        <strong>kindly inform us</strong> with proper reference to the circular.
+                    </p>
+                </div>
+
+                <div style="margin-top: 10px; padding: 8px 12px; background: #f8f0f0; border-radius: 8px; border: 1px solid #f0d8d8;">
+                    <p style="font-size: 12px; color: #6a4a4a; margin: 0;">
+                        <strong>⚠️ Disclaimer:</strong> This is a compiled reference. For authoritative interpretation, please refer to the original circulars.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const card = headerElement.closest('.section-card');
+            const body = card.querySelector('.section-body');
+            const icon = headerElement.querySelector('.toggle-icon');
+
+            body.classList.toggle('open');
+
+            if (body.classList.contains('open')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>

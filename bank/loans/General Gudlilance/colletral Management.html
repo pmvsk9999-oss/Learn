@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Collateral Management - Complete Guidelines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .drive-link {
+            color: #00337a;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .drive-link:hover {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+        }
+        .section-card h2 {
+            font-size: 22px;
+            color: #00337a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+        }
+        .section-card h3 {
+            font-size: 17px;
+            color: #00337a;
+            margin: 20px 0 12px 0;
+        }
+        .section-card h4 {
+            font-size: 15px;
+            color: #00337a;
+            margin: 16px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 10px 16px 6px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 6px 0 6px 28px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            font-size: 14px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; }
+
+        .amendment-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        .tag {
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 24px 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .footer p { font-size: 14px; color: #4a6a8a; }
+        .footer-ref { margin-top: 6px; font-size: 13px; color: #6a8aaa; }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 400px; }
+            .data-table th, .data-table td { padding: 6px 8px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>
+                        <span class="bank-icon">🔒</span>
+                        Collateral Management - Complete Guidelines
+                    </h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="badge">📌 Updated as on 05.07.2025</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025</span>
+                <span class="meta-item"><span class="meta-label">Amendments:</span> Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective:</span> 01.05.2025</span>
+                <span class="meta-item">
+                    <span class="meta-label">📁 Circulars:</span>
+                    <a href="https://drive.google.com/drive/folders/1ctIXFPFEruKqz7IKRuIPKEqDZulK7RYi" target="_blank" class="drive-link">
+                        <i class="fas fa-folder-open"></i> View All Circulars
+                    </a>
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: INTRODUCTION -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 1. Introduction</h2>
+
+            <div class="info-box info-box-blue">
+                <p style="font-size: 15px; color: #1a3a5a;">
+                    The Collateral Management policy lays down the <strong>process, objectives, accepted types of collaterals</strong> and the framework including suitable management information system for effective collateral management.
+                </p>
+            </div>
+
+            <h3>📌 Types of Security</h3>
+            <div class="grid-2">
+                <div class="mini-card">
+                    <strong>🏗️ Primary Security</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Assets proposed to be <strong>acquired out of Bank finance</strong>.<br>
+                        Example: Vehicle for auto loan, Machinery for term loan.
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>🛡️ Collateral Security</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Risk mitigating measure to <strong>sustain promoter's interest</strong> in the venture.<br>
+                        Example: Property, Bank deposits, NSC/KVP, etc.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: ACCEPTABLE SECURITIES -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>✅ 2. Acceptable Securities</h2>
+
+            <h3>📌 Types of Securities Accepted</h3>
+            <div class="grid-3">
+                <div class="mini-card"><strong>📄 Assignable Life Insurance Policies</strong></div>
+                <div class="mini-card"><strong>📜 National Savings Certificates (NSC)</strong></div>
+                <div class="mini-card"><strong>📜 Kisan Vikas Patra (KVP)</strong></div>
+                <div class="mini-card"><strong>💰 Cash / Term Deposits</strong></div>
+                <div class="mini-card"><strong>📦 Inventory of Stock-in-Trade</strong></div>
+                <div class="mini-card"><strong>📋 Book Debts</strong></div>
+                <div class="mini-card"><strong>📝 Assignment of rights on contracts/licenses</strong></div>
+                <div class="mini-card"><strong>🚗 Vehicles / Durable utility articles</strong></div>
+                <div class="mini-card"><strong>🏢 Land, Building, Equipment, Plant &amp; Machinery</strong></div>
+                <div class="mini-card"><strong>🌾 Agricultural crops, equipment, livestock, poultry</strong></div>
+                <div class="mini-card"><strong>🥇 Gold Jewellery</strong></div>
+            </div>
+
+            <h3>📌 Vacant Land as Security</h3>
+            <div class="info-box info-box-orange">
+                <p><strong>Vacant Land may be accepted as collateral security ONLY IF:</strong></p>
+                <ul class="rule-list">
+                    <li>It is <strong>allotted by any government / Statutory body</strong></li>
+                    <li>It has been <strong>acquired by Government</strong> for development of any industrial/residential/commercial purpose</li>
+                    <li>The government/statutory body has <strong>permitted the same for industrial/residential purpose</strong></li>
+                    <li>Land usage is for <strong>industrial/residential/commercial purpose</strong></li>
+                </ul>
+            </div>
+
+            <h3>📌 Guarantee Requirements</h3>
+            <ul class="rule-list">
+                <li>Guarantee shall represent a <strong>direct claim</strong> on the guarantor</li>
+                <li>Shall be <strong>unconditional and irrevocable</strong></li>
+                <li>Shall be <strong>properly documented and legally enforceable</strong></li>
+                <li>Shall remain <strong>continually effective</strong> until facility fully repaid</li>
+                <li>Financial position of guarantor to be <strong>analysed periodically</strong></li>
+                <li>Creditworthiness of guarantor <strong>not linked to borrower's financial position</strong></li>
+            </ul>
+
+            <div class="info-box info-box-green">
+                <p><strong>✅ Note:</strong> Collateral security shall <strong>not</strong> be insisted upon in cases where RBI guidelines specifically mandate that the Bank shall not accept such security.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: CREDIT GUARANTEE COVERAGE -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🛡️ 3. Credit Guarantee Coverage</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Credit Guarantee Coverage Requirements</caption>
+                    <thead>
+                        <tr>
+                            <th>Product/Scheme</th>
+                            <th>Guarantee Requirement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Micro &amp; Small Enterprises (MSE)</strong></td>
+                            <td>Up to ₹10 Lakh - <span class="tag tag-orange">Mandatory CGTMSE</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Government Sponsored Schemes</strong></td>
+                            <td>Covered under CGTMSE (except SHGs &amp; Education loans)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SHGs (Allied/Non-Agricultural)</strong></td>
+                            <td>₹10 Lakh to ₹20 Lakh - <span class="tag tag-orange">Mandatory CGFMU</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Education Loans</strong></td>
+                            <td>Up to ₹7.50 Lakh - <span class="tag tag-orange">CGFSEL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>PMMY (MUDRA)</strong></td>
+                            <td>Up to ₹10 Lakh - <span class="tag tag-orange">Mandatory CGFMU/CGTMSE</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Hybrid Security Model (CGTMSE)</h3>
+            <ul class="rule-list">
+                <li>Collateral security can be obtained for a <strong>part of the credit facility</strong></li>
+                <li>Remaining part (up to ₹200 Lakh) can be covered under CGTMSE</li>
+                <li>Applicable for <strong>Manufacturing, Services and Trade</strong></li>
+            </ul>
+
+            <h3>📌 Important Conditions</h3>
+            <ul class="rule-list">
+                <li>When third-party securities are offered, <strong>mandatorily obtain guarantee</strong> of such third parties</li>
+                <li>For MSE with <strong>sound financials and good track record</strong>, collateral may be dispensed with for loans up to ₹200 Lakh, <strong>subject to CGTMSE cover</strong></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: COLLATERAL SECURITY BY SCHEME -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 4. Collateral Security by Scheme</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Scheme-wise Collateral Requirements</caption>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Scheme</th>
+                            <th>Primary Security</th>
+                            <th>Collateral Security</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Housing Loans</strong></td>
+                            <td>Equitable/Registered Mortgage</td>
+                            <td>LTV based (75-90%)</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Education Loans</strong></td>
+                            <td>Assignment of future income</td>
+                            <td>Up to ₹7.5L - Nil (CGFSEL)<br>₹7.5L-25L - 150% property<br>Above ₹25L - 150% SARFAESI property</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>MSME / MUDRA</strong></td>
+                            <td>Hypothecation of stocks/assets</td>
+                            <td>Up to ₹10L - Nil (CGTMSE)<br>₹10L-20L - 150% property or 110% deposit</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>SHG</strong></td>
+                            <td>Hypothecation of assets</td>
+                            <td>Up to ₹10L - Nil<br>₹10L-20L - CGFMU</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>KCC</strong></td>
+                            <td>Hypothecation of crops/assets</td>
+                            <td>Up to ₹3L - Nil<br>Above ₹3L - 150% property</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Gold Loans</strong></td>
+                            <td>Pledge of Gold</td>
+                            <td>LTV based (75-90%)</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><strong>Loan Against Deposits</strong></td>
+                            <td>Pledge and Lien</td>
+                            <td>120% of loan amount</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><strong>SRTO</strong></td>
+                            <td>Hypothecation of vehicle</td>
+                            <td>Up to ₹10L - Nil (CGTMSE)<br>₹10L-20L - 150% property</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td><strong>PM Viswakarma</strong></td>
+                            <td>Assets created out of finance</td>
+                            <td>Nil (CGTMSE coverage)</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td><strong>Lakhpati Didi</strong></td>
+                            <td>Hypothecation of assets</td>
+                            <td>Nil (CGTMSE coverage)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">Security coverage required = 150% of loan amount for immovable properties, 120% for bank deposits</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: VALUATION OF SECURITIES -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📐 5. Valuation of Securities</h2>
+
+            <ul class="rule-list">
+                <li>Valuation of securities shall be done as per the <strong>guidelines on valuation of properties</strong></li>
+                <li><strong>Net Realizable Value (NRV)</strong> shall be considered for security value</li>
+                <li>For agricultural properties: Lower of SRO value or 12x annual income</li>
+                <li>For ornamental nursery: SRO value or valuer report <span class="amendment-badge">🔄 Amended</span></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: INSPECTION AND INSURANCE -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🔍 6. Inspection &amp; Insurance</h2>
+
+            <h3>📌 Insurance Requirements</h3>
+            <ul class="rule-list">
+                <li>All specified securities must be <strong>insured</strong> for value as prescribed</li>
+                <li>Insurance policies should be made out in the <strong>name of the borrower</strong> with <strong>Bank clause</strong></li>
+                <li>Insurance policy shall be on <strong>Bank's record</strong></li>
+                <li>Insurance against <strong>damage or deterioration</strong> to keep credit risk within prescribed limit</li>
+            </ul>
+
+            <h3>📌 Inspection</h3>
+            <ul class="rule-list">
+                <li>All securities must be inspected <strong>periodically</strong></li>
+                <li>As per guidelines issued by <strong>Credit Monitoring and Review Department (CMRD)</strong></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: SECURITY CREATION -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📝 7. Security Creation / Perfection</h2>
+
+            <div class="info-box info-box-blue">
+                <p><strong>Principle:</strong> A valid and enforceable charge on the security must be <strong>perfected prior to disbursement</strong>.</p>
+                <p style="font-size: 13px; color: #5a7a9a; margin-top: 4px;">Disbursement may be permitted pending completion only if explicitly authorized by sanctioning authority.</p>
+            </div>
+
+            <h3>📌 Equitable Mortgage (Memorandum of Deposit of Title Deeds)</h3>
+            <ul class="rule-list">
+                <li>Customer transfers <strong>documents of title</strong> to the Bank</li>
+                <li>Legal title passed to Bank through <strong>Memorandum of Deposit of Title Deeds (MDTD)</strong></li>
+                <li>Original Title Deeds must be deposited at branch with strong room</li>
+                <li><strong>MDTD must be registered</strong> with sub-registrar office</li>
+                <li><strong>MDTD-B</strong> for subsequent loans/enhancements</li>
+            </ul>
+
+            <div class="info-box info-box-orange">
+                <p><strong>⚠️ Important:</strong></p>
+                <ul class="rule-list">
+                    <li>Mere Depositing of <strong>Title Deed Passbook alone is NOT a valid mortgage</strong></li>
+                    <li>Xerox/second/public copies <strong>cannot be treated as Title Deed</strong></li>
+                    <li>Loan particulars to be noted in <strong>Original Pattadar Pass Book</strong></li>
+                </ul>
+            </div>
+
+            <h3>📌 Simple Mortgage (Registered Mortgage)</h3>
+            <ul class="rule-list">
+                <li>Used when <strong>original title deeds are not available</strong></li>
+                <li>Registered with <strong>Sub-Registrar of Assurances</strong></li>
+                <li>Mortgage Deed should contain <strong>continuity clause</strong></li>
+                <li>For enhancements, <strong>further mortgage</strong> for enhanced amount required</li>
+            </ul>
+
+            <h3>📌 Multiple Properties - Single MDTD</h3>
+            <div class="info-box info-box-blue">
+                <p><strong>Advisory:</strong></p>
+                <ul class="rule-list">
+                    <li>If borrower offers <strong>multiple properties</strong> as collateral, efforts should first be made to create a single MDTD for all properties</li>
+                    <li>If not feasible, <strong>separate MDTDs</strong> may be executed, but each must reflect charge for the <strong>entire sanctioned loan amount</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: CERSAI -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 8. CERSAI Registration</h2>
+
+            <div class="info-box info-box-red">
+                <p><strong>⚠️ Mandatory:</strong> Registration of security transactions in <strong>CERSAI</strong> is mandatory for:</p>
+            </div>
+
+            <ul class="rule-list">
+                <li>Creation of security interest in <strong>plant and machinery</strong></li>
+                <li><strong>Stocks, debts including book debts or receivables</strong></li>
+                <li><strong>Intangible assets</strong> whether existing or future</li>
+                <li>By way of <strong>hypothecation</strong></li>
+                <li><strong>All mortgages</strong> across all business segments</li>
+            </ul>
+
+            <div class="info-box info-box-orange">
+                <p><strong>📌 Note:</strong> In no case shall disbursement be made <strong>without entering particulars in CERSAI</strong> to curb frauds due to gap in entering particulars.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: RELEASE OF COLLATERAL -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>🔓 9. Release of Collateral</h2>
+
+            <ul class="rule-list">
+                <li>Bank shall release all original movable/immovable property documents within <strong>30 days after full repayment/settlement</strong></li>
+                <li>Remove charges registered with <strong>any registry</strong></li>
+                <li>As per detailed guidelines of <strong>Credit Monitoring and Review Department</strong></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: AMENDMENTS SUMMARY -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📋 10. Amendments Summary</h2>
+
+            <div class="grid-2">
+                <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                    <strong>🔴 Cir.47 dt.30.05.2025</strong>
+                    <ul style="margin-top: 8px; font-size: 13px; color: #2a4a6a;">
+                        <li><strong>Realizable Value:</strong> Clarified as 85% of FMV for collateral valuation</li>
+                    </ul>
+                </div>
+                <div class="mini-card" style="border-left: 4px solid #ff8c00;">
+                    <strong>🔴 Cir.132 dt.05.07.2025</strong>
+                    <ul style="margin-top: 8px; font-size: 13px; color: #2a4a6a;">
+                        <li><strong>Ornamental Nursery Collateral:</strong> SRO market value only</li>
+                        <li><strong>KCC Aggregate Collateral:</strong> Excludes gold loans, LAD, SHG, retail, MSME</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: QUICK REFERENCE -->
+        <!-- ============================================================ -->
+        <div class="section-card">
+            <h2>📊 11. Quick Reference - Collateral Requirements</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>At a Glance: Collateral by Scheme</caption>
+                    <thead>
+                        <tr>
+                            <th>Scheme</th>
+                            <th>Collateral Requirement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Housing Loans</strong></td><td>LTV based (75-90%)</td></tr>
+                        <tr><td><strong>Education Loans (up to ₹7.5L)</strong></td><td>Nil (CGFSEL)</td></tr>
+                        <tr><td><strong>MSME/MUDRA (up to ₹10L)</strong></td><td>Nil (CGTMSE)</td></tr>
+                        <tr><td><strong>SHG (up to ₹10L)</strong></td><td>Nil</td></tr>
+                        <tr><td><strong>KCC (up to ₹3L)</strong></td><td>Nil</td></tr>
+                        <tr><td><strong>PM Viswakarma</strong></td><td>Nil (CGTMSE)</td></tr>
+                        <tr><td><strong>Lakhpati Didi</strong></td><td>Nil (CGTMSE)</td></tr>
+                        <tr><td><strong>Gold Loans</strong></td><td>LTV based (75-90%)</td></tr>
+                        <tr><td><strong>Loan Against Deposits</strong></td><td>120% of loan amount</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <p>📋 For internal circulation only • All Branches and Offices to strictly adhere to guidelines</p>
+            <p class="footer-ref">Andhra Pradesh Grameena Bank • Credit Department • Updated as on 05.07.2025</p>
+            <p style="margin-top: 8px; font-size: 13px; color: #6a8aaa;">
+                ✅ Based on Loan Policy &amp; Guidelines (Limited) - Cir.02 dt.01.05.2025 • Amended vide Cir.47 dt.30.05.2025 &amp; Cir.132 dt.05.07.2025
+            </p>
+            
+            </p>
+        </footer>
+
+    </div>
+</body>
+</html>

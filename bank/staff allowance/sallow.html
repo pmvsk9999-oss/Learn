@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Staff Allowances – Delegation & SoP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .app-container { max-width: 1200px; margin: 0 auto; }
+        
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .circular-ref {
+            background: #eaf2fd;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #00337a;
+            white-space: nowrap;
+        }
+        .ref-label {
+            background: #00337a;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+
+        .search-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+        }
+        .search-wrapper {
+            flex: 1;
+            position: relative;
+            min-width: 200px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8aa0b8;
+        }
+        .search-input {
+            width: 100%;
+            padding: 10px 40px 10px 42px;
+            border: 2px solid #e8eff8;
+            border-radius: 40px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            background: #fafcff;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #00337a;
+            background: white;
+        }
+        .clear-search {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #8aa0b8;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+        }
+        .clear-search:hover { color: #00337a; }
+        .results-count { font-size: 14px; color: #5a7a9a; font-weight: 500; white-space: nowrap; }
+
+        .allowances-grid { display: flex; flex-direction: column; gap: 16px; }
+
+        .allowance-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            border: 1px solid #e8eff8;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .allowance-card:hover {
+            border-color: #c8d8ec;
+            box-shadow: 0 4px 16px rgba(0,40,80,0.08);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: background 0.2s;
+        }
+        .card-header:hover { background: #f5f9ff; }
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+        }
+        .card-icon {
+            font-size: 22px;
+            color: #00337a;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf2fd;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+        .card-header-left h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00337a;
+        }
+        .card-description {
+            font-size: 14px;
+            color: #5a7a9a;
+            margin-top: 2px;
+        }
+        .card-header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #eaf2fd;
+            color: #00337a;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        .badge-frequency {
+            background: #d4edda;
+            color: #155724;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        .badge-eligible {
+            background: #fff3cd;
+            color: #856404;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        .badge-not-eligible {
+            background: #f8d7da;
+            color: #721c24;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        .expand-btn {
+            background: none;
+            border: none;
+            color: #6a8aaa;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .expand-btn:hover { background: #e8eff8; }
+
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .card-body.expanded {
+            max-height: 3000px;
+            padding: 0 24px 24px 24px;
+        }
+
+        .quick-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            background: #f8fbff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+        .quick-info-item { font-size: 13px; color: #1a3a5a; }
+        .quick-info-item strong { color: #00337a; font-weight: 600; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+            border-left: 4px solid #00337a;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: #1a3a5a;
+        }
+        .highlight-icon { font-size: 18px; flex-shrink: 0; }
+
+        .eligibility-box {
+            background: #fff8f0;
+            border-left: 4px solid #ff8c00;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #5a3a1a;
+        }
+        .eligibility-box strong { color: #cc6600; }
+
+        .not-eligible-box {
+            background: #fdf0f0;
+            border-left: 4px solid #dc3545;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #5a1a1a;
+        }
+        .not-eligible-box strong { color: #dc3545; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .allowance-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 400px;
+        }
+        .allowance-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 10px 16px 6px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .allowance-table thead { background: #f2f7ff; }
+        .allowance-table th {
+            padding: 10px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 13px;
+        }
+        .allowance-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+        }
+        .allowance-table tbody tr:last-child td { border-bottom: none; }
+        .allowance-table tbody tr:hover { background: #f8fbff; }
+
+        .rules-section { margin: 16px 0 12px 0; }
+        .rules-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #00337a;
+            margin-bottom: 8px;
+        }
+        .rules-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rules-list li {
+            padding: 6px 0 6px 28px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            font-size: 14px;
+            color: #2a4a6a;
+        }
+        .rules-list li.not-eligible-rule {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #721c24;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .sanctioning-authority { font-size: 13px; }
+        .authority-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .authority-value { color: #2a4a6a; }
+        .effective-date { font-size: 13px; color: #5a7a9a; }
+        .date-label { font-weight: 500; color: #4a6a8a; }
+        .date-value { color: #1a3a5a; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 24px 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .footer p { font-size: 14px; color: #4a6a8a; }
+        .footer-icon { margin-right: 8px; }
+        .footer-ref { margin-top: 6px; font-size: 13px; color: #6a8aaa; }
+
+        @media (max-width: 768px) {
+            .app-container { padding: 12px; }
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .circular-ref { align-self: flex-start; white-space: normal; }
+            .card-header { flex-wrap: wrap; gap: 8px; }
+            .card-header-left { flex: 1 1 100%; }
+            .card-header-right { margin-left: auto; }
+            .card-body.expanded { padding: 0 16px 16px 16px; }
+            .card-footer { flex-direction: column; align-items: flex-start; }
+            .meta-info { flex-direction: column; gap: 8px; }
+            .search-section { flex-direction: column; align-items: stretch; }
+            .results-count { text-align: center; }
+            .allowance-table { font-size: 13px; min-width: 300px; }
+            .allowance-table th, .allowance-table td { padding: 8px 12px; }
+        }
+        @media (max-width: 480px) {
+            .card-header-left h2 { font-size: 16px; }
+            .card-icon { width: 32px; height: 32px; font-size: 16px; }
+            .badge { font-size: 10px; padding: 2px 10px; }
+            .header-left h1 { font-size: 19px; }
+        }
+        /* Summary Section */
+.summary-section {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border: 1px solid #e8eff8;
+    box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+}
+
+.summary-section h3 {
+    font-size: 16px;
+    color: #00337a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.summary-card {
+    background: #f8fbff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e8eff8;
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #dce3ed;
+    margin-bottom: 8px;
+}
+
+.summary-header.monthly { border-bottom-color: #007bff; }
+.summary-header.yearly { border-bottom-color: #28a745; }
+.summary-header.once { border-bottom-color: #ffc107; }
+.summary-header.perday { border-bottom-color: #dc3545; }
+.summary-header.onetime { border-bottom-color: #6f42c1; }
+
+.summary-icon { font-size: 18px; }
+.summary-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1a2a3a;
+    flex: 1;
+}
+.summary-count {
+    background: #00337a;
+    color: white;
+    border-radius: 40px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.summary-list li {
+    font-size: 13px;
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eef3f8;
+}
+
+.summary-list li:last-child {
+    border-bottom: none;
+}
+
+.tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.tag.all-staff {
+    background: #d4edda;
+    color: #155724;
+}
+
+.tag.officers {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.tag.specific {
+    background: #fff3cd;
+    color: #856404;
+}
+
+@media (max-width: 600px) {
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .summary-card { padding: 10px; }
+    .summary-list li { font-size: 12px; }
+}
+
+@media (max-width: 400px) {
+    .summary-grid { grid-template-columns: 1fr; }
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><span class="bank-icon">🏦</span> Staff Allowances</h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="circular-ref">
+                        <span class="ref-label">Circular</span>
+                        Cir.78 / 19.06.2025
+                        
+                    
+                   
+</span>
+<!-- Simple text link -->
+<span class="drive-link-wrapper">
+    <a href="https://drive.google.com/drive/folders/17PWCjg93_RZy5Pfp7j3ls5isouQWUV4h" target="_blank" class="drive-link-simple">
+        View Circulars
+    </a>
+</span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Reference:</span> Cir.No.76, HRD/17, dt.16.06.2025</span>
+                <span class="meta-item"><span class="meta-label">Effective From:</span> 01.05.2025</span>
+            </div>
+        </header>
+        
+        <!-- Add this right after the header and before the search section -->
+<div class="summary-section">
+    <h3><i class="fas fa-list-ul"></i> Allowances Summary</h3>
+    <!-- Per Day -->
+    <div class="summary-card">
+            <div class="summary-header perday">
+                <span class="summary-icon">⏰</span>
+                <span class="summary-title">Per Day</span>
+                <span class="summary-count">1</span>
+            </div>
+            <ul class="summary-list">
+                <li>Holiday Work (CTS/NACH) <span class="tag specific">Allotted</span></li>
+            </ul>
+        </div>
+    <div class="summary-grid">
+        <!-- Monthly Allowances -->
+        <div class="summary-card">
+            <div class="summary-header monthly">
+                <span class="summary-icon">📅</span>
+                <span class="summary-title">Monthly</span>
+                <span class="summary-count">12</span>
+            </div>
+            <ul class="summary-list">
+                <li>Canteen Subsidy <span class="tag all-staff">All Staff</span></li>
+                <li>Refreshment Allowance <span class="tag all-staff">All Staff</span></li>
+                <li>Business Development <span class="tag officers">Officers</span></li>
+                <li>Conveyance/Fuel <span class="tag all-staff">All Staff</span></li>
+                <li>Newspaper Subscription <span class="tag all-staff">All Staff</span></li>
+                <li>Officiating Allowance <span class="tag officers">Officers</span></li>
+                <li>Telephone Bill <span class="tag all-staff">All Staff</span></li>
+                <li>HRA Compensation <span class="tag officers">Officers</span></li>
+                <li>ATM Replenishment <span class="tag specific">Specific</span></li>
+                <li>150% HRA <span class="tag specific">Specific</span></li>
+            </ul>
+        </div>
+
+        <!-- Yearly Allowances -->
+        <div class="summary-card">
+            <div class="summary-header yearly">
+                <span class="summary-icon">📅</span>
+                <span class="summary-title">Yearly</span>
+                <span class="summary-count">6</span>
+            </div>
+            <ul class="summary-list">
+                <li>Annual Medical Aid <span class="tag all-staff">All Staff</span></li>
+                <li>General Health Check-up <span class="tag all-staff">All Staff</span></li>
+                <li>Tuition Fee/Books <span class="tag all-staff">All Staff</span></li>
+                <li>Child Care Facility <span class="tag all-staff">All Staff</span></li>
+                <li>PL Encashment <span class="tag all-staff">All Staff</span></li>
+                <li>Festival Advance <span class="tag all-staff">All Staff</span></li>
+            </ul>
+        </div>
+
+        <!-- Once in 2/3/4 Years -->
+        <div class="summary-card">
+            <div class="summary-header once">
+                <span class="summary-icon">📅</span>
+                <span class="summary-title">Once in 2-4 Years</span>
+                <span class="summary-count">6</span>
+            </div>
+            <ul class="summary-list">
+                <li>Eye Check-up <span class="tag all-staff">All Staff</span></li>
+                <li>Assistive Devices <span class="tag specific">Disability</span></li>
+                <li>Briefcase Allowance <span class="tag all-staff">All Staff</span></li>
+                <li>Mobile Phone <span class="tag officers">Officers</span></li>
+                <li>Visiting Cards <span class="tag officers">Officers</span></li>
+                <li>Uniform/Liveries <span class="tag all-staff">All Staff</span></li>
+            </ul>
+        </div>
+
+        <!-- One-Time -->
+        <div class="summary-card">
+            <div class="summary-header onetime">
+                <span class="summary-icon">🎯</span>
+                <span class="summary-title">One-Time</span>
+                <span class="summary-count">4</span>
+            </div>
+            <ul class="summary-list">
+                <li>Silver Jubilee Award <span class="tag all-staff">All Staff</span></li>
+                <li>Memento (Superannuation) <span class="tag all-staff">All Staff</span></li>
+                <li>Funeral Expenses <span class="tag all-staff">Dependents</span></li>
+                <li>Wedding Gift <span class="tag all-staff">All Staff</span></li>
+            </ul>
+        </div>
+
+        
+</div>
+
+
+
+        <div class="search-section">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Search allowances by name, frequency, or eligibility..." class="search-input" id="searchInput" onkeyup="filterCards()" />
+                <button class="clear-search" onclick="document.getElementById('searchInput').value=''; filterCards();">×</button>
+            </div>
+            <div class="results-count" id="resultsCount">27 allowances found</div>
+        </div>
+
+        <div class="allowances-grid" id="allowancesGrid">
+
+            <!-- 1. Canteen Subsidy -->
+            <div class="allowance-card" data-search="canteen food beverages monthly all officers employees probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-utensils"></i></span>
+                        <div>
+                            <h2>Canteen / Food &amp; Beverages Subsidy</h2>
+                            <p class="card-description">Subsidy towards expenditure on Tea/Snacks/Eatables</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Officers &amp; Employees (including Probationary)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> End of month / succeeding month</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Officers (irrespective of cadre), Employees (OA &amp; Attendants), Probationary Employees/Officers during probation period
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Staff absent entire month (Leave/absent/any other reason), Suspension period, Maternity leave, Sabbatical leave
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Category</th><th>Amount (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Officers (all cadres)</td><td>800</td></tr>
+                                <tr><td>Employees (OA &amp; Attendants)</td><td>750</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Claim at month-end, latest by last day of succeeding month</li>
+                        <li>If on leave for entire succeeding month, can claim in joining/subsequent month</li>
+                        <li>Scheme applicable for Probationary Employees/Probationary Officers during probation</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Refreshment Allowance -->
+            <div class="allowance-card" data-search="refreshment monthly all staff officers employees probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-coffee"></i></span>
+                        <div>
+                            <h2>Refreshment Allowance</h2>
+                            <p class="card-description">Out-of-pocket expenses on refreshments during official duties</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (Officers &amp; Employees)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> End of month / succeeding month</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Staff of the bank, Probationary Employees/Probationary Officers during probation period
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Staff absent entire month (Leave/absent/any other reason), Suspension period
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Scale</th><th>Branch Manager (₹)</th><th>Other than BM (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Scale V</td><td>2000</td><td>1100</td></tr>
+                                <tr><td>Scale IV</td><td>2000</td><td>1100</td></tr>
+                                <tr><td>Scale III</td><td>1700</td><td>1100</td></tr>
+                                <tr><td>Scale II</td><td>1500</td><td>1100</td></tr>
+                                <tr><td>Scale I</td><td>1400</td><td>1100</td></tr>
+                                <tr><td>Office Assistant</td><td>—</td><td>400</td></tr>
+                                <tr><td>Office Attendant</td><td>—</td><td>200</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>For out-of-pocket refreshment expenses during official duties</li>
+                        <li>Claim by end of month / succeeding month</li>
+                        <li>If on leave for entire succeeding month, can claim in joining/subsequent month</li>
+                        <li>Officers at HO and ROs entitled as per respective designation</li>
+                        <li>Branch Managers entitled as per category of working branch (irrespective of BM cadre)</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Business Development Expenses -->
+            <div class="allowance-card" data-search="business development monthly officers only probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-bullhorn"></i></span>
+                        <div>
+                            <h2>Business Development Expenses</h2>
+                            <p class="card-description">Expenses for customer outreach, meetings, marketing activities</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-user-tie"></i> Officers Only</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Officers Only (Scale I to V)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> End of month / succeeding month</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Officers of the bank, Probationary Officers during probation period
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Staff absent entire month (Leave/absent/any other reason), Suspension period
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Scale</th><th>BM (₹)</th><th>Other than BM (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Scale V</td><td>900</td><td>900</td></tr>
+                                <tr><td>Scale IV</td><td>650</td><td>550</td></tr>
+                                <tr><td>Scale III</td><td>550</td><td>450</td></tr>
+                                <tr><td>Scale II</td><td>450</td><td>350</td></tr>
+                                <tr><td>Scale I</td><td>350</td><td>250</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>For customer outreach, client meetings, promotional initiatives</li>
+                        <li>Declaration basis; not admissible during suspension</li>
+                        <li>If on leave for entire succeeding month, can claim in joining/subsequent month</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Conveyance / Fuel -->
+            <div class="allowance-card" data-search="conveyance fuel monthly all staff probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-car"></i></span>
+                        <div>
+                            <h2>Conveyance / Fuel Reimbursement</h2>
+                            <p class="card-description">Reimbursement for official travel</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (with/without own vehicle)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> End of month / succeeding month</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Staff (with or without own vehicle), Probationary Employees/Probationary Officers during probation period
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Staff absent entire month (Leave/absent/any other reason), Suspension period, Regional Managers provided with Bank vehicle
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <caption>Without own vehicle (lump sum)</caption>
+                            <thead><tr><th>Scale</th><th>Amount (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Scale V</td><td>1500</td></tr>
+                                <tr><td>Scale IV</td><td>1500</td></tr>
+                                <tr><td>Scale III</td><td>1200</td></tr>
+                                <tr><td>Scale II</td><td>1200</td></tr>
+                                <tr><td>Scale I</td><td>1000</td></tr>
+                                <tr><td>Office Assistant</td><td>400</td></tr>
+                                <tr><td>Office Attendant</td><td>250</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <caption>With own vehicle (litres/month)</caption>
+                            <thead><tr><th>Scale</th><th>4W BM</th><th>4W Other</th><th>2W BM</th><th>2W Other</th></tr></thead>
+                            <tbody>
+                                <tr><td>V</td><td>50</td><td>45</td><td>35</td><td>30</td></tr>
+                                <tr><td>IV</td><td>50</td><td>45</td><td>35</td><td>30</td></tr>
+                                <tr><td>III</td><td>45</td><td>40</td><td>30</td><td>25</td></tr>
+                                <tr><td>II</td><td>40</td><td>35</td><td>30</td><td>25</td></tr>
+                                <tr><td>I</td><td>35</td><td>30</td><td>25</td><td>20</td></tr>
+                                <tr><td>OA</td><td>—</td><td>—</td><td>9</td><td>9</td></tr>
+                                <tr><td>OAtt</td><td>—</td><td>—</td><td>6</td><td>6</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Opt either lump sum or fuel litres, not both</li>
+                        <li>Registration &amp; insurance copy required for own vehicle</li>
+                        <li>Not eligible for branded fuel (Power/Premium/Speed) / repairs</li>
+                        <li>If on leave for entire succeeding month, can claim in joining/subsequent month</li>
+                        <li>Staff owning both 4W &amp; 2W can claim either category, not both</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Newspaper Subscription -->
+            <div class="allowance-card" data-search="newspaper monthly all staff probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-newspaper"></i></span>
+                        <div>
+                            <h2>Newspaper Subscription</h2>
+                            <p class="card-description">Reimbursement of daily newspaper subscription</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (Scale I to V &amp; Employees)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> End of month / succeeding month</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Staff, Probationary Employees/Probationary Officers (Promote and Recruited through Direct Recruitment) during probation period
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Staff absent entire month (Leave/absent/any other reason), Suspension period, Maternity leave, Sabbatical leave, EOL, Unauthorized absence
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Category</th><th>Amount (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Scale IV &amp; V</td><td>540</td></tr>
+                                <tr><td>Scale I, II, III &amp; Employees</td><td>500</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Declaration basis; not admissible during suspension / maternity / sabbatical / EOL / Unauthorized absence</li>
+                        <li>If on leave for entire succeeding month, can claim in joining/subsequent month</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Officiating Allowance -->
+            <div class="allowance-card" data-search="officiating higher grade monthly officers only">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-user-tie"></i></span>
+                        <div>
+                            <h2>Officiating Allowance</h2>
+                            <p class="card-description">6% of basic pay (max ₹3,500/month) on pro-rata basis</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-user-tie"></i> Officers Only</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly (pro-rata)</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Officers officiating in higher grade</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> 30 days to Regional Office</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Officers officiating in higher grade/higher scale categorized branches for ≥4 days (continuous or aggregate)
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Officers at Administrative Offices (ROs, HO, and any other Office), Review of categorization (1 year cooling period)
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>6% of basic pay (max ₹3,500/month) on pro-rata basis for days officiated</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Officiate in higher scale for ≥4 continuous days OR aggregate 4 days in calendar month</li>
+                        <li>Not applicable for Administrative Offices (RO/HO)</li>
+                        <li>Claims to reach RO within 30 days</li>
+                        <li>Not payable solely due to branch re-categorisation for 1 year</li>
+                        <li>Allowance payable for entire period including prefixing, suffixing &amp; intervening holidays</li>
+                        <li>Sanctioned on pro-rata basis excluding leaves availed</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager (for branches within Region)</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Telephone Bill -->
+            <div class="allowance-card" data-search="telephone monthly all staff bill">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-phone"></i></span>
+                        <div>
+                            <h2>Telephone Bill Reimbursement</h2>
+                            <p class="card-description">Reimbursement of residence telephone bills</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (based on cadre)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> End of month / succeeding month</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Staff as per cadre limits
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Probationary Employees/Probationary Officers during probation, Suspension period, Maternity leave, Sabbatical leave, EOL, Unauthorized absence
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Cadre</th><th>Limit (₹)</th><th>Purpose</th></tr></thead>
+                            <tbody>
+                                <tr><td>OAS/OAT</td><td>75</td><td>Residence</td></tr>
+                                <tr><td>Scale I (other than BM)</td><td>150</td><td>Residence</td></tr>
+                                <tr><td>Branch Managers (any cadre)</td><td>1200</td><td>Residence</td></tr>
+                                <tr><td>Manager (MM-II &amp; above) at RO/HO</td><td>1200</td><td>Residence</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>On production of telephone bill</li>
+                        <li>If on leave for entire succeeding month, can claim in joining/subsequent month</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. HRA Compensation -->
+            <div class="allowance-card" data-search="hra compensation monthly officers project data centre">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-building"></i></span>
+                        <div>
+                            <h2>HRA Compensation (PO/DC/DR site)</h2>
+                            <p class="card-description">Compensation for officers posted at Project Office/Data Centre/DR site</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-user-tie"></i> Officers Only</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Officers posted at Chennai/Hyderabad PO/DC/DR</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Prior permission from GM required</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Officers posted at Project Office/Data Centre/DR site at Chennai/Hyderabad
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Without prior permission from General Manager
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Cadre</th><th>Amount (₹/month)</th></tr></thead>
+                            <tbody>
+                                <tr><td>OJM-I</td><td>10,000</td></tr>
+                                <tr><td>MM-II</td><td>12,500</td></tr>
+                                <tr><td>MM-III</td><td>15,000</td></tr>
+                                <tr><td>SM-IV</td><td>15,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Prior permission from GM required; subject to TDS</li>
+                        <li>Rental arrears up to 2 months from occupation</li>
+                        <li>Permission is for specific residence; change requires fresh permission</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">General Manager – HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. ATM Cash Replenishment -->
+            <div class="allowance-card" data-search="atm cash replenishment monthly officers employees probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-atm"></i></span>
+                        <div>
+                            <h2>ATM Cash Replenishment</h2>
+                            <p class="card-description">Allowance for ATM cash replenishment</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> OAS + 1 Officer</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> One OAS + one officer (any cadre) per branch</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> End of month / succeeding month</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> One cashier (OAS) and one officer (irrespective of cadre) replenishing ATM cash, Probationary Employees/Probationary Officers during probation
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Staff absent entire month (Leave/absent/any other reason), Suspension period, Maternity leave, Sabbatical leave, EOL, Unauthorized absence
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>₹1,500 per month for each (cashier + officer) | Pro-rata in case of change of duties</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>If on leave for entire succeeding month, can claim in joining/subsequent month</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Annual Medical Aid -->
+            <div class="allowance-card" data-search="medical annual all staff probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-heartbeat"></i></span>
+                        <div>
+                            <h2>Annual Medical Aid (General)</h2>
+                            <p class="card-description">Annual medical aid for staff</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Yearly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Yearly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (based on cadre)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Declaration basis</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Officers and Workmen Employees, Directly recruited Probationary Officers &amp; Employees (pro-rata quarterly during 1st year)
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Officers/Employees under suspension, Sabbatical leave
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Category</th><th>Amount (₹/annum)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Scale IV &amp; V</td><td>15,400</td></tr>
+                                <tr><td>Scale I, II, III</td><td>13,000</td></tr>
+                                <tr><td>Office Asst. &amp; Attendant</td><td>2,830</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Directly recruited Probationary Officers &amp; Employees eligible on quarterly pro-rata basis during 1st year</li>
+                        <li>Not admissible during suspension / sabbatical</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. Eye Check-up -->
+            <div class="allowance-card" data-search="eye checkup spectacles once every 4 years 2 years all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-eye"></i></span>
+                        <div>
+                            <h2>Eye Check-up &amp; Spectacles</h2>
+                            <p class="card-description">Reimbursement for eye check-up and spectacles</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once in 2/4 Years</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Once in 4 years (below 40) / Once in 2 years (40+)</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (based on age and service)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Through Branch/Office to RO/HO</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Staff below 40 years (completed 3 years service) | Staff who completed 40 years of age
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Suspension period, Maternity leave, Sabbatical leave
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span><strong>Below 40 years + 3 yrs service:</strong> ₹2,000 once in 4 years | <strong>40 years &amp; above:</strong> ₹6,000 once in 2 years</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Subject to receipts from reputed Eye Care Hospital/Clinic/Center</li>
+                        <li>Reimbursement restricted to OPD fees and cost of spectacles only</li>
+                        <li>TA/DA not paid</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. General Health Check-up -->
+            <div class="allowance-card" data-search="health checkup yearly 40 years all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-stethoscope"></i></span>
+                        <div>
+                            <h2>General Health Check-up</h2>
+                            <p class="card-description">Annual health check-up for staff aged 40+</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Yearly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> 40+ Years / BMs/RMs/HODs</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Yearly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Staff 40+ years (spouse also), BMs/RMs/HODs any age</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Within calendar year</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Staff who completed 40 years (self + spouse if 40+), Branch Managers, Regional Managers, HODs (self - irrespective of age)
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Suspension period, Maternity leave, Sabbatical leave
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>₹4,000 per individual (actual or less) once per calendar year; additional ₹600 for mammography (women)</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Facility available once in a calendar year</li>
+                        <li>Receipts &amp; reports from reputed Hospitals/Diagnostic Centers required</li>
+                        <li>TA/DA not paid</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13. Tuition Fee -->
+            <div class="allowance-card" data-search="tuition fee books children yearly all staff probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-graduation-cap"></i></span>
+                        <div>
+                            <h2>Tuition Fee / Books (Children)</h2>
+                            <p class="card-description">Reimbursement of school fees or book costs</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Yearly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff (with children)</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Yearly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (max 2 children, 3 for twins)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> On or before 15th December</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All staff members (irrespective of joining date), Probationary staff, Two dependent children (3 in case of twins in second delivery)
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Suspension period, Sabbatical leave
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>₹4,000 per child per financial year (max 2 children; 3 in case of twins in second delivery)</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Nursery to X standard; either tuition fee or cost of books</li>
+                        <li>Previous academic year to be claimed in current FY; must secure promotion</li>
+                        <li>If both spouses working in Bank, husband alone shall claim</li>
+                        <li>If spouse working in another organization, must declare non-claim</li>
+                        <li>Not cover uniforms, hostel fees, optional fees, refundable deposits, coaching fees</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14. Assistive Devices -->
+            <div class="allowance-card" data-search="assistive devices aids disability once 3 years all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-wheelchair"></i></span>
+                        <div>
+                            <h2>Assistive Devices / Aids</h2>
+                            <p class="card-description">Financial assistance for purchase of assistive devices</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once in 3 Years</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> Staff with Disabilities</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Once in 3 years</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Staff members with disabilities</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> With doctor certificate &amp; invoices</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Staff members with disabilities
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>Up to ₹15,000: Full reimbursement | Above ₹15,000: Capped at ₹15,000 | Once in 3 years</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Doctor certificate recommending necessity required</li>
+                        <li>Quotations/invoices to be submitted</li>
+                        <li>Payment to be made directly to vendor via DD/NEFT</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Chief Manager HR (upto Scale III) / GM-HR (above Scale III)</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15. Briefcase Allowance -->
+            <div class="allowance-card" data-search="briefcase handbag laptop once 3 years all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-briefcase"></i></span>
+                        <div>
+                            <h2>Briefcase Allowance</h2>
+                            <p class="card-description">Reimbursement for briefcase/handbag/laptop bag</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once in 3 Years</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Once in 3 years</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (based on cadre)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Original bill with GST</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All bank staff as per cadre
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Suspension period, Sabbatical leave
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Cadre</th><th>Amount (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>OAT / OAS</td><td>2,000</td></tr>
+                                <tr><td>OJM-I</td><td>3,500</td></tr>
+                                <tr><td>MM-II</td><td>4,000</td></tr>
+                                <tr><td>MM-III</td><td>5,000</td></tr>
+                                <tr><td>SM-IV</td><td>6,000</td></tr>
+                                <tr><td>SM-V</td><td>7,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Original bill/invoice with GST details required</li>
+                        <li>Promotion doesn't reset 3-year cycle</li>
+                        <li>If actual expenditure > entitlement, GST component can be claimed additionally</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 16. Mobile Phone -->
+            <div class="allowance-card" data-search="mobile phone once 3 years officers only">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-mobile-alt"></i></span>
+                        <div>
+                            <h2>Mobile Phone Cost</h2>
+                            <p class="card-description">Reimbursement for mobile phone purchase</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once in 3 Years</span>
+                        <span class="badge-eligible"><i class="fas fa-user-tie"></i> Officers / BMs / Key Functionaries</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Once in 3 years</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Officers, BMs, Key Functionaries</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Original bill + undertaking</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Officers, Branch Managers, Key functionaries
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Cadre</th><th>Amount (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Scale I</td><td>6,000 + GST</td></tr>
+                                <tr><td>Scale II</td><td>7,000 + GST</td></tr>
+                                <tr><td>Scale III</td><td>7,500 + GST</td></tr>
+                                <tr><td>Scale IV</td><td>10,000 + GST</td></tr>
+                                <tr><td>Branch Managers / Key functionaries</td><td>10,000 + GST</td></tr>
+                                <tr><td>Regional Managers / Scale V</td><td>15,000 + GST</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Must be 4G/VoLTE with min config (32GB/3GB RAM)</li>
+                        <li>Letter of undertaking and original bill required</li>
+                        <li>No reimbursement for repairs/loss/damage till 3 years</li>
+                        <li>Phone must have 4G/VoLTE, 32GB internal, 3GB RAM, 4" screen, 10MP camera</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager Services / GM-Services</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 17. Visiting Cards -->
+            <div class="allowance-card" data-search="visiting cards once 2 years officers only">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-id-card"></i></span>
+                        <div>
+                            <h2>Visiting Cards</h2>
+                            <p class="card-description">Reimbursement for visiting card printing</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once in 2 Years</span>
+                        <span class="badge-eligible"><i class="fas fa-user-tie"></i> Officers / BMs / HODs</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Once in 2 years</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Officers, BMs, HODs</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Original bill + sample card</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Officers, Branch Managers, HODs
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="allowance-table">
+                            <thead><tr><th>Designation</th><th>Amount (₹)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Officer</td><td>600</td></tr>
+                                <tr><td>Branch Manager / HOD</td><td>750</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Must conform to Bank's standard branding format (logo, designation, address, email)</li>
+                        <li>No deviation from standard format</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 18. Uniform / Liveries -->
+            <div class="allowance-card" data-search="uniform liveries shoes socks polish brush quarterly all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-tshirt"></i></span>
+                        <div>
+                            <h2>Uniform / Liveries</h2>
+                            <p class="card-description">Uniform and related items provided by the Bank</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Various</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Shoes: every 2 years | Socks: yearly | Polish: monthly | Brush: every 6 months</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Through Branch/Office</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Staff (items supplied by Bank)
+                    </div>
+                    <ul class="rules-list">
+                        <li>Shoes: once in 2 years (supplied by Bank)</li>
+                        <li>Socks: 3 pairs/year (max ₹30/pair)</li>
+                        <li>Shoe polish: once a month</li>
+                        <li>Brush: once in 6 months</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 19. Child Care Facility -->
+            <div class="allowance-card" data-search="child care yearly all staff probationary">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-baby"></i></span>
+                        <div>
+                            <h2>Child Care Facility</h2>
+                            <p class="card-description">Reimbursement for child care expenses</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Yearly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff (with children under 5)</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Yearly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff with child(ren) under 5 years</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Declaration + birth certificate</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All married female staff, married male staff with working spouse, having child(ren) below 5 years, Probationary staff
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Suspension period, Maternity leave, Sabbatical leave
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span><strong>Officers:</strong> ₹6,000 p.a. | <strong>OAS/OAT:</strong> ₹5,000 p.a. | Lumpsum payment (not per child) | Restricted to 2 children (3 in case of twins)</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Declaration + birth certificate required</li>
+                        <li>Female officer to claim if spouse also in Bank</li>
+                        <li>Restricted to staff having two children (3 in case of twins in second delivery)</li>
+                        <li>In case of adoption, only one adopted child reckoned</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20. Holiday Work CTS/NACH -->
+            <div class="allowance-card" data-search="holiday cts nach allowance daily all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-calendar-day"></i></span>
+                        <div>
+                            <h2>Holiday Work – CTS / NACH</h2>
+                            <p class="card-description">Allowance for working on holidays for CTS/NACH</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Per Day</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> Allotted Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Per working holiday</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Staff allotted for CTS/NACH on holidays</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Monthly declaration</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Staff attending office on holiday for CTS and NACH activities (maker and checker)
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>₹1,000 per day for each staff (maker and checker)</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>No other expenditure other than this allowance</li>
+                        <li>Need to provide work nature (CTS/NACH), Work date and other details</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager (Branches/RO) / Chief Manager HR (HO)</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 21. Silver Jubilee Award -->
+            <div class="allowance-card" data-search="silver jubilee award once 25 years all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-award"></i></span>
+                        <div>
+                            <h2>Silver Jubilee Award</h2>
+                            <p class="card-description">Recognition for 25 years of active service</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once (25 years service)</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff (25 years service)</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> One-time (after 25 years service)</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff completing 25 years of active service</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Application to Head Office</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Staff who have put in 25 years of active service
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Staff under suspension / facing charge sheets / undergoing punishment (until cleared)
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>Gift article worth ₹5,000 as token of recognition</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Individual to submit application declaring no charge sheets/punishment</li>
+                        <li>GM-HR sanctions after scrutiny</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">GM – HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 22. Memento Superannuation -->
+            <div class="allowance-card" data-search="memento superannuation retirement once all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-gift"></i></span>
+                        <div>
+                            <h2>Memento – Superannuation</h2>
+                            <p class="card-description">Memento for retiring staff</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once (Retirement)</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Retiring Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> One-time (at superannuation)</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All retiring staff (superannuation)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Through Branch/RO to sanctioning authority</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Staff retiring on superannuation (irrespective of years of service)
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> VRS / Resignation / Dismissal / Removal / CRS
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>₹25,000 memento for retiring staff (irrespective of cadre)</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Branch Manager/Regional Manager to spend by debiting to sundry debtors</li>
+                        <li>Submit proposal with bills/receipts to RO/HO for sanction</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 23. Funeral Expenses -->
+            <div class="allowance-card" data-search="funeral expenses death dependents all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-hand-holding-heart"></i></span>
+                        <div>
+                            <h2>Funeral Expenses</h2>
+                            <p class="card-description">Financial assistance for funeral expenses</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> One-time</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> Dependents of deceased staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> One-time (on demise)</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Dependents of deceased employee (while in service)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Through Branch/RO to sanctioning authority</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Dependents of deceased employee (demise while in service)
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>₹25,000 to dependents of deceased employee (while in service)</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Branch Manager/Regional Manager to pay by debiting to sundry debtors</li>
+                        <li>Submit proposal to RO/HO for sanction</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 24. Wedding Gift -->
+            <div class="allowance-card" data-search="wedding gift marriage once all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-ring"></i></span>
+                        <div>
+                            <h2>Wedding Gift</h2>
+                            <p class="card-description">Gift on marriage of staff member</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Once</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff (one-time)</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> One-time (on marriage)</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (one-time in entire service)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Within 30 days after marriage</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All staff (one-time claim in entire service)
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>₹1,116 one-time gift on marriage</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Submit marriage invitation &amp; photo within 30 days</li>
+                        <li>Restricted to only one-time claim in entire service</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 25. 150% HRA Special -->
+            <div class="allowance-card" data-search="150% hra special rent own house monthly all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-home"></i></span>
+                        <div>
+                            <h2>150% HRA (Special)</h2>
+                            <p class="card-description">Special HRA for staff</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Monthly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff (conditions apply)</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Monthly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (based on conditions)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Prior sanction + inspection certificate</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> OAS/OAT (on rental, no own house at transferee place), Officers (rent or ownership)
+                    </div>
+                    <ul class="rules-list">
+                        <li><strong>OAS/OAT:</strong> 150% HRA on rental (no own house at transferee place) - rent receipt monthly</li>
+                        <li><strong>Officers:</strong> 150% HRA on rent (monthly receipts) OR ownership accommodation</li>
+                        <li>Prior sanction from competent authority mandatory</li>
+                        <li>Inspection &amp; Verification Certificate required</li>
+                        <li>Both spouses (same location) – only one can claim</li>
+                        <li>Difficult centres: eligible even within 30 km</li>
+                        <li>Rental arrears up to 2 months from occupation</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Chief Manager HR (upto Scale III) / GM-HR (above Scale III)</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 26. Annual PL Encashment -->
+            <div class="allowance-card" data-search="pl encashment privilege leave yearly all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-calendar-check"></i></span>
+                        <div>
+                            <h2>Annual PL Encashment</h2>
+                            <p class="card-description">Annual encashment of privilege leave</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Yearly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> All Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Yearly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> All Staff (with PL balance)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> Within calendar year</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> All Staff (subject to adequate PL balance)
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span><strong>Up to 55 years:</strong> 5 days | <strong>Above 55 years:</strong> 7 days (once per calendar year)</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Subject to adequate PL balance</li>
+                        <li>Lapses after calendar year; no arrears on elevation</li>
+                        <li>For resigned/terminated/dismissed/deceased: calculated and paid at HO level</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 27. Festival Advance -->
+            <div class="allowance-card" data-search="festival advance yearly all staff">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="card-icon"><i class="fas fa-star-of-life"></i></span>
+                        <div>
+                            <h2>Festival Advance</h2>
+                            <p class="card-description">Interest-free advance for festivals</p>
+                        </div>
+                    </div>
+                    <div class="card-header-right">
+                        <span class="badge-frequency"><i class="far fa-calendar-alt"></i> Yearly</span>
+                        <span class="badge-eligible"><i class="fas fa-users"></i> Confirmed Staff</span>
+                        <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="quick-info">
+                        <span class="quick-info-item"><strong>📅 Frequency:</strong> Yearly</span>
+                        <span class="quick-info-item"><strong>👥 Eligible:</strong> Confirmed Staff (probationary direct recruits not eligible)</span>
+                        <span class="quick-info-item"><strong>📋 Claim by:</strong> 10 days before festival</span>
+                    </div>
+                    <div class="eligibility-box">
+                        <strong>✅ Eligible:</strong> Confirmed staff, Probationary Officers promoted from clerical cadre
+                    </div>
+                    <div class="not-eligible-box">
+                        <strong>❌ Not Eligible:</strong> Directly recruited Probationary Officers/Employees (during probation), Officers/Employees under suspension
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">📌</span>
+                        <span>One month's gross salary (rounded to nearest 100). Recoverable in 10 equal monthly instalments.</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>Only confirmed staff; prob. officers promoted from clerical eligible</li>
+                        <li>Direct recruits not eligible during probation</li>
+                        <li>Once per calendar year (Jan-Dec)</li>
+                        <li>Sanctioned 10 days before festival</li>
+                        <li>Recovery starts from succeeding month in 10 equal instalments</li>
+                        <li>Only one Festival Advance can be outstanding at a time</li>
+                        <li>Subject to Income Tax provisions u/s 17(2)</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="sanctioning-authority"><span class="authority-label">Sanctioning Authority:</span> <span class="authority-value">Branch Manager / Regional Manager / Chief Manager HR / GM-HR</span></div>
+                        <div class="effective-date"><span class="date-label">Effective:</span> <span class="date-value">01.05.2025</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <p><span class="footer-icon">📋</span> For internal circulation only • All staff members to note • TA/DA &amp; LFC/LTC guidelines to be issued shortly</p>
+            <p class="footer-ref">Andhra Pradesh Grameena Bank • Ref: Cir.No.78 HRD/18 dt.19.06.2025</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleCard(headerElement) {
+            const card = headerElement.closest('.allowance-card');
+            const body = card.querySelector('.card-body');
+            const icon = headerElement.querySelector('.expand-btn i');
+            
+            body.classList.toggle('expanded');
+            
+            if (body.classList.contains('expanded')) {
+                icon.className = 'fas fa-chevron-up';
+            } else {
+                icon.className = 'fas fa-chevron-down';
+            }
+        }
+
+        function filterCards() {
+            const searchInput = document.getElementById('searchInput');
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.allowance-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const searchData = card.getAttribute('data-search') || '';
+                const title = card.querySelector('.card-header-left h2')?.textContent?.toLowerCase() || '';
+                const description = card.querySelector('.card-description')?.textContent?.toLowerCase() || '';
+                
+                const matches = searchTerm === '' || 
+                    searchData.includes(searchTerm) || 
+                    title.includes(searchTerm) || 
+                    description.includes(searchTerm);
+
+                card.style.display = matches ? 'block' : 'none';
+                if (matches) visibleCount++;
+            });
+
+            document.getElementById('resultsCount').textContent = `${visibleCount} allowance${visibleCount !== 1 ? 's' : ''} found`;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstCard = document.querySelector('.allowance-card');
+            if (firstCard) {
+                const header = firstCard.querySelector('.card-header');
+                toggleCard(header);
+            }
+        });
+    </script>
+</body>
+</html>

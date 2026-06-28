@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Death Claim Settlement Policy 2026-27</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,40,80,0.08);
+            border: 1px solid #e8eff8;
+            margin-bottom: 24px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00337a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bank-icon { font-size: 30px; }
+        .bank-name { color: #4a6a8a; font-size: 15px; font-weight: 500; margin-top: 2px; }
+        .circular-ref {
+            background: #eaf2fd;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #00337a;
+        }
+        .ref-label {
+            background: #00337a;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8eff8;
+        }
+        .meta-item { font-size: 14px; color: #3a5a7a; }
+        .meta-label { font-weight: 600; color: #00337a; margin-right: 4px; }
+        .effective-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            overflow-x: auto;
+        }
+        .nav-tab {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: none;
+            background: #f0f4f9;
+            color: #4a6a8a;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .nav-tab:hover { background: #e8f0fe; }
+        .nav-tab.active {
+            background: #00337a;
+            color: white;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border: 1px solid #e8eff8;
+            box-shadow: 0 2px 8px rgba(0,40,80,0.06);
+            display: none;
+        }
+        .section-card.active { display: block; }
+        .section-card h2 {
+            font-size: 22px;
+            color: #00337a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e8eff8;
+            padding-bottom: 12px;
+        }
+        .section-card h3 {
+            font-size: 17px;
+            color: #00337a;
+            margin: 20px 0 12px 0;
+        }
+        .section-card h4 {
+            font-size: 15px;
+            color: #00337a;
+            margin: 16px 0 8px 0;
+        }
+
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .info-box-blue { background: #f0f7ff; border-left: 4px solid #00337a; }
+        .info-box-orange { background: #fff8f0; border-left: 4px solid #ff8c00; }
+        .info-box-green { background: #f0f8f0; border-left: 4px solid #28a745; }
+        .info-box-red { background: #f8f0f0; border-left: 4px solid #dc3545; }
+        .info-box-purple { background: #f5f0f8; border-left: 4px solid #6f42c1; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border-radius: 10px;
+            border: 1px solid #e8eff8;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #00337a;
+            padding: 10px 16px 6px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .data-table thead { background: #f2f7ff; }
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #00337a;
+            border-bottom: 2px solid #d0dff0;
+            font-size: 12px;
+        }
+        .data-table td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e8eff8;
+            color: #1a2a3a;
+        }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 6px 0 6px 28px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300337a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            font-size: 14px;
+            color: #2a4a6a;
+        }
+        .rule-list li.red-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='15' y1='9' x2='9' y2='15'/%3E%3Cline x1='9' y1='9' x2='15' y2='15'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #721c24;
+        }
+        .rule-list li.green-bullet {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2328a745' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E") left center no-repeat;
+            background-size: 16px;
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .mini-card {
+            background: #f8fbff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid #e8eff8;
+        }
+        .mini-card strong { color: #00337a; }
+
+        .tag { padding: 2px 12px; border-radius: 30px; font-size: 11px; font-weight: 600; }
+        .tag-green { background: #d4edda; color: #155724; }
+        .tag-blue { background: #cce5ff; color: #004085; }
+        .tag-orange { background: #fff3cd; color: #856404; }
+        .tag-red { background: #f8d7da; color: #721c24; }
+
+        .footer {
+            margin-top: 32px;
+            padding: 24px 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8eff8;
+            text-align: center;
+        }
+        .footer p { font-size: 14px; color: #4a6a8a; }
+        .footer-ref { margin-top: 6px; font-size: 13px; color: #6a8aaa; }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-left h1 { font-size: 22px; }
+            .circular-ref { align-self: flex-start; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .data-table { font-size: 11px; min-width: 400px; }
+            .data-table th, .data-table td { padding: 6px 8px; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 19px; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .nav-tab { font-size: 11px; padding: 6px 12px; }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #00337a;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,51,122,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: #002255; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+    <div class="container" id="top">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><span class="bank-icon">⚖️</span> Death Claim Settlement Policy 2026-27</h1>
+                    <p class="bank-name">Andhra Pradesh Grameena Bank</p>
+                </div>
+                <div class="header-right">
+                    <span class="circular-ref">
+                        <span class="ref-label">Circular</span><a href="https://drive.google.com/drive/folders/1s7V4Srk0gR3v_brODtUtnakbPMiB7QaX" target="_blank">📄 Cir.473 / 13.03.2026</a>
+                        
+                    </span>
+                </div>
+            </div>
+            <div class="meta-info">
+                <span class="meta-item"><span class="meta-label">Policy Period:</span> 01.04.2026 to 31.03.2027</span>
+                <span class="meta-item"><span class="meta-label">Board Approval:</span> 10th Meeting, Resolution No.466</span>
+                <span class="meta-item"><span class="meta-label">Threshold Limit:</span> ₹15 Lakh</span>
+                <span class="meta-item"><span class="meta-label">Status:</span> <span class="effective-badge">✅ Effective</span></span>
+            </div>
+        </header>
+
+        <!-- ===== NAVIGATION TABS ===== -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">📋 Overview</button>
+            <button class="nav-tab" onclick="showTab('deposits')">💰 Deposits</button>
+            <button class="nav-tab" onclick="showTab('joint')">👥 Joint Accounts</button>
+            <button class="nav-tab" onclick="showTab('locker')">🔒 Locker</button>
+            <button class="nav-tab" onclick="showTab('delegation')">📊 Delegation</button>
+            <button class="nav-tab" onclick="showTab('timeline')">⏱️ Timeline</button>
+            <button class="nav-tab" onclick="showTab('definitions')">📖 Definitions</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: OVERVIEW -->
+        <!-- ============================================================ -->
+        <div class="section-card active" id="tab-overview">
+            <h2>📋 Policy Overview</h2>
+
+            <div class="info-box info-box-blue">
+                <p style="font-size: 15px; color: #1a3a5a;">
+                    <strong>Objective:</strong> Ensure only rightful claimants (nominees/legal heirs/successors) get the moneys or access to lockers belonging to deceased customers.
+                </p>
+            </div>
+
+            <h3>📌 Key Highlights</h3>
+            <div class="grid-2">
+                <div class="mini-card"><strong>💰 Threshold Limit</strong><br>₹15 Lakh for simplified procedure</div>
+                <div class="mini-card"><strong>⏱️ Timeline</strong><br>15 days for deposits, 15 days for locker inventory</div>
+                <div class="mini-card"><strong>📝 Nomination</strong><br>Up to 4 nominees allowed (as per RBI)</div>
+                <div class="mini-card"><strong>⚖️ Compensation</strong><br>Bank Rate + 4% for deposit delay | ₹5,000/day for locker delay</div>
+            </div>
+
+            <h3>📋 Scope</h3>
+            <ul class="rule-list">
+                <li>Deposit Accounts (SB, CA, TD, RD, etc.)</li>
+                <li>Gold Ornaments / Gold Loans</li>
+                <li>Safe Deposit Lockers</li>
+                <li>Articles in Safe Custody</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: DEPOSITS -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-deposits">
+            <h2>💰 Settlement of Deposit Claims</h2>
+
+            <h3>1️⃣ Accounts with Nominee / Survivorship Clause</h3>
+            <div class="info-box info-box-green">
+                <p><strong>Documents Required:</strong></p>
+                <ul class="rule-list">
+                    <li class="green-bullet">Claim Form (Annex I-A) – signed by nominee/survivor</li>
+                    <li class="green-bullet">Death Certificate of deceased</li>
+                    <li class="green-bullet">OVD of nominee/survivor (Aadhaar, PAN, Voter ID, etc.)</li>
+                </ul>
+            </div>
+
+            <h3>2️⃣ Accounts WITHOUT Nominee / Survivorship Clause</h3>
+
+            <h4>a) Simplified Procedure (Up to ₹15 Lakh)</h4>
+            <div class="info-box info-box-blue">
+                <p><strong>Documents Required:</strong></p>
+                <ul class="rule-list">
+                    <li>Claim Form (Annex I-B) – signed by claimant(s)</li>
+                    <li>Death Certificate</li>
+                    <li>OVD of claimant(s)</li>
+                    <li>Bond of Indemnity (Annex I-C) – signed by claimant(s)</li>
+                    <li>Letter of Disclaimer/No Objection (Annex I-D) – from non-claimant legal heirs</li>
+                    <li>Legal Heir Certificate OR Declaration/Affidavit (Annex I-E)</li>
+                </ul>
+                <p style="margin-top: 8px; font-size: 13px; color: #5a7a9a;">⚠️ No surety required for claims up to threshold limit.</p>
+            </div>
+
+            <h4>b) Above ₹15 Lakh</h4>
+            <div class="info-box info-box-orange">
+                <p><strong>Option 1:</strong> Succession Certificate + Claim Form + Death Certificate + OVD</p>
+                <p style="margin-top: 8px;"><strong>Option 2:</strong> Legal Heir Certificate + Bond of Indemnity + Surety (if required)</p>
+            </div>
+
+            <h4>c) Claims with 'Will' (No Dispute)</h4>
+            <ul class="rule-list">
+                <li>Probate of Will / Letter of Administration</li>
+                <li>Claim Form (Annex I-B) + Death Certificate + OVD</li>
+                <li>Bank may accept Will without probate if satisfied with genuineness</li>
+            </ul>
+
+            <h4>d) Contesting Claims / Disputes</h4>
+            <div class="info-box info-box-red">
+                <p>Bank shall settle based on:</p>
+                <ul class="rule-list">
+                    <li class="red-bullet">Probate of Will OR Letter of Administration OR Succession Certificate OR Court Order/Decree</li>
+                </ul>
+            </div>
+
+            <!-- ===== SPECIAL CASES: ₹10,000 & ₹25,000 ===== -->
+            <h3>3️⃣ Special Cases - Up to ₹10,000 & ₹25,000 (No Nomination)</h3>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Simplified Claim Settlement - No Nomination</caption>
+                    <thead>
+                        <tr>
+                            <th>Claim Amount</th>
+                            <th>Documents Required</th>
+                            <th>Additional Conditions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Up to ₹10,000</strong></td>
+                            <td>
+                                • Death Certificate<br>
+                                • Declaration (Annexure-III/Annex 12)<br>
+                                • KYC of Claimants
+                            </td>
+                            <td>
+                                ✅ No Legal Heir Certificate required<br>
+                                ✅ No Affidavit required<br>
+                                ✅ No Indemnity Bond required<br>
+                                ✅ Branch Manager must be satisfied about identity, integrity & bonafides
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Above ₹10,000 up to ₹25,000</strong></td>
+                            <td>
+                                • Death Certificate<br>
+                                • Simplified Claim cum Declaration (Annexure-IV)<br>
+                                • KYC of Claimants
+                            </td>
+                            <td>
+                                ✅ No Legal Heir Certificate required<br>
+                                ✅ No Indemnity Bond required<br>
+                                ✅ For deposits & securities pledged with Bank
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📌 Important Points</h3>
+            <ul class="rule-list">
+                <li>Premature termination of TD allowed <strong>without penal charges</strong></li>
+                <li>Pipeline flows: Can be credited to "Estate of..." account or returned to remitter</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: JOINT ACCOUNTS -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-joint">
+            <h2>👥 Joint Accounts - One Depositor Dies</h2>
+
+            <div class="info-box info-box-blue">
+                <p style="font-size: 15px; color: #1a3a5a;">
+                    <strong>Important:</strong> Rules for joint accounts when one of the depositors passes away.
+                </p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Joint Account Settlement Rules</caption>
+                    <thead>
+                        <tr>
+                            <th>Account Type / Situation</th>
+                            <th>Who Gets Access</th>
+                            <th>Documents Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"Either or Survivor"</strong></td>
+                            <td>Surviving holder</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Anyone or Survivor"</strong></td>
+                            <td>Surviving holder</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Former or Survivor"</strong></td>
+                            <td>Surviving holder</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Latter or Survivor"</strong></td>
+                            <td>Surviving holder</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Joint Operation (No Survivorship)</strong></td>
+                            <td>Legal heirs + Survivors</td>
+                            <td>Annex I-B + Death Certificate + OVD + Indemnity + Legal Heir Certificate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Joint with Nomination</strong></td>
+                            <td>Nominee/s + Survivors</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box info-box-green">
+                <p><strong>✅ Key Points:</strong></p>
+                <ul class="rule-list">
+                    <li class="green-bullet">Payment to survivor(s) with survivorship clause = <strong>valid discharge</strong> of Bank's liability</li>
+                    <li class="green-bullet">Nominee's right arises only after <strong>death of ALL depositors</strong></li>
+                    <li class="green-bullet">Premature TD withdrawal requires <strong>consent of survivors + legal heirs</strong> (unless mandate given)</li>
+                    <li class="green-bullet">Bank must exercise <strong>due care and caution</strong> in establishing identity of survivor(s)</li>
+                </ul>
+            </div>
+
+            <div class="info-box info-box-orange">
+                <p><strong>⚠️ Exception for Premature TD Withdrawal:</strong></p>
+                <p style="font-size: 14px; color: #2a4a6a; margin-top: 6px;">
+                    If a <strong>specific mandate</strong> is furnished by all depositors jointly at the time of placing the deposit or anytime subsequently, then premature withdrawal shall be allowed to <strong>survivors without seeking concurrence of legal heirs</strong> of deceased joint holder.
+                </p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: LOCKER -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-locker">
+            <h2>🔒 Settlement of Locker Claims</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Locker Settlement Rules</caption>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>Who Gets Access</th>
+                            <th>Documents Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sole Hirer with Nomination</strong></td>
+                            <td>Nominee(s)</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Joint with Survivorship Clause</strong></td>
+                            <td>Survivor(s)</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Joint with Nomination</strong></td>
+                            <td>Nominee(s) + Survivors</td>
+                            <td>Annex I-A + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No Nomination / No Survivorship</strong></td>
+                            <td>Legal Heirs</td>
+                            <td>Annex I-B + Death Certificate + OVD + Indemnity + Legal Heir Certificate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>With 'Will' (No Dispute)</strong></td>
+                            <td>Beneficiary named in Will</td>
+                            <td>Probate/Letter of Administration + Annex I-B + Death Certificate + OVD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contesting Claims</strong></td>
+                            <td>As per Court Order</td>
+                            <td>Probate / Succession Certificate / Court Order</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📋 Inventory Procedure</h3>
+            <div class="info-box info-box-blue">
+                <p>Inventory taken in presence of:</p>
+                <ul class="rule-list">
+                    <li>All claimant(s) or their authorized representatives</li>
+                    <li><strong>2 independent witnesses</strong> (not employees/ex-employees)</li>
+                    <li>Safe Deposit Vault Custodian</li>
+                    <li>Another bank employee (not associated with locker operations)</li>
+                    <li>Independent valuer for valuation</li>
+                </ul>
+            </div>
+
+            <div class="info-box info-box-orange">
+                <p><strong>Bond of Indemnity (Annex I-H):</strong> Required for claims without legal documents.<br>
+                <strong>Not required</strong> if settled on basis of Probate/Succession Certificate/Court Order.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 5: DELEGATION -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-delegation">
+            <h2>📊 Delegation Powers for Death Claims</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Delegation Limits (Amount in ₹ Lakh)</caption>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Scale-I/II</th>
+                            <th>Scale-III</th>
+                            <th>Scale-IV/V</th>
+                            <th>RM</th>
+                            <th>GM Level Committee</th>
+                            <th>Chairman Level Committee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Deposits - Nomination</strong></td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr><td><strong>Deposits - Succession/Probate</strong></td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr><td><strong>Deposits - Indemnity</strong></td><td>2.00</td><td>5.00</td><td>10.00</td><td>100.00</td><td>500.00</td><td>FP</td></tr>
+                        <tr><td><strong>Gold - Nomination</strong></td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td><td>FP</td></tr>
+                        <tr><td><strong>Gold - Indemnity</strong></td><td>2.00</td><td>5.00</td><td>10.00</td><td>100.00</td><td>500.00</td><td>FP</td></tr>
+                        <tr><td><strong>Release of Title Deeds</strong></td><td>Br</td><td>Br</td><td>Br</td><td>Mgr</td><td>Br Mgr</td><td>GM Level</td></tr>
+                        <tr><td><strong>Missing Persons</strong></td><td>2.00</td><td>5.00</td><td>10.00</td><td>100.00</td><td>500.00</td><td>FP</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 12px; color: #6a8aaa;">FP = Full Powers | Br = Branch | Mgr = Manager</p>
+
+            <h3>📋 Committees</h3>
+            <div class="grid-2">
+                <div class="mini-card">
+                    <strong>🏛️ Chairman Level Committee</strong>
+                    <p style="font-size: 13px; color: #2a4a6a;">Chairman (Head) + GMs + HOD Operations (Convener)</p>
+                    <p style="font-size: 12px; color: #5a7a9a;">Quorum: 3 members</p>
+                </div>
+                <div class="mini-card">
+                    <strong>📊 GM Level Committee</strong>
+                    <p style="font-size: 13px; color: #2a4a6a;">GM Operations (Head) + HODs (Accounts, Strategies, HR) + HOD Operations (Convener)</p>
+                    <p style="font-size: 12px; color: #5a7a9a;">Quorum: 3 members</p>
+                </div>
+            </div>
+
+            <div class="info-box info-box-orange">
+                <p><strong>Note:</strong> Any deviation in terms & conditions (except financial limit) to be placed before next higher authority with justification.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 6: TIMELINE -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-timeline">
+            <h2>⏱️ Timelines &amp; Compensation</h2>
+
+            <h3>📋 Settlement Timelines</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Timeline</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Deposits - With Nomination/Survivorship</strong></td><td>15 calendar days</td></tr>
+                        <tr><td><strong>Deposits - Without Nomination</strong></td><td>1 month from receipt of documents</td></tr>
+                        <tr><td><strong>Safe Deposit Locker</strong></td><td>15 days to process + schedule inventory</td></tr>
+                        <tr><td><strong>Missing Persons (up to ₹1 Lakh)</strong></td><td>As per deposit timelines</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>💰 Compensation for Delay</h3>
+            <div class="grid-2">
+                <div class="mini-card" style="border-left: 4px solid #28a745;">
+                    <strong>📈 Deposit Claims</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Rate: <strong>Bank Rate + 4% per annum</strong><br>
+                        On settlement amount due
+                    </p>
+                </div>
+                <div class="mini-card" style="border-left: 4px solid #dc3545;">
+                    <strong>🔒 Locker / Safe Custody</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Rate: <strong>₹5,000 per day</strong><br>
+                        For each day of delay
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box info-box-blue">
+                <p><strong>Reporting:</strong> If claim pending beyond stipulated period, report to Customer Service Committee of the Board with reasons.</p>
+            </div>
+
+            <h3>📋 Missing Persons</h3>
+            <div class="info-box info-box-orange">
+                <p><strong>For claims up to ₹1 Lakh:</strong></p>
+                <ul class="rule-list">
+                    <li>FIR for reporting missing person</li>
+                    <li>Non-traceable report issued by police</li>
+                    <li>No need for court order declaring civil death</li>
+                </ul>
+                <p style="margin-top: 8px;"><strong>Above ₹1 Lakh:</strong> Court order declaring civil death required.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 7: DEFINITIONS -->
+        <!-- ============================================================ -->
+        <div class="section-card" id="tab-definitions">
+            <h2>📖 Key Definitions</h2>
+
+            <div class="grid-2">
+                <div class="mini-card">
+                    <strong>📜 Probated Will</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Copy of will certified under seal of Court. Legal process administering estate of deceased person under a valid Will.
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>📋 Letter of Administration</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Court order appointing administrator when there is no Will or executor is incapable/refused to act.
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>📄 Succession Certificate</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Court order declaring names of legal heirs and their share in property. Authorizes collection of debts and securities due to deceased.
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>💰 Threshold Limit</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        <strong>₹15 Lakh</strong> (Fifteen Lakh Rupees only)
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>👥 Survivorship Clause</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Joint account styled as "either or survivor", "anyone or survivor", "former or survivor", etc.
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>📎 Apostille</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Certificate authenticating origin of public document. Done by Ministry of External Affairs in India. For documents used in Hague Convention countries.
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>📝 Intestate</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Person not leaving behind any Will before death.
+                    </p>
+                </div>
+                <div class="mini-card">
+                    <strong>🆔 Officially Valid Document (OVD)</strong>
+                    <p style="font-size: 14px; color: #2a4a6a; margin-top: 4px;">
+                        Passport, Driving Licence, Aadhaar, Voter ID, NREGA Job Card, NPR letter.
+                    </p>
+                </div>
+            </div>
+
+            <h3>📋 Documents Summary</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Annexures Reference</caption>
+                    <thead>
+                        <tr>
+                            <th>Annexure</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>I-A</td><td>Claim Form (With Nomination/Survivorship)</td></tr>
+                        <tr><td>I-B</td><td>Claim Form (Without Nomination/Survivorship)</td></tr>
+                        <tr><td>I-C</td><td>Bond of Indemnity / Surety</td></tr>
+                        <tr><td>I-D</td><td>Letter of Disclaimer / No Objection</td></tr>
+                        <tr><td>I-E</td><td>Declaration / Affidavit regarding Legal Heirs</td></tr>
+                        <tr><td>I-F</td><td>Inventory of Safe Deposit Locker Contents</td></tr>
+                        <tr><td>I-G</td><td>Inventory of Articles in Safe Custody</td></tr>
+                        <tr><td>I-H</td><td>Bond of Indemnity (Locker/Safe Custody)</td></tr>
+                        <tr><td>II-A</td><td>Receipt - Locker/Gold/Safe Custody</td></tr>
+                        <tr><td>II-B</td><td>Receipt - Deposit Accounts</td></tr>
+                        <tr><td>Annexure-III/Annex 12</td><td>Declaration for claims up to ₹10,000</td></tr>
+                        <tr><td>Annexure-IV</td><td>Simplified Claim cum Declaration for ₹10,000 to ₹25,000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <p>📋 For internal circulation only • All Branches and Offices to strictly adhere to policy guidelines</p>
+            <p class="footer-ref">Andhra Pradesh Grameena Bank • Operations Department • Cir.No.473 dt.13.03.2026</p>
+            <p style="margin-top: 8px; font-size: 13px; color: #6a8aaa;">✅ Effective: 01.04.2026 to 31.03.2027 • Board Approved: 10th Meeting, Resolution No.466</p>
+        </footer>
+
+        <!-- Scroll to Top -->
+        <a href="#top" class="scroll-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></a>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.section-card').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(tabId.toLowerCase())) btn.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollTopBtn');
+            btn.classList.toggle('visible', window.scrollY > 500);
+        });
+    </script>
+</body>
+</html>
